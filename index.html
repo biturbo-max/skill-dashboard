@@ -103,7 +103,7 @@
   .sec-head p{margin:0;color:var(--muted);font-size:13.5px}
 
   /* ---------- category cards ---------- */
-  .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+  .cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
   .cat-card{
     --c:var(--teal);
     position:relative;text-align:left;cursor:pointer;color:var(--ink);
@@ -137,6 +137,8 @@
     position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:50%;
     background:var(--c);color:#fff;display:none;place-items:center;font-size:13px;font-weight:800;
   }
+  .cat-card.special{background:linear-gradient(135deg,var(--amber-soft),var(--panel) 68%)}
+  .cat-card.special .cc-name{letter-spacing:-.01em}
   .cat-card[aria-pressed="true"] .cc-check{display:grid}
   .cat-card[aria-pressed="true"] .cc-count{margin-right:26px}
 
@@ -239,6 +241,10 @@
     border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-variant-numeric:tabular-nums;flex:none;
   }
   .rank.top3{background:var(--amber-soft);color:var(--amber);border-color:color-mix(in srgb,var(--amber) 38%,transparent)}
+  .rank.medal-1{background:linear-gradient(135deg,#fde68a,#f59e0b);color:#451a03;border-color:#d97706}
+  .rank.medal-2{background:linear-gradient(135deg,#f3f4f6,#c3cad4);color:#1f2937;border-color:#9aa5b1}
+  .rank.medal-3{background:linear-gradient(135deg,#f6d7b8,#d08a4e);color:#431407;border-color:#b46a32}
+  .cat-tag.top10-tag{color:var(--amber);background:var(--amber-soft);border-color:color-mix(in srgb,var(--amber) 42%,transparent)}
   .badge{margin-left:auto;font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;flex:none;white-space:nowrap}
   .badge.rec-strong{background:var(--amber-soft);color:var(--amber)}
   .badge.rec{background:var(--teal-soft);color:var(--teal-ink)}
@@ -532,10 +538,16 @@
 
   @media (max-width:900px){
     .cat-grid{grid-template-columns:repeat(2,1fr)}
+    .cat-grid .cat-card:last-child{grid-column:span 2}
     .chart-rows{grid-template-columns:1fr}
   }
   @media (max-width:640px){
     .wrap{padding:14px 14px 110px}
+    .cat-card{padding:13px}
+    .cat-ico{width:32px;height:32px;border-radius:10px}
+    .cat-card .cc-top{gap:7px}
+    .cat-card .cc-name{font-size:14.5px;word-break:keep-all}
+    .cat-card .cc-count b{font-size:18px}
     .controls{margin:0 -14px;padding:10px 14px}
     .stats{grid-template-columns:repeat(2,1fr)}
     .grid,.grid.compact{grid-template-columns:1fr}
@@ -560,7 +572,7 @@
   <div class="intro">
     <div>
       <h1>카테고리별로 골라 담는<br><span class="hl">GitHub 스킬 보드</span></h1>
-      <p>홈페이지 디자인부터 교육자료 디자인까지 7개 카테고리의 스킬을 카드로 살펴보고, 설명 요약을 읽은 뒤 설치 버튼으로 바로 내려받으세요.</p>
+      <p>홈페이지 디자인부터 교육자료 디자인까지 7개 카테고리와, 카테고리를 가리지 않고 좋아요(스타) 상위 10개를 모은 <strong>GitHub 좋아요 TOP 10</strong>을 카드로 살펴보고, 설명 요약을 읽은 뒤 설치 버튼으로 바로 내려받으세요.</p>
       <span class="notice">⚠ GitHub에는 다운로드 순위 지표가 없어, 다운로드순 대신 스타(인기)순으로 정렬합니다.</span>
     </div>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="라이트/다크 전환">🌙 다크 모드</button>
@@ -577,13 +589,13 @@
 
   <div class="sec-head">
     <h2>카테고리로 탐색</h2>
-    <p>카드를 누르면 해당 카테고리 스킬만 보여줍니다. 다시 누르면 전체로 돌아갑니다.</p>
+    <p>카드를 누르면 해당 카테고리 스킬만 보여줍니다. TOP 10 카드는 좋아요 상위 10개를 1~10위 순위순으로 보여줍니다. 다시 누르면 전체로 돌아갑니다.</p>
   </div>
   <div class="cat-grid" id="catGrid" role="group" aria-label="카테고리 카드"></div>
 
   <section class="chart-panel" aria-label="카테고리별 통계">
     <h3>카테고리별 통계</h3>
-    <p class="cp-sub">막대는 스킬 수, 오른쪽 숫자는 카테고리 내 최고 스타입니다.</p>
+    <p class="cp-sub">막대는 스킬 수, 오른쪽 숫자는 카테고리 내 최고 스타입니다. TOP 10은 카테고리와 겹쳐 이 차트에서는 제외했습니다.</p>
     <div class="chart-rows" id="chartRows"></div>
   </section>
 
@@ -624,7 +636,7 @@
 
   <footer>
     스타 수는 2026년 12월 15일 GitHub에서 확인한 값이라 지금 수치와 다를 수 있습니다. 설치 전에는 각 저장소의 README와 라이선스를 꼭 확인하세요.
-    교육자료 디자인 카테고리는 교육·PPT·인터랙티브 HTML에서 자료 제작에 바로 쓰이는 스킬을 함께 보여줍니다.
+    교육자료 디자인 카테고리는 교육·PPT·인터랙티브 HTML에서 자료 제작에 바로 쓰이는 스킬을 함께 보여줍니다. GitHub 좋아요 TOP 10은 수집된 전체 스킬의 스타 수에서 자동으로 계산되므로, 스타 수가 갱신되면 순위도 함께 바뀝니다.
     단축키: <kbd>/</kbd> 검색창으로 이동, <kbd>Esc</kbd> 패널 닫기.
   </footer>
 </div>
@@ -695,6 +707,12 @@ var CATS = [
    desc:"교육·PPT·HTML 중 자료 제작에 바로 쓰이는 스킬 모음"}
 ];
 var CAT = {}; CATS.forEach(function(c){ CAT[c.id]=c; });
+/* 특별 카테고리: 수집된 전체 스킬 중 스타(좋아요) 상위 10개.
+   순위 목록을 하드코딩하지 않고 SKILLS의 stars에서 매번 파생 계산하므로,
+   매주 스타 수만 갱신하면 TOP 10 순위도 자동으로 다시 계산됩니다. */
+var TOP10_CAT = {id:"top10", label:"GitHub 좋아요 TOP 10", color:"#b8860b", icon:"trophy",
+  desc:"카테고리와 상관없이, 수집된 전체 스킬 중 좋아요(스타)를 가장 많이 받은 10개를 1~10위 순위순으로 소개합니다."};
+CAT[TOP10_CAT.id] = TOP10_CAT;
 
 var ICONS = {
   all:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',
@@ -704,7 +722,8 @@ var ICONS = {
   bot:'<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M8.5 13.5h.01M15.5 13.5h.01M9 17h6"/>',
   book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
   layout:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
-  pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'
+  pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3"/><path d="M12 14v3M8.5 21h7M10 17h4l.7 4H9.3z"/>'
 };
 function icon(name,size){
   return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[name]+'</svg>';
@@ -886,6 +905,19 @@ var BADGE = {
   interest:{label:"◆ 관심",cls:"interest",w:1}
 };
 
+/* TOP 10 파생 계산: stars 내림차순, 동점이면 저장소 이름순으로 안정 정렬 */
+function top10List(){
+  return SKILLS.slice().sort(function(a,b){
+    if(b.stars!==a.stars) return b.stars-a.stars;
+    return a.repo.toLowerCase().localeCompare(b.repo.toLowerCase());
+  }).slice(0,10);
+}
+function topRankOf(s){
+  var list = top10List();
+  for(var i=0;i<list.length;i++){ if(list[i].repo===s.repo) return i+1; }
+  return 0;
+}
+
 /* ---------- state (이 화면을 열어둔 동안만 유지) ---------- */
 var state = { q:"", cat:"all", sort:"stars", view:"grid", density:"wide", onlyStrong:false, onlyFav:false };
 var stack = [], favorites = [], compare = [];
@@ -934,8 +966,12 @@ countUp($("statStrong"), SKILLS.filter(function(s){return s.badge==="strong";}).
 countUp($("statCats"), CATS.length);
 
 /* ---------- helpers ---------- */
-function catCount(id){ return SKILLS.filter(function(s){return s.cats.indexOf(id)>-1;}).length; }
+function catCount(id){
+  if(id==="top10") return top10List().length;
+  return SKILLS.filter(function(s){return s.cats.indexOf(id)>-1;}).length;
+}
 function catTop(id){
+  if(id==="top10") return top10List()[0] || null;
   var items = SKILLS.filter(function(s){return s.cats.indexOf(id)>-1;});
   items.sort(function(a,b){return b.stars-a.stars;});
   return items[0] || null;
@@ -1084,20 +1120,22 @@ function renderCatCards(){
   var html = "";
   var cards = [{id:"all",label:"전체 보기",color:"#0d9488",icon:"all",
     desc:"7개 카테고리 스킬 전체를 스타순으로 한눈에 봅니다.",
-    count:SKILLS.length, top:topAll}];
+    count:SKILLS.length, top:topAll, topLabel:"대표"},
+    {id:TOP10_CAT.id,label:TOP10_CAT.label,color:TOP10_CAT.color,icon:TOP10_CAT.icon,
+    desc:TOP10_CAT.desc, count:catCount("top10"), top:catTop("top10"), topLabel:"1위", special:true}];
   CATS.forEach(function(c){
     cards.push({id:c.id,label:c.label,color:c.color,icon:c.icon,desc:c.desc,
-      count:catCount(c.id), top:catTop(c.id)});
+      count:catCount(c.id), top:catTop(c.id), topLabel:"대표"});
   });
   cards.forEach(function(c,i){
     var active = state.cat===c.id;
-    html += '<button type="button" class="cat-card" style="--c:'+c.color+';--i:'+i+'" data-catcard="'+c.id+'" aria-pressed="'+active+'">'
+    html += '<button type="button" class="cat-card'+(c.special?" special":"")+'" style="--c:'+c.color+';--i:'+i+'" data-catcard="'+c.id+'" aria-pressed="'+active+'">'
       + '<span class="cc-check" aria-hidden="true">✓</span>'
       + '<span class="cc-top"><span class="cat-ico">'+icon(c.icon,21)+'</span>'
       + '<span class="cc-name">'+esc(c.label)+'</span>'
       + '<span class="cc-count"><b>'+c.count+'</b><span>스킬</span></span></span>'
       + '<span class="cc-desc">'+esc(c.desc)+'</span>'
-      + (c.top ? '<span class="cc-top-skill">대표 <b>'+esc(c.top.name)+'</b><span class="st">★ '+fmt(c.top.stars)+'</span></span>' : "")
+      + (c.top ? '<span class="cc-top-skill">'+esc(c.topLabel||"대표")+' <b>'+esc(c.top.name)+'</b><span class="st">★ '+fmt(c.top.stars)+'</span></span>' : "")
       + '</button>';
   });
   $("catGrid").innerHTML = html;
@@ -1126,6 +1164,9 @@ function renderChart(){
 /* ---------- chips ---------- */
 function buildChips(){
   var html = '<button type="button" class="chip" data-cat="all" aria-pressed="'+(state.cat==="all")+'">전체 <span class="n">'+SKILLS.length+'</span></button>';
+  html += '<button type="button" class="chip" data-cat="top10" aria-pressed="'+(state.cat==="top10")+'">'
+    + '<span class="dot" style="background:'+TOP10_CAT.color+'"></span>★ 좋아요 TOP 10'
+    + ' <span class="n">'+catCount("top10")+'</span></button>';
   CATS.forEach(function(c){
     html += '<button type="button" class="chip" data-cat="'+c.id+'" aria-pressed="'+(state.cat===c.id)+'">'
       + '<span class="dot" style="background:'+c.color+'"></span>'+esc(c.label)
@@ -1145,18 +1186,26 @@ function syncFilterUi(){ buildChips(); renderCatCards(); }
 /* ---------- filtering / sorting ---------- */
 function filtered(){
   var q = state.q.trim().toLowerCase();
+  var topRepos = state.cat==="top10"
+    ? top10List().map(function(s){return s.repo;}) : null;
   var list = SKILLS.filter(function(s){
-    if(state.cat!=="all" && s.cats.indexOf(state.cat)===-1) return false;
+    if(state.cat==="top10"){ if(topRepos.indexOf(s.repo)===-1) return false; }
+    else if(state.cat!=="all" && s.cats.indexOf(state.cat)===-1) return false;
     if(state.onlyStrong && s.badge!=="strong") return false;
     if(state.onlyFav && !isFav(s.repo)) return false;
     if(q){
-      var hay = (s.repo+" "+s.desc+" "+s.summary+" "+s.tags+" "+s.cats.map(function(c){return CAT[c].label;}).join(" ")).toLowerCase();
+      var hay = (s.repo+" "+s.desc+" "+s.summary+" "+s.tags+" "+s.cats.map(function(c){return CAT[c].label;}).join(" ")
+        + (topRankOf(s) ? " 좋아요 top10 top 10 랭킹 순위" : "")).toLowerCase();
       var terms = q.split(/\s+/);
       for(var i=0;i<terms.length;i++){ if(hay.indexOf(terms[i])===-1) return false; }
     }
     return true;
   });
   list.sort(function(a,b){
+    if(state.cat==="top10"){ /* TOP 10은 정렬 선택과 무관하게 1~10위 순위순 고정 */
+      if(b.stars!==a.stars) return b.stars-a.stars;
+      return a.repo.toLowerCase().localeCompare(b.repo.toLowerCase());
+    }
     if(state.sort==="name") return a.repo.toLowerCase().localeCompare(b.repo.toLowerCase());
     if(state.sort==="rec"){
       var wa = a.badge?BADGE[a.badge].w:0, wb = b.badge?BADGE[b.badge].w:0;
@@ -1170,9 +1219,13 @@ function filtered(){
 /* ---------- skill card ---------- */
 function cardHtml(s, rank, i){
   var added = inStack(s.repo), fav = isFav(s.repo), cmp = inCompare(s.repo);
+  var isTopView = state.cat==="top10";
+  var displayRank = isTopView ? (topRankOf(s) || rank) : rank;
+  var rankCls = isTopView && displayRank<=3 ? " medal-"+displayRank : (displayRank<=3 ? " top3" : "");
+  var rankLabel = isTopView ? displayRank+"위" : "#"+displayRank;
   return '<article class="card" style="--i:'+Math.min(i,14)+'" tabindex="0" role="button" data-repo="'+esc(s.repo)+'" aria-label="'+esc(s.repo)+' 상세 보기">'
     + previewHtml(s,false)
-    + '<div class="top"><span class="rank'+(rank<=3?" top3":"")+'">#'+rank+'</span>'+badgeHtml(s)
+    + '<div class="top"><span class="rank'+rankCls+'"'+(isTopView?' aria-label="좋아요 '+displayRank+'위"':"")+'>'+rankLabel+'</span>'+badgeHtml(s)
     + '<button type="button" class="fav-btn" data-fav="'+esc(s.repo)+'" aria-pressed="'+fav+'" aria-label="'+esc(s.name)+' 즐겨찾기 '+(fav?"해제":"추가")+'" title="즐겨찾기">'+starSvg(18,fav)+'</button></div>'
     + '<div class="repo"><span class="owner">'+esc(s.owner)+' /</span> '+esc(s.name)+'</div>'
     + '<p class="tagline">'+esc(s.desc)+'</p>'
@@ -1228,7 +1281,8 @@ function render(){
   if(state.onlyStrong) scope += " · 강력 추천만";
   if(state.onlyFav) scope += " · 즐겨찾기만";
   if(state.q.trim()) scope += ' · "'+state.q.trim()+'" 검색';
-  $("resDesc").textContent = scope+" · "+SORT_LABEL[state.sort];
+  $("resDesc").textContent = scope+" · "
+    + (state.cat==="top10" ? "좋아요 순위순 (1~10위)" : SORT_LABEL[state.sort]);
 
   if(!list.length){
     main.innerHTML = '<div class="empty"><div class="big">조건에 맞는 스킬이 없어요</div>'
@@ -1248,7 +1302,8 @@ function render(){
     var cols = state.cat==="all" ? CATS : [CAT[state.cat]];
     var html = '<div class="board'+(state.density==="compact"?" compact":"")+'">';
     cols.forEach(function(c){
-      var items = list.filter(function(s){ return s.cats.indexOf(c.id)>-1; });
+      var items = c.id==="top10" ? list.slice()
+        : list.filter(function(s){ return s.cats.indexOf(c.id)>-1; });
       var sum = items.reduce(function(a,s){return a+s.stars;},0);
       html += '<section class="col"><div class="col-head">'
         + '<span class="dot" style="background:'+c.color+'"></span><h3>'+esc(c.label)+'</h3>'
@@ -1379,7 +1434,9 @@ function openDetail(repo){
     + '<p class="pv-note">위 미리보기는 이해를 돕기 위한 목업이라, 실제 결과물과 다를 수 있습니다. 버튼을 눌러 미니 데모를 확인해 보세요.</p>'
     + '<p class="d-repo" style="margin-top:16px"><span class="owner">'+esc(s.owner)+' /</span> '+esc(s.name)+'</p>'
     + '<p class="d-tagline">'+esc(s.desc)+'</p>'
-    + '<div class="cats" style="margin-bottom:16px">'+catTagsHtml(s)+'</div>'
+    + '<div class="cats" style="margin-bottom:16px">'+catTagsHtml(s)
+    + (topRankOf(s) ? '<span class="cat-tag top10-tag">★ 좋아요 TOP 10 · '+topRankOf(s)+'위</span>' : "")
+    + '</div>'
     + '<div class="d-meta">'
     +   '<div class="cell"><div class="k">스타 (2026-12-15 확인)</div><div class="v">★ '+fmt(s.stars)+'</div></div>'
     +   '<div class="cell"><div class="k">추천 등급</div><div class="v">'+badge+'</div></div>'
