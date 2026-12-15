@@ -1,0 +1,1603 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>GitHub 스킬 카테고리 검색 대시보드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+  :root{
+    --bg:#f2f5f7; --bg2:#e7eef1; --panel:#ffffff; --panel2:#eef3f5;
+    --ink:#12202b; --muted:#546a78; --line:#d7e1e7;
+    --teal:#0d9488; --teal-ink:#0a6b61; --teal-soft:#d7f1ec;
+    --amber:#a34d05; --amber-soft:#fdeeda;
+    --rose:#b62e50; --rose-soft:#fbe2e9;
+    --shadow:0 1px 2px rgba(18,32,43,.05),0 10px 26px -14px rgba(18,32,43,.22);
+    --shadow-lg:0 28px 64px -22px rgba(8,22,32,.4);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0a1118; --bg2:#0d1720; --panel:#121e29; --panel2:#172633;
+      --ink:#e9f1f5; --muted:#96aab7; --line:#22333f;
+      --teal:#2dd4bf; --teal-ink:#5eead4; --teal-soft:#123b38;
+      --amber:#fbbf24; --amber-soft:#3d2c0d;
+      --rose:#fb8aa5; --rose-soft:#3d1622;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 30px -14px rgba(0,0,0,.65);
+      --shadow-lg:0 28px 64px -20px rgba(0,0,0,.8);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0a1118; --bg2:#0d1720; --panel:#121e29; --panel2:#172633;
+    --ink:#e9f1f5; --muted:#96aab7; --line:#22333f;
+    --teal:#2dd4bf; --teal-ink:#5eead4; --teal-soft:#123b38;
+    --amber:#fbbf24; --amber-soft:#3d2c0d;
+    --rose:#fb8aa5; --rose-soft:#3d1622;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 30px -14px rgba(0,0,0,.65);
+    --shadow-lg:0 28px 64px -20px rgba(0,0,0,.8);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;
+    background:
+      radial-gradient(880px 400px at 88% -140px, var(--teal-soft), transparent 65%),
+      linear-gradient(var(--bg),var(--bg2));
+    min-height:100vh; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1260px;margin:0 auto;padding:20px 18px 96px}
+  button{font-family:inherit}
+  :focus-visible{outline:3px solid var(--teal-soft);outline-offset:2px}
+
+  /* ---------- intro ---------- */
+  .intro{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end;justify-content:space-between;margin:6px 0 16px}
+  .intro h1{font-size:clamp(25px,4.4vw,39px);line-height:1.16;letter-spacing:-.02em;margin:0 0 8px;font-weight:800}
+  .intro h1 .hl{color:var(--teal-ink)}
+  .intro p{margin:0;color:var(--muted);font-size:15px;line-height:1.65;max-width:640px}
+  .notice{
+    display:inline-flex;gap:8px;align-items:center;margin-top:12px;
+    background:var(--amber-soft);color:var(--amber);
+    border:1px solid color-mix(in srgb,var(--amber) 38%,transparent);
+    padding:8px 13px;border-radius:999px;font-size:13px;font-weight:700;line-height:1.45;
+  }
+  .theme-btn{
+    display:inline-flex;align-items:center;gap:8px;cursor:pointer;
+    background:var(--panel);color:var(--ink);border:1px solid var(--line);
+    border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700;box-shadow:var(--shadow);
+  }
+  .theme-btn:hover{border-color:var(--teal)}
+
+  /* ---------- today pick ---------- */
+  .today{
+    display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;
+    background:linear-gradient(120deg,var(--amber-soft),var(--panel) 62%);
+    border:1px solid color-mix(in srgb,var(--amber) 42%,transparent);
+    border-radius:20px;padding:18px 20px;margin-bottom:14px;box-shadow:var(--shadow);
+  }
+  .today .t-lab{font-size:12.5px;font-weight:800;letter-spacing:.04em;color:var(--amber)}
+  .today h2{margin:3px 0 4px;font-size:clamp(19px,3vw,25px);letter-spacing:-.01em;word-break:break-all}
+  .today h2 .owner{color:var(--muted);font-weight:600}
+  .today p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6;max-width:680px}
+  .today .t-main{flex:1 1 340px;min-width:0}
+  .today .t-actions{display:flex;gap:9px;flex-wrap:wrap}
+  .today .t-star{font-weight:800;font-variant-numeric:tabular-nums;color:var(--amber);white-space:nowrap}
+
+  /* ---------- stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:15px 18px;box-shadow:var(--shadow)}
+  .stat .num{font-size:clamp(24px,3.6vw,34px);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+  .stat .lab{color:var(--muted);font-size:13px;font-weight:600;margin-top:2px}
+  .stat.accent .num{color:var(--amber)}
+  .stat.stackstat .num{color:var(--teal-ink)}
+
+  /* ---------- section heads ---------- */
+  .sec-head{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin:0 2px 12px}
+  .sec-head h2{font-size:19px;margin:0;font-weight:800;letter-spacing:-.01em}
+  .sec-head p{margin:0;color:var(--muted);font-size:13.5px}
+
+  /* ---------- category cards ---------- */
+  .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+  .cat-card{
+    --c:var(--teal);
+    position:relative;text-align:left;cursor:pointer;color:var(--ink);
+    background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;
+    transition:transform .18s ease-out,border-color .18s ease-out,box-shadow .18s ease-out;
+    animation:rise .45s ease-out both;animation-delay:calc(var(--i,0)*45ms);
+    overflow:hidden;
+  }
+  .cat-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c)}
+  .cat-card:hover{transform:translateY(-3px);border-color:var(--c)}
+  .cat-card[aria-pressed="true"]{border-color:var(--c);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 55%,transparent),var(--shadow)}
+  .cat-card .cc-top{display:flex;align-items:center;gap:10px}
+  .cat-ico{
+    width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;
+    background:color-mix(in srgb,var(--c) 16%,var(--panel));color:var(--c);
+    border:1px solid color-mix(in srgb,var(--c) 35%,transparent);
+  }
+  .cat-card .cc-name{font-size:16px;font-weight:800;line-height:1.3}
+  .cat-card .cc-count{margin-left:auto;text-align:right;flex:none}
+  .cat-card .cc-count b{font-size:21px;font-variant-numeric:tabular-nums;line-height:1}
+  .cat-card .cc-count span{display:block;color:var(--muted);font-size:11.5px;font-weight:700;margin-top:2px}
+  .cat-card .cc-desc{color:var(--muted);font-size:13px;line-height:1.55;margin:0;flex:1}
+  .cat-card .cc-top-skill{
+    font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:9px;
+    display:flex;gap:6px;align-items:center;min-width:0;
+  }
+  .cat-card .cc-top-skill b{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cat-card .cc-top-skill .st{margin-left:auto;flex:none;font-weight:800;color:var(--amber);font-variant-numeric:tabular-nums}
+  .cat-card .cc-check{
+    position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:50%;
+    background:var(--c);color:#fff;display:none;place-items:center;font-size:13px;font-weight:800;
+  }
+  .cat-card[aria-pressed="true"] .cc-check{display:grid}
+  .cat-card[aria-pressed="true"] .cc-count{margin-right:26px}
+
+  /* ---------- mini chart ---------- */
+  .chart-panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);margin-bottom:22px}
+  .chart-panel h3{margin:0 0 4px;font-size:15px;font-weight:800}
+  .chart-panel .cp-sub{color:var(--muted);font-size:12.5px;margin:0 0 12px}
+  .chart-rows{display:grid;grid-template-columns:1fr 1fr;gap:9px 34px}
+  .chart-row{display:grid;grid-template-columns:118px 1fr auto;gap:10px;align-items:center;font-size:13px}
+  .chart-row .cl{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chart-row .bar{height:12px;border-radius:999px;background:var(--panel2);overflow:hidden}
+  .chart-row .fill{height:100%;border-radius:999px;width:var(--w);transform-origin:left;animation:grow .8s ease-out both;animation-delay:calc(var(--i,0)*60ms)}
+  @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .chart-row .cv{color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .chart-row .cv b{color:var(--ink)}
+
+  /* ---------- controls ---------- */
+  .controls{
+    position:sticky;top:0;z-index:30;margin:0 -18px;padding:12px 18px 10px;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .row1{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .search{position:relative;flex:1 1 250px;min-width:0}
+  .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+  .search input{
+    width:100%;height:46px;border-radius:12px;border:1px solid var(--line);
+    background:var(--panel);color:var(--ink);font:inherit;font-size:15px;
+    padding:0 66px 0 42px;outline:none;
+  }
+  .search input:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+  .search kbd{
+    position:absolute;right:12px;top:50%;transform:translateY(-50%);
+    font-family:inherit;font-size:12px;font-weight:800;color:var(--muted);
+    border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 7px;background:var(--panel2);
+  }
+  .search.has-q kbd{display:none}
+  .search .clear{
+    position:absolute;right:6px;top:50%;transform:translateY(-50%);
+    width:36px;height:36px;border:none;background:transparent;color:var(--muted);
+    font-size:18px;cursor:pointer;border-radius:50%;display:none;
+  }
+  .search.has-q .clear{display:block}
+  select.sort{
+    height:46px;border-radius:12px;border:1px solid var(--line);background:var(--panel);
+    color:var(--ink);font:inherit;font-size:14px;font-weight:700;padding:0 12px;cursor:pointer;outline:none;
+  }
+  select.sort:focus{border-color:var(--teal)}
+  .seg{display:inline-flex;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}
+  .seg button{
+    border:none;background:transparent;color:var(--muted);font-size:13.5px;font-weight:700;
+    padding:7px 12px;border-radius:9px;cursor:pointer;min-height:38px;white-space:nowrap;
+  }
+  .seg button[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
+  .stack-btn{
+    display:inline-flex;align-items:center;gap:8px;height:46px;cursor:pointer;
+    background:var(--teal);color:#fff;border:none;border-radius:12px;
+    font-size:14px;font-weight:800;padding:0 18px;
+  }
+  :root[data-theme="dark"] .stack-btn{color:#06231f}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .stack-btn{color:#06231f} }
+  .stack-btn .cnt{background:rgba(255,255,255,.28);border-radius:999px;padding:1px 9px;font-variant-numeric:tabular-nums}
+  .row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 auto}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;cursor:pointer;
+    background:var(--panel);color:var(--ink);border:1px solid var(--line);
+    border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;min-height:38px;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .chip .dot{width:9px;height:9px;border-radius:50%;flex:none}
+  .chip .n{color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+  .chip:hover{border-color:var(--teal)}
+  .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .chip[aria-pressed="true"] .n{color:color-mix(in srgb,var(--bg) 65%,transparent)}
+  .chip.only-rec[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#fff}
+  .chip.only-fav[aria-pressed="true"]{background:var(--rose);border-color:var(--rose);color:#fff}
+
+  .result-line{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin:18px 2px 12px;color:var(--muted);font-size:14px}
+  .result-line strong{color:var(--ink);font-size:16px}
+  .result-line .asof{margin-left:auto;font-size:12.5px}
+
+  /* ---------- skill cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+  .grid.compact{grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:10px}
+  .card{
+    position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px;box-shadow:var(--shadow);cursor:pointer;text-align:left;width:100%;
+    color:var(--ink);display:flex;flex-direction:column;gap:9px;
+    transition:transform .18s ease-out,border-color .18s ease-out;
+    animation:rise .45s ease-out both;animation-delay:calc(var(--i,0)*35ms);
+  }
+  .compact .card{padding:13px;gap:7px;border-radius:13px}
+  .card:hover{transform:translateY(-3px);border-color:var(--teal)}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .card .top{display:flex;align-items:center;gap:8px}
+  .rank{
+    font-size:13px;font-weight:800;color:var(--muted);background:var(--panel2);
+    border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-variant-numeric:tabular-nums;flex:none;
+  }
+  .rank.top3{background:var(--amber-soft);color:var(--amber);border-color:color-mix(in srgb,var(--amber) 38%,transparent)}
+  .badge{margin-left:auto;font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;flex:none;white-space:nowrap}
+  .badge.rec-strong{background:var(--amber-soft);color:var(--amber)}
+  .badge.rec{background:var(--teal-soft);color:var(--teal-ink)}
+  .badge.interest{background:var(--rose-soft);color:var(--rose)}
+  .fav-btn{
+    flex:none;width:38px;height:38px;border-radius:50%;cursor:pointer;
+    border:1px solid var(--line);background:var(--panel2);color:var(--muted);
+    display:grid;place-items:center;transition:color .15s ease,border-color .15s ease,transform .15s ease;
+  }
+  .fav-btn:hover{color:var(--amber);border-color:var(--amber)}
+  .fav-btn[aria-pressed="true"]{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 55%,transparent);background:var(--amber-soft)}
+  .repo{font-size:17px;font-weight:800;letter-spacing:-.01em;line-height:1.3;word-break:break-all}
+  .compact .repo{font-size:15px}
+  .repo .owner{color:var(--muted);font-weight:600}
+  .tagline{font-size:13px;font-weight:700;color:var(--teal-ink);margin:0}
+  .desc{color:var(--muted);font-size:14px;line-height:1.6;margin:0;flex:1}
+  .compact .desc{font-size:13px;line-height:1.55}
+  .cats{display:flex;flex-wrap:wrap;gap:6px}
+  .cat-tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--muted);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+  .cat-tag .dot{width:7px;height:7px;border-radius:50%}
+  .card .foot{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:12px;flex-wrap:wrap}
+  .stars{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-variant-numeric:tabular-nums;font-size:15px}
+  .stars svg{color:var(--amber)}
+  .stars small{color:var(--muted);font-weight:600;font-size:12px}
+  .install-btn{
+    margin-left:auto;display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+    border:none;background:var(--teal);color:#fff;
+    font-size:13.5px;font-weight:800;border-radius:10px;padding:9px 16px;min-height:40px;
+    transition:filter .15s ease,transform .15s ease;
+  }
+  .install-btn:hover{filter:brightness(1.08)}
+  :root[data-theme="dark"] .install-btn{color:#06231f}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .install-btn{color:#06231f} }
+  .card .sub-actions{display:flex;gap:8px}
+  .mini-btn{
+    flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;
+    border:1px solid var(--line);background:transparent;color:var(--muted);
+    font-size:13px;font-weight:800;border-radius:10px;padding:8px 10px;min-height:38px;
+    transition:background .15s ease,color .15s ease,border-color .15s ease;white-space:nowrap;
+  }
+  .mini-btn:hover{border-color:var(--teal);color:var(--teal-ink)}
+  .mini-btn.added{background:var(--teal-soft);color:var(--teal-ink);border-color:var(--teal)}
+  .mini-btn.comparing{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+  /* ---------- kanban ---------- */
+  .board{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;align-items:start}
+  .col{background:color-mix(in srgb,var(--panel) 55%,transparent);border:1px solid var(--line);border-radius:var(--radius);padding:12px}
+  .col-head{display:flex;align-items:center;gap:8px;padding:4px 6px 12px}
+  .col-head .dot{width:11px;height:11px;border-radius:50%;flex:none}
+  .col-head h3{font-size:15px;margin:0;font-weight:800}
+  .col-head .n{color:var(--muted);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+  .col-head .sum{margin-left:auto;color:var(--muted);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+  .col .card{margin-bottom:10px;padding:14px;animation-delay:calc(var(--i,0)*30ms)}
+  .col .card:last-child{margin-bottom:0}
+  .col .repo{font-size:15px}
+  .col-empty{color:var(--muted);font-size:13px;text-align:center;padding:18px 6px;border:1px dashed var(--line);border-radius:12px}
+
+  .empty{text-align:center;padding:64px 20px;color:var(--muted)}
+  .empty .big{font-size:19px;font-weight:800;color:var(--ink);margin-bottom:8px}
+  .empty button{margin-top:16px;cursor:pointer;background:var(--panel);border:1px solid var(--line);color:var(--ink);font-weight:700;border-radius:10px;padding:10px 18px}
+
+  /* ---------- drawers / modal ---------- */
+  .scrim{position:fixed;inset:0;background:rgba(6,14,20,.52);opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:50}
+  .scrim.open{opacity:1;pointer-events:auto}
+  .drawer{
+    position:fixed;top:0;right:0;height:100dvh;width:min(440px,94vw);z-index:60;
+    background:var(--panel);color:var(--ink);box-shadow:var(--shadow-lg);
+    transform:translateX(105%);transition:transform .32s cubic-bezier(.22,.9,.28,1);
+    display:flex;flex-direction:column;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .drawer.open{transform:none}
+  .drawer[hidden]{display:none}
+  .drawer-head{display:flex;align-items:center;gap:10px;padding:18px 20px 12px;border-bottom:1px solid var(--line)}
+  .drawer-head h2{font-size:17px;margin:0;font-weight:800;flex:1;min-width:0}
+  .x-btn{width:40px;height:40px;flex:none;border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:50%;font-size:17px;cursor:pointer}
+  .drawer-body{overflow-y:auto;padding:18px 20px 28px;flex:1}
+  .d-repo{font-size:21px;font-weight:800;line-height:1.3;word-break:break-all;margin:0 0 6px}
+  .d-repo .owner{color:var(--muted);font-weight:600}
+  .d-tagline{color:var(--teal-ink);font-weight:700;font-size:14px;margin:0 0 14px}
+  .d-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+  .d-meta .cell{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .d-meta .k{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:3px}
+  .d-meta .v{font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+  .d-sec{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.02em;margin:18px 0 8px}
+  .d-summary{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;line-height:1.7;font-size:14.5px}
+  .d-reason{background:var(--teal-soft);border-radius:12px;padding:14px 16px;line-height:1.7;font-size:14.5px}
+  .d-actions{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+  .btn-primary{
+    display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+    background:var(--teal);color:#fff;font-weight:800;font-size:15px;
+    border-radius:12px;padding:14px;border:none;cursor:pointer;width:100%;min-height:50px;
+  }
+  :root[data-theme="dark"] .btn-primary{color:#06231f}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .btn-primary{color:#06231f} }
+  .btn-dark{
+    display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+    background:var(--ink);color:var(--bg);font-weight:800;font-size:15px;
+    border-radius:12px;padding:14px;border:none;cursor:pointer;width:100%;min-height:50px;
+  }
+  .btn-ghost{
+    display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+    background:transparent;color:var(--teal-ink);border:1px solid var(--teal);
+    font-weight:800;font-size:15px;border-radius:12px;padding:13px;cursor:pointer;width:100%;min-height:50px;
+  }
+  .btn-ghost.added{background:var(--teal);color:#fff}
+  :root[data-theme="dark"] .btn-ghost.added{color:#06231f}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .btn-ghost.added{color:#06231f} }
+  .install-opt{border:1px solid var(--line);border-radius:14px;padding:15px 16px;margin-bottom:12px;background:var(--panel2)}
+  .install-opt h3{margin:0 0 5px;font-size:15px;font-weight:800;display:flex;gap:8px;align-items:center}
+  .install-opt p{margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.6}
+  .clone-box{display:flex;gap:8px;align-items:stretch}
+  .clone-box code{
+    flex:1;min-width:0;overflow-x:auto;white-space:nowrap;background:var(--panel);
+    border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:12.5px;
+    font-family:ui-monospace,"SF Mono",Consolas,monospace;
+  }
+  .clone-box button{flex:none;cursor:pointer;background:var(--panel);border:1px solid var(--line);color:var(--ink);font-size:13px;font-weight:700;border-radius:10px;padding:0 14px}
+  .prompt-box{
+    background:var(--panel);border:1px solid var(--line);border-radius:10px;
+    padding:12px 14px;font-size:13.5px;line-height:1.65;margin-bottom:10px;word-break:break-all;
+  }
+  .caution{
+    display:flex;gap:9px;background:var(--amber-soft);color:var(--amber);
+    border:1px solid color-mix(in srgb,var(--amber) 38%,transparent);
+    border-radius:12px;padding:13px 15px;font-size:13.5px;font-weight:700;line-height:1.6;margin-top:4px;
+  }
+
+  /* stack list */
+  .stack-item{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--panel2)}
+  .stack-item .info{flex:1;min-width:0}
+  .stack-item .nm{font-weight:800;font-size:14.5px;word-break:break-all;line-height:1.35}
+  .stack-item .sub{color:var(--muted);font-size:12.5px;margin-top:2px;line-height:1.6}
+  .stack-item a{color:var(--teal-ink);font-weight:700;text-decoration:none}
+  .rm-btn{flex:none;width:36px;height:36px;border:none;background:transparent;color:var(--muted);font-size:16px;cursor:pointer;border-radius:50%}
+  .stack-note{color:var(--muted);font-size:13px;line-height:1.6;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+  .stack-empty{text-align:center;color:var(--muted);padding:44px 12px;line-height:1.7}
+
+  /* compare bar + modal */
+  .compare-bar{
+    position:fixed;left:50%;transform:translate(-50%,140%);z-index:45;
+    bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;
+    background:var(--ink);color:var(--bg);border-radius:18px;padding:12px 14px;
+    box-shadow:var(--shadow-lg);max-width:min(94vw,760px);
+    transition:transform .3s cubic-bezier(.22,.9,.28,1);
+  }
+  .compare-bar.show{transform:translate(-50%,0)}
+  .compare-bar .cb-names{font-size:13.5px;font-weight:700;line-height:1.5;max-width:420px}
+  .compare-bar .cb-names span{opacity:.65;font-weight:600}
+  .compare-bar button{cursor:pointer;border:none;border-radius:10px;font-weight:800;font-size:14px;padding:10px 16px;min-height:42px}
+  .compare-bar .cb-go{background:var(--teal);color:#fff}
+  .compare-bar .cb-go:disabled{opacity:.45;cursor:not-allowed}
+  .compare-bar .cb-clear{background:transparent;color:var(--bg);border:1px solid color-mix(in srgb,var(--bg) 45%,transparent)}
+  .modal{
+    position:fixed;inset:0;z-index:65;display:none;place-items:center;padding:16px;
+    padding-bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  .modal.open{display:grid}
+  .modal-card{
+    background:var(--panel);color:var(--ink);border-radius:20px;box-shadow:var(--shadow-lg);
+    width:min(920px,100%);max-height:88dvh;overflow-y:auto;padding:20px;
+    animation:rise .35s ease-out both;
+  }
+  .modal-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .modal-head h2{font-size:18px;margin:0;font-weight:800;flex:1}
+  .cmp-grid{display:grid;gap:12px}
+  .cmp-grid.c2{grid-template-columns:1fr 1fr}
+  .cmp-grid.c3{grid-template-columns:1fr 1fr 1fr}
+  .cmp-col{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--panel2);display:flex;flex-direction:column;gap:10px}
+  .cmp-col .cmp-name{font-size:16px;font-weight:800;word-break:break-all;line-height:1.35}
+  .cmp-col .cmp-name .owner{color:var(--muted);font-weight:600}
+  .cmp-row{border-top:1px solid var(--line);padding-top:9px}
+  .cmp-row .k{font-size:12px;font-weight:800;color:var(--muted);margin-bottom:3px}
+  .cmp-row .v{font-size:14px;line-height:1.6;font-weight:600}
+  .cmp-row .v.big{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+  .cmp-col .install-btn{margin:auto 0 0;justify-content:center;width:100%}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,16px);background:var(--ink);color:var(--bg);
+    padding:12px 20px;border-radius:999px;font-size:14px;font-weight:700;z-index:80;
+    opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;box-shadow:var(--shadow-lg);
+    max-width:92vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  footer{margin-top:36px;color:var(--muted);font-size:13px;line-height:1.7;border-top:1px solid var(--line);padding-top:16px}
+  footer kbd{font-family:inherit;font-weight:800;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;background:var(--panel2)}
+
+  /* ---------- skill preview mockups ---------- */
+  .preview{
+    --h:190; position:relative;height:138px;border-radius:12px;overflow:hidden;flex:none;
+    background:linear-gradient(135deg,hsl(var(--h) 72% 90%),hsl(calc(var(--h) + 42) 78% 80%));
+    border:1px solid color-mix(in srgb,hsl(var(--h) 60% 45%) 30%,transparent);
+    color:hsl(var(--h) 45% 20%);padding:12px;cursor:default;
+  }
+  :root[data-theme="dark"] .preview{background:linear-gradient(135deg,hsl(var(--h) 42% 20%),hsl(calc(var(--h) + 42) 45% 14%));color:hsl(var(--h) 70% 88%)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .preview{background:linear-gradient(135deg,hsl(var(--h) 42% 20%),hsl(calc(var(--h) + 42) 45% 14%));color:hsl(var(--h) 70% 88%)} }
+  .compact .preview{height:108px}
+  .preview.large{height:228px;border-radius:16px;padding:18px}
+  .preview .pv-name{font-size:11px;font-weight:800;letter-spacing:.03em;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .preview .pv-head{font-size:16px;font-weight:800;line-height:1.35;margin:3px 0 8px;word-break:keep-all}
+  .preview.large .pv-head{font-size:22px}
+  .preview .pv-line{height:7px;border-radius:99px;background:currentColor;opacity:.28;margin:5px 0}
+  .preview .pv-demo{
+    position:absolute;right:10px;bottom:10px;z-index:3;cursor:pointer;
+    border:none;border-radius:999px;padding:7px 13px;min-height:34px;
+    background:hsl(var(--h) 68% 42%);color:#fff;font-size:12.5px;font-weight:800;
+    box-shadow:0 6px 16px -6px hsl(var(--h) 68% 35% / .7);
+    transition:transform .15s ease-out,filter .15s ease-out;
+  }
+  .preview .pv-demo:hover{filter:brightness(1.1)}
+  .preview .pv-demo:active{transform:scale(.96)}
+  /* web: browser + hero */
+  .pv-browser{background:rgba(255,255,255,.72);border-radius:10px;padding:8px 12px 12px;box-shadow:0 10px 24px -14px rgba(0,0,0,.45);transition:background .35s ease-out}
+  :root[data-theme="dark"] .pv-browser{background:rgba(10,18,26,.55)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .pv-browser{background:rgba(10,18,26,.55)} }
+  .pv-dots{display:flex;gap:5px;margin-bottom:8px}
+  .pv-dots i{width:8px;height:8px;border-radius:50%;background:hsl(var(--h) 65% 55%)}
+  .pv-dots i:nth-child(2){opacity:.65}.pv-dots i:nth-child(3){opacity:.4}
+  .pv-cta{display:inline-block;margin-top:7px;background:hsl(var(--h) 68% 42%);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:5px 12px;transition:background .35s ease-out,transform .35s ease-out}
+  .preview.played .pv-browser{background:hsl(var(--h) 70% 32%);color:#fff}
+  .preview.played .pv-cta{background:#fff;color:hsl(var(--h) 68% 36%);transform:translateY(-2px)}
+  /* ppt: slide thumbnail */
+  .pv-slide{background:rgba(255,255,255,.8);border-radius:10px;padding:12px 14px;box-shadow:0 12px 26px -14px rgba(0,0,0,.5);height:calc(100% - 6px);position:relative;transition:transform .3s ease-out}
+  :root[data-theme="dark"] .pv-slide{background:rgba(10,18,26,.6)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .pv-slide{background:rgba(10,18,26,.6)} }
+  .pv-slide .pv-num{position:absolute;right:12px;top:10px;font-size:26px;font-weight:800;color:hsl(var(--h) 68% 45%);font-variant-numeric:tabular-nums}
+  .pv-slide .pv-bar{height:9px;border-radius:99px;background:hsl(var(--h) 68% 48%);margin:7px 0;transition:width .4s ease-out}
+  .pv-pager{display:flex;gap:5px;margin-top:9px}
+  .pv-pager i{width:16px;height:5px;border-radius:99px;background:currentColor;opacity:.25;transition:opacity .25s ease,background .25s ease}
+  .pv-pager i.on{opacity:1;background:hsl(var(--h) 68% 45%)}
+  /* html: chart */
+  .pv-chart{display:flex;align-items:flex-end;gap:9px;height:64px;margin-top:6px;padding-right:86px}
+  .preview.large .pv-chart{height:110px}
+  .pv-chart i{flex:1;border-radius:7px 7px 3px 3px;background:hsl(var(--h) 68% 46%);height:28%;transition:height .65s cubic-bezier(.22,.9,.28,1)}
+  .pv-chart i:nth-child(2){background:hsl(calc(var(--h) + 40) 70% 50%)}
+  .pv-chart i:nth-child(3){background:hsl(calc(var(--h) + 80) 65% 48%)}
+  .pv-chart i:nth-child(4){background:hsl(calc(var(--h) + 120) 60% 46%)}
+  .preview.played .pv-chart i:nth-child(1){height:52%}
+  .preview.played .pv-chart i:nth-child(2){height:78%}
+  .preview.played .pv-chart i:nth-child(3){height:63%}
+  .preview.played .pv-chart i:nth-child(4){height:96%}
+  /* agent: chat */
+  .pv-chat{display:flex;flex-direction:column;gap:7px;margin-top:4px;padding-right:70px}
+  .pv-bubble{max-width:88%;font-size:12.5px;font-weight:700;line-height:1.45;padding:7px 11px;border-radius:13px;background:rgba(255,255,255,.82);box-shadow:0 6px 16px -10px rgba(0,0,0,.5)}
+  :root[data-theme="dark"] .pv-bubble{background:rgba(10,18,26,.62)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .pv-bubble{background:rgba(10,18,26,.62)} }
+  .pv-bubble.me{align-self:flex-end;background:hsl(var(--h) 68% 42%);color:#fff;border-bottom-right-radius:4px}
+  .pv-bubble.bot{border-bottom-left-radius:4px}
+  .pv-bubble.reply{opacity:0;transform:translateY(8px);transition:opacity .35s ease-out,transform .35s ease-out}
+  .preview.played .pv-bubble.reply{opacity:1;transform:none}
+  /* edu: quiz */
+  .pv-quiz{padding-right:4px}
+  .pv-opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .pv-opt{
+    cursor:pointer;border:1.5px solid hsl(var(--h) 55% 45% / .55);background:rgba(255,255,255,.75);
+    color:inherit;font-size:12.5px;font-weight:800;border-radius:999px;padding:7px 13px;min-height:36px;
+    transition:background .2s ease,transform .2s ease;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  :root[data-theme="dark"] .pv-opt{background:rgba(10,18,26,.55)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .pv-opt{background:rgba(10,18,26,.55)} }
+  .pv-opt.correct{background:hsl(152 62% 38%);border-color:hsl(152 62% 38%);color:#fff}
+  .pv-opt.wrong{background:hsl(348 70% 48%);border-color:hsl(348 70% 48%);color:#fff;animation:shake .35s ease-out}
+  @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+  .pv-feedback{font-size:12.5px;font-weight:800;margin-top:8px;min-height:18px}
+  /* uiux: components */
+  .pv-comp{background:rgba(255,255,255,.78);border-radius:12px;padding:12px 14px;box-shadow:0 10px 24px -14px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:9px}
+  :root[data-theme="dark"] .pv-comp{background:rgba(10,18,26,.58)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .pv-comp{background:rgba(10,18,26,.58)} }
+  .pv-comp .pv-row{display:flex;align-items:center;gap:10px}
+  .pv-toggle{width:46px;height:26px;border-radius:999px;background:currentColor;opacity:.85;position:relative;flex:none;transition:background .3s ease}
+  .pv-toggle::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+  .preview.played .pv-toggle{background:hsl(var(--h) 68% 44%);opacity:1}
+  .preview.played .pv-toggle::after{transform:translateX(20px)}
+  .pv-slider{flex:1;height:8px;border-radius:99px;background:currentColor;opacity:.3;position:relative}
+  .pv-slider::after{content:"";position:absolute;left:18%;top:50%;width:18px;height:18px;border-radius:50%;background:hsl(var(--h) 68% 44%);transform:translateY(-50%);transition:left .45s cubic-bezier(.34,1.4,.64,1)}
+  .preview.played .pv-slider::after{left:76%}
+  .pv-pop{display:inline-block;background:hsl(var(--h) 68% 44%);color:#fff;font-size:12.5px;font-weight:800;border-radius:10px;padding:7px 14px}
+  .preview.played .pv-pop{animation:pop .55s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.14) rotate(-1.5deg)}100%{transform:scale(1)}}
+  /* material: learning card */
+  .pv-learn{background:rgba(255,255,255,.82);border-radius:12px;padding:12px 14px;box-shadow:0 10px 24px -14px rgba(0,0,0,.45);height:calc(100% - 4px)}
+  :root[data-theme="dark"] .pv-learn{background:rgba(10,18,26,.6)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .pv-learn{background:rgba(10,18,26,.6)} }
+  .pv-learn .pv-term{font-size:12px;font-weight:800;color:hsl(var(--h) 62% 40%);letter-spacing:.03em}
+  .pv-answer{margin-top:8px;font-size:13.5px;font-weight:700;line-height:1.55;filter:blur(5px);opacity:.55;transition:filter .4s ease-out,opacity .4s ease-out;padding-right:76px}
+  .preview.played .pv-answer{filter:none;opacity:1}
+  .pv-note{color:var(--muted);font-size:12.5px;line-height:1.6;margin:10px 2px 0}
+
+  @media (max-width:900px){
+    .cat-grid{grid-template-columns:repeat(2,1fr)}
+    .chart-rows{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .wrap{padding:14px 14px 110px}
+    .controls{margin:0 -14px;padding:10px 14px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .grid,.grid.compact{grid-template-columns:1fr}
+    .board{grid-template-columns:1fr}
+    .cmp-grid.c2,.cmp-grid.c3{grid-template-columns:1fr}
+    .chart-row{grid-template-columns:96px 1fr auto}
+    .stack-btn{margin-left:auto}
+    .result-line .asof{margin-left:0;width:100%}
+    .today .t-actions{width:100%}
+    .today .t-actions .install-btn{flex:1;justify-content:center;margin-left:0}
+    .today .t-actions .mini-btn{flex:1}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important;scroll-behavior:auto!important}
+    .card:hover,.cat-card:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="intro">
+    <div>
+      <h1>카테고리별로 골라 담는<br><span class="hl">GitHub 스킬 보드</span></h1>
+      <p>홈페이지 디자인부터 교육자료 디자인까지 7개 카테고리의 스킬을 카드로 살펴보고, 설명 요약을 읽은 뒤 설치 버튼으로 바로 내려받으세요.</p>
+      <span class="notice">⚠ GitHub에는 다운로드 순위 지표가 없어, 다운로드순 대신 스타(인기)순으로 정렬합니다.</span>
+    </div>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="라이트/다크 전환">🌙 다크 모드</button>
+  </div>
+
+  <section class="today" id="todayPick" aria-label="오늘의 추천"></section>
+
+  <div class="stats" aria-label="요약 지표">
+    <div class="stat"><div class="num" id="statTotal">0</div><div class="lab">전체 스킬</div></div>
+    <div class="stat accent"><div class="num" id="statStrong">0</div><div class="lab">강력 추천</div></div>
+    <div class="stat"><div class="num" id="statCats">0</div><div class="lab">카테고리</div></div>
+    <div class="stat stackstat"><div class="num" id="statStack">0</div><div class="lab">내 스택에 담은 스킬</div></div>
+  </div>
+
+  <div class="sec-head">
+    <h2>카테고리로 탐색</h2>
+    <p>카드를 누르면 해당 카테고리 스킬만 보여줍니다. 다시 누르면 전체로 돌아갑니다.</p>
+  </div>
+  <div class="cat-grid" id="catGrid" role="group" aria-label="카테고리 카드"></div>
+
+  <section class="chart-panel" aria-label="카테고리별 통계">
+    <h3>카테고리별 통계</h3>
+    <p class="cp-sub">막대는 스킬 수, 오른쪽 숫자는 카테고리 내 최고 스타입니다.</p>
+    <div class="chart-rows" id="chartRows"></div>
+  </section>
+
+  <div class="controls" id="controls">
+    <div class="row1">
+      <div class="search" id="searchBox">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="이름·설명·태그로 검색 (예: 슬라이드, 차트, 튜터)" aria-label="스킬 검색" autocomplete="off" />
+        <kbd aria-hidden="true">/</kbd>
+        <button class="clear" id="clearQ" type="button" aria-label="검색어 지우기">✕</button>
+      </div>
+      <select class="sort" id="sort" aria-label="정렬 방식">
+        <option value="stars" selected>스타순 (인기순)</option>
+        <option value="rec">추천순</option>
+        <option value="name">이름순</option>
+      </select>
+      <div class="seg" role="group" aria-label="보기 방식">
+        <button type="button" id="viewGrid" aria-pressed="true">▦ 카드</button>
+        <button type="button" id="viewBoard" aria-pressed="false">▤ 칸반</button>
+      </div>
+      <button class="stack-btn" id="openStack" type="button">내 스택 <span class="cnt" id="stackCnt">0</span></button>
+    </div>
+    <div class="row2">
+      <div class="chips" id="chips" role="group" aria-label="카테고리 필터"></div>
+      <div class="seg" role="group" aria-label="카드 밀도">
+        <button type="button" id="densityWide" aria-pressed="true">넓게</button>
+        <button type="button" id="densityCompact" aria-pressed="false">촘촘하게</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="result-line" id="resultLine">
+    <span><strong id="resCount">31개</strong> <span id="resDesc">전체 스킬 · 스타 내림차순</span></span>
+    <span class="asof">스타 수는 2026-12-15 GitHub 확인 시점 값</span>
+  </div>
+
+  <main id="main"></main>
+
+  <footer>
+    스타 수는 2026년 12월 15일 GitHub에서 확인한 값이라 지금 수치와 다를 수 있습니다. 설치 전에는 각 저장소의 README와 라이선스를 꼭 확인하세요.
+    교육자료 디자인 카테고리는 교육·PPT·인터랙티브 HTML에서 자료 제작에 바로 쓰이는 스킬을 함께 보여줍니다.
+    단축키: <kbd>/</kbd> 검색창으로 이동, <kbd>Esc</kbd> 패널 닫기.
+  </footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" id="detailDrawer" role="dialog" aria-modal="true" aria-label="스킬 상세" hidden>
+  <div class="drawer-head">
+    <h2>스킬 상세</h2>
+    <button class="x-btn" type="button" data-close aria-label="닫기">✕</button>
+  </div>
+  <div class="drawer-body" id="detailBody"></div>
+</aside>
+
+<aside class="drawer" id="installDrawer" role="dialog" aria-modal="true" aria-label="스킬 설치" hidden>
+  <div class="drawer-head">
+    <h2>스킬 설치</h2>
+    <button class="x-btn" type="button" data-close aria-label="닫기">✕</button>
+  </div>
+  <div class="drawer-body" id="installBody"></div>
+</aside>
+
+<aside class="drawer" id="stackDrawer" role="dialog" aria-modal="true" aria-label="내 스택" hidden>
+  <div class="drawer-head">
+    <h2>내 스택 <span id="stackHeadCnt" style="color:var(--teal-ink)"></span></h2>
+    <button class="x-btn" type="button" data-close aria-label="닫기">✕</button>
+  </div>
+  <div class="drawer-body" id="stackBody"></div>
+</aside>
+
+<div class="modal" id="compareModal" role="dialog" aria-modal="true" aria-label="스킬 비교">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2>스킬 비교</h2>
+      <button class="x-btn" type="button" id="compareClose" aria-label="비교 닫기">✕</button>
+    </div>
+    <div id="compareBody"></div>
+  </div>
+</div>
+
+<div class="compare-bar" id="compareBar" aria-live="polite">
+  <div class="cb-names" id="compareNames"></div>
+  <button type="button" class="cb-go" id="compareGo">비교하기</button>
+  <button type="button" class="cb-clear" id="compareClear">비우기</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- data (2026-12-15 GitHub 확인) ---------- */
+var CATS = [
+  {id:"web",      label:"홈페이지 디자인",   color:"#0ea5a4", icon:"globe",
+   desc:"학교·수업 웹페이지의 첫인상과 레이아웃을 잡는 디자인 스킬"},
+  {id:"ppt",      label:"PPT·슬라이드",     color:"#d97706", icon:"slides",
+   desc:"발표 슬라이드와 수업 덱을 빠르게 만드는 스킬"},
+  {id:"html",     label:"인터랙티브 HTML",  color:"#0284c7", icon:"code",
+   desc:"브라우저에서 바로 여는 인터랙티브 자료·차트·도식 스킬"},
+  {id:"agent",    label:"AI 에이전트",      color:"#7c5cd6", icon:"bot",
+   desc:"에이전트 구성과 코딩 도구 활용을 돕는 스킬 모음"},
+  {id:"edu",      label:"교육",             color:"#059669", icon:"book",
+   desc:"수업 설계·튜터링·학습 활동을 지원하는 교육 특화 스킬"},
+  {id:"uiux",     label:"UI/UX",            color:"#e11d63", icon:"layout",
+   desc:"화면 품질, 모션, 접근성을 끌어올리는 UI/UX 스킬"},
+  {id:"material", label:"교육자료 디자인",  color:"#c2418f", icon:"pen",
+   desc:"교육·PPT·HTML 중 자료 제작에 바로 쓰이는 스킬 모음"}
+];
+var CAT = {}; CATS.forEach(function(c){ CAT[c.id]=c; });
+
+var ICONS = {
+  all:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/>',
+  slides:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3M8 21h8M7 13l3-3 2.5 2L16 8"/>',
+  code:'<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>',
+  bot:'<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M8.5 13.5h.01M15.5 13.5h.01M9 17h6"/>',
+  book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+  layout:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
+  pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'
+};
+function icon(name,size){
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[name]+'</svg>';
+}
+
+/* badge: strong=강력 추천, rec=추천, interest=관심 */
+var SKILLS = [
+  {repo:"VoltAgent/awesome-design-md", stars:140622, cats:["web"], badge:"strong",
+   desc:"유명 서비스 DESIGN.md 모음",
+   summary:"유명 서비스의 디자인 규칙을 DESIGN.md 문서 형태로 모아둔 레퍼런스 모음입니다. AI에게 웹페이지 디자인을 맡길 때 참고 문서를 함께 주면 색·여백·타이포 방향을 훨씬 정확히 맞출 수 있어, 디자인 지시가 막막한 분께 특히 좋습니다.",
+   tags:"디자인 시스템 design.md 레퍼런스 브랜드 홈페이지",
+   reason:"유명 서비스의 디자인 규칙을 DESIGN.md 형태로 모아둔 레퍼런스라, 학교·수업 웹앱을 만들 때 AI에게 디자인 방향을 정확히 지시하는 출발점으로 쓰기 좋습니다."},
+  {repo:"ConardLi/garden-skills", stars:16505, cats:["web"], badge:"strong",
+   desc:"웹디자인 스킬 모음",
+   summary:"웹디자인 작업에 쓰는 스킬들을 한곳에 모아둔 모음집입니다. 홈페이지 디자인을 처음 시작하며 기본 세트를 갖추고 싶은 분께 좋고, 모음이라 원하는 스킬만 골라 설치하는 편이 가볍습니다.",
+   tags:"웹디자인 스킬 모음 garden",
+   reason:"웹디자인 스킬을 한곳에 모아둔 모음집이라, 홈페이지 디자인 작업의 기본 세트로 삼기 좋습니다."},
+  {repo:"andreasbm/web-skills", stars:7687, cats:["web"], badge:"",
+   desc:"웹 기술 학습 지도",
+   summary:"웹 기술을 학습 지도로 정리해 무엇을 어떤 순서로 배울지 보여줍니다. 학생들에게 학습 경로를 안내하거나 수업 커리큘럼 순서를 잡을 때 참고하기 좋으며, 설치형 도구라기보다 읽고 따라가는 자료에 가깝습니다.",
+   tags:"웹 기술 학습 로드맵 지도 공부",
+   reason:"웹 기술을 지도로 정리해 학생들에게 학습 경로를 보여주거나, 수업 커리큘럼 순서를 잡을 때 참고하기 좋습니다."},
+  {repo:"AThevon/genjutsu", stars:976, cats:["web"], badge:"",
+   desc:"화려한 웹디자인 스킬",
+   summary:"시각적 임팩트가 강한 화려한 스타일의 웹페이지 제작에 특화된 스킬입니다. 행사 페이지나 포트폴리오처럼 눈에 확 띄어야 하는 화면에 어울리지만, 정보 전달이 중심인 학교 페이지에는 과할 수 있어 절제가 필요합니다.",
+   tags:"화려한 비주얼 임팩트 웹디자인",
+   reason:"시각적 임팩트가 강한 페이지가 필요할 때 꺼내 쓸 수 있는 화려한 스타일 특화 스킬입니다."},
+  {repo:"xiaopu-ai/web-design", stars:841, cats:["web"], badge:"",
+   desc:"웹디자인 스킬",
+   summary:"웹디자인의 기본기를 다루는 스킬로, 레이아웃과 화면 구성의 출발점으로 쓸 수 있습니다. 다른 디자인 스킬과 비교하며 자기 작업 방식에 맞는 것을 고를 때 함께 살펴보기 좋습니다.",
+   tags:"웹디자인 기본",
+   reason:"웹디자인 기본기를 다루는 스킬로, 다른 디자인 스킬과 비교하며 골라 쓰기 좋습니다."},
+
+  {repo:"zarazhangrui/frontend-slides", stars:34529, cats:["ppt","material"], badge:"strong",
+   desc:"코딩 에이전트로 웹 슬라이드 제작",
+   summary:"코딩 에이전트에게 지시해 브라우저에서 여는 웹 슬라이드를 만드는 스킬입니다. 인터랙티브 HTML 강의처럼 링크 하나로 공유하는 수업 슬라이드에 잘 맞지만, 파워포인트 파일이 꼭 필요한 제출용으로는 변환이 따로 필요합니다.",
+   tags:"슬라이드 프레젠테이션 웹 발표 수업자료 frontend",
+   reason:"코딩 에이전트로 웹 슬라이드를 만드는 방식이라, 인터랙티브 HTML 강의처럼 브라우저에서 바로 여는 수업 슬라이드를 제작할 때 잘 맞습니다."},
+  {repo:"op7418/guizang-ppt-skill", stars:31351, cats:["ppt"], badge:"",
+   desc:"HTML 슬라이드 덱 생성 스킬",
+   summary:"주제와 내용을 주면 HTML 슬라이드 덱을 생성해 주는 스킬입니다. 웹 기반 발표 자료를 빠르게 뽑아내야 할 때 유용하며, 생성된 덱의 글자와 레이아웃은 발표 전에 한 번 검수하는 것이 좋습니다.",
+   tags:"HTML 슬라이드 덱 생성 ppt",
+   reason:"HTML 슬라이드 덱을 생성하는 스킬로, 웹 기반 발표 자료를 빠르게 뽑아낼 때 유용합니다."},
+  {repo:"chuspeeism/dashi-ppt-skill", stars:11857, cats:["ppt"], badge:"",
+   desc:"브라우저 편집 프레젠테이션 스킬",
+   summary:"만든 프레젠테이션을 브라우저에서 바로 열어 편집할 수 있는 스킬입니다. 수업 직전에 문구나 순서를 손봐야 하는 교사에게 편하고, 별도 프로그램 설치 없이 공유하기도 쉽습니다.",
+   tags:"브라우저 편집 프레젠테이션 슬라이드",
+   reason:"브라우저에서 바로 편집할 수 있어, 만든 슬라이드를 수업 직전에 손보기 편합니다."},
+  {repo:"addsumtech/slides_maker", stars:737, cats:["ppt"], badge:"",
+   desc:"문서·코드를 편집 가능한 PPTX로",
+   summary:"문서나 코드를 편집 가능한 PPTX 파일로 바꿔주는 스킬입니다. 학교에서 파워포인트 파일로 제출·공유해야 하는 상황에 강점이 있으며, 변환 후에는 글꼴과 줄바꿈이 깨지지 않았는지 확인이 필요합니다.",
+   tags:"PPTX 변환 문서 코드 편집 가능 파워포인트",
+   reason:"문서나 코드를 편집 가능한 PPTX로 바꿔주므로, 학교에서 파워포인트 파일로 제출·공유해야 할 때 강점이 있습니다."},
+  {repo:"Akxan/ppt-agent-skill", stars:262, cats:["ppt"], badge:"",
+   desc:"AI 프레젠테이션 생성 스킬",
+   summary:"AI가 프레젠테이션 초안을 생성해 주는 스킬입니다. 빈 슬라이드에서 시작하는 부담을 줄여주므로 초안 제작용으로 살펴볼 만하고, 완성본은 내용 정확도를 직접 다듬어야 합니다.",
+   tags:"AI 프레젠테이션 생성 자동",
+   reason:"AI가 프레젠테이션을 생성하는 스킬로, 초안을 빠르게 만드는 용도로 살펴볼 만합니다."},
+
+  {repo:"thesysdev/openui", stars:23761, cats:["html"], badge:"strong",
+   desc:"AI 답을 화면 UI로 그리는 생성형 UI 표준",
+   summary:"AI의 답을 텍스트가 아닌 실제 화면 UI로 그려주는 생성형 UI 표준입니다. 학생용 인터랙티브 도구나 대시보드형 웹앱의 방향을 잡을 때 핵심 참고가 되며, 개발 지식이 어느 정도 있는 분께 더 잘 맞습니다.",
+   tags:"생성형 UI 화면 인터페이스 openui 표준",
+   reason:"AI의 답을 텍스트가 아닌 화면 UI로 그려주는 표준이라, 학생용 인터랙티브 도구나 대시보드형 웹앱의 방향을 잡을 때 핵심 참고가 됩니다."},
+  {repo:"Agents365-ai/drawio-skill", stars:11290, cats:["html"], badge:"",
+   desc:"자연어를 다이어그램으로",
+   summary:"말로 설명한 내용을 다이어그램으로 바꿔주는 스킬입니다. 수업 개념도·흐름도를 자료에 넣을 때 그리는 시간을 크게 줄여주며, 복잡한 구조는 단계별로 나눠 설명할수록 결과가 정확합니다.",
+   tags:"다이어그램 drawio 자연어 도식 흐름도",
+   reason:"말로 설명하면 다이어그램으로 바꿔주므로, 수업 개념도·흐름도를 자료에 넣을 때 시간을 크게 줄여줍니다."},
+  {repo:"larashero3-dotcom/lieflat-charts", stars:7165, cats:["html"], badge:"",
+   desc:"인터랙티브 HTML 차트 스킬",
+   summary:"인터랙티브 HTML 차트를 만들어 주는 스킬로, 데이터 수업이나 설문 결과 공유 자료에 바로 활용할 수 있습니다. 숫자가 들어가는 자료인 만큼 원본 데이터와 차트 값이 맞는지 확인하고 쓰세요.",
+   tags:"차트 그래프 데이터 시각화 인터랙티브",
+   reason:"인터랙티브 HTML 차트를 만드는 스킬이라, 데이터 수업이나 설문 결과 공유 자료에 바로 활용할 수 있습니다."},
+  {repo:"plannotator/effective-html", stars:4441, cats:["html","material"], badge:"rec",
+   desc:"HTML 아티팩트·프로토타입 스킬",
+   summary:"HTML 아티팩트와 프로토타입 제작에 특화된 스킬입니다. 인터랙티브 강의·학습 자료를 만들 때 실용적이며, 아이디어를 빠르게 화면으로 확인하고 싶은 분께 잘 맞습니다.",
+   tags:"HTML 아티팩트 프로토타입 효과적인 자료",
+   reason:"HTML 아티팩트와 프로토타입 제작에 특화돼 있어, 인터랙티브 강의·학습 자료를 만들 때 실용적입니다."},
+  {repo:"bentossell/visualise", stars:493, cats:["html"], badge:"",
+   desc:"인터랙티브 시각화 스킬",
+   summary:"개념을 인터랙티브하게 시각화해 보여주는 스킬입니다. 추상적인 내용을 눈으로 이해시켜야 하는 수업 자료에 어울리며, 시각화가 개념을 왜곡하지 않는지 검토가 필요합니다.",
+   tags:"시각화 인터랙티브 visualise",
+   reason:"개념을 인터랙티브하게 시각화하는 스킬로, 추상적인 내용을 눈으로 보여주는 자료에 어울립니다."},
+
+  {repo:"stablyai/orca", stars:183763, cats:["agent"], badge:"strong",
+   desc:"구독으로 AI 봇 여러 개 운용",
+   summary:"구독 하나로 AI 봇 여러 개를 운용할 수 있게 해주는 도구입니다. 에이전트 웹앱을 구상할 때 구조를 참고하기 좋은 대표 사례지만, 본격 운용 전에는 요금제와 사용 한도를 먼저 확인하세요.",
+   tags:"AI 봇 여러 개 운용 오케스트레이션 구독 orca",
+   reason:"구독 하나로 AI 봇 여러 개를 운용하는 도구라, 에이전트 웹앱을 구상할 때 구조를 참고하기 좋은 대표 사례입니다."},
+  {repo:"langbot-app/LangBot", stars:24836, cats:["agent"], badge:"interest",
+   desc:"채팅방 AI 봇",
+   summary:"채팅방에 AI 봇을 붙여 대화형으로 운용하는 도구입니다. 학급·동아리 소통 채널에 봇을 얹는 아이디어를 시험해보기 좋지만, 학생 채널에 쓸 때는 개인정보와 답변 검수 기준을 먼저 정해야 합니다.",
+   tags:"채팅방 봇 메신저 langbot",
+   reason:"채팅방에 AI 봇을 붙이는 도구로, 학급·동아리 소통 채널에 봇을 얹는 아이디어를 시험해보기 좋습니다."},
+  {repo:"expo/skills", stars:4410, cats:["agent"], badge:"",
+   desc:"Expo 프로젝트용 에이전트 스킬",
+   summary:"Expo 앱 프로젝트용 공식 에이전트 스킬 모음입니다. 앱 제작 수업이나 프로젝트에서 에이전트 활용법을 보여주기 좋으며, Expo를 쓰지 않는 작업에는 맞지 않을 수 있습니다.",
+   tags:"expo 앱 개발 모바일 에이전트",
+   reason:"Expo 프로젝트용 공식 스킬 모음이라, 앱 제작 수업이나 프로젝트에서 에이전트 활용법을 보여주기 좋습니다."},
+  {repo:"Owl-Listener/designer-skills", stars:3713, cats:["agent"], badge:"",
+   desc:"디자인 에이전트 스킬 모음",
+   summary:"디자인 작업을 맡는 에이전트용 스킬 모음입니다. 디자인 카테고리의 다른 스킬들과 조합해 쓰기 좋고, 모음집 특성상 필요한 것만 골라 설치하는 편이 효율적입니다.",
+   tags:"디자이너 에이전트 스킬 모음",
+   reason:"디자인 작업을 맡는 에이전트용 스킬 모음이라, 디자인 카테고리 스킬들과 조합해 쓰기 좋습니다."},
+  {repo:"softaworks/agent-toolkit", stars:2772, cats:["agent"], badge:"",
+   desc:"코딩 에이전트 스킬 모음",
+   summary:"코딩 에이전트용 스킬 툴킷으로, 개발 워크플로 전반에 쓸 스킬을 한 번에 살펴볼 수 있습니다. 코딩 에이전트를 일상적으로 쓰는 분께 좋으며, 겹치는 스킬은 정리해 두는 것이 좋습니다.",
+   tags:"코딩 에이전트 툴킷 모음",
+   reason:"코딩 에이전트용 스킬 툴킷으로, 개발 워크플로 전반에 쓸 스킬을 한 번에 살펴볼 수 있습니다."},
+  {repo:"LeoYeAI/agent-master-skills", stars:2266, cats:["agent"], badge:"",
+   desc:"에이전트 스킬 2700+ 큐레이션",
+   summary:"에이전트 스킬 2,700개 이상을 큐레이션한 목록입니다. 이 보드에 없는 스킬을 더 찾을 때 탐색 출발점으로 좋지만, 목록이 큰 만큼 개별 스킬의 품질은 직접 확인해야 합니다.",
+   tags:"큐레이션 목록 2700 에이전트 스킬 모음",
+   reason:"에이전트 스킬 2,700개 이상을 큐레이션한 목록이라, 이 보드에 없는 스킬을 더 찾을 때 탐색 출발점으로 좋습니다."},
+
+  {repo:"GarethManning/education-agent-skills", stars:1149, cats:["edu","material"], badge:"strong",
+   desc:"근거 기반 교수·교육과정 에이전트 스킬 165개",
+   summary:"근거 기반 교수법·교육과정 스킬 165개를 모은 교육 특화 모음입니다. 수업 설계와 교육자료 제작의 뼈대로 삼기 가장 좋으며, 양이 많아 목적에 맞는 스킬부터 골라 쓰는 것을 권합니다.",
+   tags:"교육 교수법 교육과정 근거 기반 수업 설계 165",
+   reason:"근거 기반 교수·교육과정 스킬 165개를 모은 교육 특화 모음이라, 수업 설계와 교육자료 제작의 뼈대로 삼기 가장 좋습니다."},
+  {repo:"HKUDS/Game-Anything", stars:7470, cats:["edu","material"], badge:"rec",
+   desc:"배우는 주제를 게임으로",
+   summary:"배우는 주제를 게임 형태로 바꿔주는 스킬입니다. 학생 참여를 끌어내는 수업 활동 자료를 만들 때 강력하지만, 게임 요소가 학습 목표를 가리지 않도록 규칙을 단순하게 유지하는 것이 좋습니다.",
+   tags:"게임 학습 게이미피케이션 주제",
+   reason:"배우는 주제를 게임으로 바꿔주므로, 학생 참여를 끌어내는 수업 활동 자료를 만들 때 강력합니다."},
+  {repo:"koukekoukej-glitch/feynman-tutor", stars:38, cats:["edu"], badge:"",
+   desc:"파인만 기법 튜터 스킬",
+   summary:"파인만 기법, 즉 스스로 설명해 보며 배우는 방식으로 가르치는 튜터 스킬입니다. 학생이 개념을 자기 말로 풀어내는 활동을 설계할 때 참고할 수 있으며, 스타 수가 적어 사용 후기가 적은 점은 감안하세요.",
+   tags:"파인만 튜터 설명 학습법",
+   reason:"파인만 기법으로 가르치는 튜터 스킬이라, 학생이 스스로 설명하며 배우는 활동을 설계할 때 참고할 수 있습니다."},
+  {repo:"Aisland-SJL/Aisland-teach", stars:20, cats:["edu"], badge:"",
+   desc:"수준별 가르치기 스킬",
+   summary:"학습자 수준에 맞춰 설명의 깊이를 조절해 가르치는 스킬입니다. 수준별 자료를 나눠 만들 때 아이디어를 얻을 수 있으며, 아직 초기 단계 저장소라 안정성은 직접 확인이 필요합니다.",
+   tags:"수준별 맞춤 가르치기 단계별",
+   reason:"학습자 수준에 맞춰 가르치는 스킬로, 수준별 자료를 나눠 만들 때 아이디어를 얻을 수 있습니다."},
+
+  {repo:"nextlevelbuilder/ui-ux-pro-max-skill", stars:161778, cats:["uiux"], badge:"strong",
+   desc:"UI/UX 프로 스킬",
+   summary:"UI/UX 전문 스킬의 대표 주자로, 화면 설계와 디자인 시스템 적용을 폭넓게 돕습니다. 웹앱 화면 품질을 끌어올리는 기본 장착 후보이며, 기능이 많은 만큼 처음에는 핵심 사용법부터 익히는 편이 좋습니다.",
+   tags:"UI UX 프로 디자인 시스템 인터페이스",
+   reason:"UI/UX 전문 스킬의 대표 주자로, 웹앱 화면 품질을 끌어올리는 기본 장착 후보입니다."},
+  {repo:"heydamir/unslop", stars:28356, cats:["uiux"], badge:"rec",
+   desc:"AI 티 제거 다듬기",
+   summary:"AI가 만든 티가 나는 결과물을 자연스럽게 다듬어주는 스킬입니다. 다른 디자인 스킬로 만든 화면의 마무리 단계에 조합하기 좋으며, 다듬은 뒤에는 원래 의도가 흐려지지 않았는지 확인하세요.",
+   tags:"AI 티 제거 다듬기 자연스럽게 unslop",
+   reason:"AI가 만든 티가 나는 결과물을 다듬어주는 스킬이라, 다른 디자인 스킬로 만든 화면의 마무리 단계에 조합하기 좋습니다."},
+  {repo:"ibelick/ui-skills", stars:12017, cats:["uiux"], badge:"",
+   desc:"UI 스킬 모음",
+   summary:"UI 스킬을 모아둔 모음집으로, 화면 요소별로 필요한 스킬을 골라 쓰기 편합니다. UI 작업이 잦은 분께 좋고, 모음집이라 전체 설치보다 선별 설치를 권합니다.",
+   tags:"UI 스킬 모음 인터페이스",
+   reason:"UI 스킬을 모아둔 모음집으로, 화면 요소별 스킬을 골라 쓰기 편합니다."},
+  {repo:"dickwu/apple-design-skill", stars:7453, cats:["uiux"], badge:"",
+   desc:"애플 디자인 가이드 스킬",
+   summary:"애플 디자인 가이드를 따르는 화면을 만들도록 돕는 스킬입니다. 깔끔하고 익숙한 화면 문법을 적용하고 싶을 때 좋으며, 애플 플랫폼이 아닌 환경에서는 가이드 일부를 조정해야 할 수 있습니다.",
+   tags:"애플 디자인 가이드 HIG iOS",
+   reason:"애플 디자인 가이드를 따르는 스킬이라, 깔끔하고 익숙한 화면 문법을 적용하고 싶을 때 좋습니다."},
+  {repo:"Jakubantalik/transitions.dev", stars:6804, cats:["uiux"], badge:"",
+   desc:"모션·전환 스킬",
+   summary:"모션과 화면 전환에 특화된 스킬로, 움직임의 종류와 강도를 세밀하게 다룰 수 있습니다. 인터랙티브 HTML 자료에 절제된 움직임을 넣을 때 참고하기 좋고, 과한 모션은 수업 집중을 해칠 수 있어 주의하세요.",
+   tags:"모션 전환 애니메이션 transitions",
+   reason:"모션과 화면 전환에 특화된 스킬로, 인터랙티브 HTML 자료에 절제된 움직임을 넣을 때 참고하기 좋습니다."},
+  {repo:"ehmo/platform-design-skills", stars:686, cats:["uiux"], badge:"",
+   desc:"플랫폼 디자인·접근성 가이드",
+   summary:"플랫폼 디자인과 접근성 가이드를 다루는 스킬입니다. 누구나 쓰기 편한 학교 웹앱을 만들 때 챙겨볼 만하며, 접근성은 마지막 점검이 아니라 설계 단계부터 반영할수록 효과가 큽니다.",
+   tags:"플랫폼 디자인 접근성 가이드",
+   reason:"플랫폼 디자인과 접근성 가이드를 다뤄, 누구나 쓰기 편한 학교 웹앱을 만들 때 챙겨볼 만합니다."}
+];
+SKILLS.forEach(function(s){
+  s.url = "https://github.com/" + s.repo;
+  s.zip = s.url + "/archive/HEAD.zip";
+  s.name = s.repo.split("/")[1];
+  s.owner = s.repo.split("/")[0];
+});
+var BY_REPO = {}; SKILLS.forEach(function(s){ BY_REPO[s.repo]=s; });
+var BADGE = {
+  strong:{label:"★ 강력 추천",cls:"rec-strong",w:3},
+  rec:{label:"● 추천",cls:"rec",w:2},
+  interest:{label:"◆ 관심",cls:"interest",w:1}
+};
+
+/* ---------- state (이 화면을 열어둔 동안만 유지) ---------- */
+var state = { q:"", cat:"all", sort:"stars", view:"grid", density:"wide", onlyStrong:false, onlyFav:false };
+var stack = [], favorites = [], compare = [];
+
+var $ = function(id){ return document.getElementById(id); };
+var main = $("main"), chipsEl = $("chips");
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function fmt(n){ return n.toLocaleString("ko-KR"); }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function starSvg(size,filled){
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="'+(filled?"currentColor":"none")+'" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.45l-5.8 3.05 1.1-6.47L2.6 9.45l6.5-.95z"/></svg>';
+}
+function downloadSvg(){
+  return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>';
+}
+
+/* ---------- theme ---------- */
+var themeBtn = $("themeBtn");
+function isDark(){
+  var t = document.documentElement.getAttribute("data-theme");
+  if(t) return t==="dark";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches;
+}
+function syncThemeBtn(){ themeBtn.textContent = isDark() ? "☀️ 라이트 모드" : "🌙 다크 모드"; }
+themeBtn.addEventListener("click",function(){
+  document.documentElement.setAttribute("data-theme", isDark() ? "light" : "dark");
+  syncThemeBtn();
+});
+syncThemeBtn();
+
+/* ---------- stats count-up ---------- */
+function countUp(el,target){
+  if(reduced){ el.textContent = fmt(target); return; }
+  var start = null, dur = 750;
+  function step(ts){
+    if(!start) start = ts;
+    var p = Math.min(1,(ts-start)/dur);
+    el.textContent = fmt(Math.round(target*(1-Math.pow(1-p,3))));
+    if(p<1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+countUp($("statTotal"), SKILLS.length);
+countUp($("statStrong"), SKILLS.filter(function(s){return s.badge==="strong";}).length);
+countUp($("statCats"), CATS.length);
+
+/* ---------- helpers ---------- */
+function catCount(id){ return SKILLS.filter(function(s){return s.cats.indexOf(id)>-1;}).length; }
+function catTop(id){
+  var items = SKILLS.filter(function(s){return s.cats.indexOf(id)>-1;});
+  items.sort(function(a,b){return b.stars-a.stars;});
+  return items[0] || null;
+}
+function hueOf(s){
+  var h = 0;
+  for(var i=0;i<s.repo.length;i++) h = (h*31 + s.repo.charCodeAt(i)) % 360;
+  return h;
+}
+function inStack(repo){ return stack.indexOf(repo)>-1; }
+function isFav(repo){ return favorites.indexOf(repo)>-1; }
+function inCompare(repo){ return compare.indexOf(repo)>-1; }
+function badgeHtml(s){
+  return s.badge ? '<span class="badge '+BADGE[s.badge].cls+'">'+BADGE[s.badge].label+'</span>' : "";
+}
+function catTagsHtml(s){
+  return s.cats.map(function(c){
+    return '<span class="cat-tag"><span class="dot" style="background:'+CAT[c].color+'"></span>'+esc(CAT[c].label)+'</span>';
+  }).join("");
+}
+
+/* ---------- preview mockups (CSS 목업, 실제 스크린샷 아님) ---------- */
+function previewType(s){
+  if(state.cat==="material" && s.cats.indexOf("material")>-1) return "material";
+  return s.cats[0];
+}
+var DEMO_LABEL = {
+  web:"테마 바꾸기", ppt:"다음 슬라이드", html:"차트 재생", agent:"답변 받기",
+  uiux:"눌러보기", material:"정답 보기"
+};
+function previewHtml(s, large){
+  var type = previewType(s);
+  var h = hueOf(s);
+  var head = esc(s.desc);
+  var name = esc(s.name);
+  var inner = "";
+  if(type==="web"){
+    inner = '<div class="pv-browser"><div class="pv-dots"><i></i><i></i><i></i></div>'
+      + '<div class="pv-name">'+name+'</div><div class="pv-head">'+head+'</div>'
+      + '<div class="pv-line" style="width:72%"></div><div class="pv-line" style="width:48%"></div>'
+      + '<span class="pv-cta">시작하기</span></div>';
+  } else if(type==="ppt"){
+    inner = '<div class="pv-slide"><div class="pv-num" data-pv-num>1</div>'
+      + '<div class="pv-name">'+name+'</div><div class="pv-head" data-pv-title>'+head+'</div>'
+      + '<div class="pv-bar" data-pv-bar style="width:64%"></div>'
+      + '<div class="pv-line" style="width:52%"></div>'
+      + '<div class="pv-pager"><i class="on"></i><i></i><i></i></div></div>';
+  } else if(type==="html"){
+    inner = '<div class="pv-name">'+name+'</div><div class="pv-head">'+head+'</div>'
+      + '<div class="pv-chart"><i></i><i></i><i></i><i></i></div>';
+  } else if(type==="agent"){
+    inner = '<div class="pv-name">'+name+'</div>'
+      + '<div class="pv-chat">'
+      + '<div class="pv-bubble me">'+head+' 도와줘</div>'
+      + '<div class="pv-bubble bot reply">좋아요, 단계별로 진행할게요 ✓</div>'
+      + '</div>';
+  } else if(type==="edu"){
+    inner = '<div class="pv-quiz"><div class="pv-name">'+name+' · 퀴즈</div>'
+      + '<div class="pv-head">이 스킬의 핵심은?</div>'
+      + '<div class="pv-opts">'
+      + '<button type="button" class="pv-opt" data-quiz="correct">'+head+'</button>'
+      + '<button type="button" class="pv-opt" data-quiz="wrong">단순 파일 복사</button>'
+      + '</div><div class="pv-feedback" data-pv-feedback aria-live="polite"></div></div>';
+  } else if(type==="uiux"){
+    var motion = s.name==="transitions.dev";
+    inner = '<div class="pv-comp"><div class="pv-name">'+name+'</div>'
+      + '<div class="pv-row"><span class="pv-pop">'+(motion?"모션 재생":"버튼")+'</span>'
+      + '<span class="pv-toggle" aria-hidden="true"></span></div>'
+      + '<div class="pv-row"><span class="pv-slider" aria-hidden="true"></span></div></div>';
+  } else { /* material */
+    inner = '<div class="pv-learn"><div class="pv-term">학습 카드 · '+name+'</div>'
+      + '<div class="pv-head">'+head+'</div>'
+      + '<div class="pv-answer">핵심만 골라 한 장으로 정리한 카드예요. 눌러서 확인해 보세요.</div></div>';
+  }
+  var demo = DEMO_LABEL[type]
+    ? '<button type="button" class="pv-demo" data-demo="'+type+'" aria-label="'+esc(s.name)+' 미리보기 데모: '+DEMO_LABEL[type]+'">'+DEMO_LABEL[type]+'</button>'
+    : "";
+  return '<div class="preview'+(large?" large":"")+'" style="--h:'+h+'" data-preview="'+type+'">'+inner+demo+'</div>';
+}
+var SLIDE_TITLES = ["핵심 개념 정리","예시로 이해하기","직접 해보기"];
+function bindPreviews(scope){
+  Array.prototype.forEach.call(scope.querySelectorAll("[data-demo]"),function(btn){
+    btn.addEventListener("click",function(e){
+      e.stopPropagation();
+      var pv = btn.closest(".preview"); if(!pv) return;
+      var type = btn.getAttribute("data-demo");
+      if(type==="ppt"){
+        var numEl = pv.querySelector("[data-pv-num]");
+        var titleEl = pv.querySelector("[data-pv-title]");
+        var barEl = pv.querySelector("[data-pv-bar]");
+        var dots = pv.querySelectorAll(".pv-pager i");
+        var cur = (parseInt(numEl.textContent,10) || 1) % 3;
+        numEl.textContent = cur+1;
+        titleEl.textContent = SLIDE_TITLES[cur];
+        barEl.style.width = [64,82,46][cur]+"%";
+        Array.prototype.forEach.call(dots,function(d,i){ d.classList.toggle("on", i===cur); });
+        return;
+      }
+      var on = pv.classList.toggle("played");
+      if(type==="html") btn.textContent = on ? "다시 재생" : "차트 재생";
+      if(type==="material") btn.textContent = on ? "정답 숨기기" : "정답 보기";
+      if(type==="web") btn.textContent = on ? "원래 테마" : "테마 바꾸기";
+      if(type==="agent") btn.textContent = on ? "답변 숨기기" : "답변 받기";
+    });
+  });
+  Array.prototype.forEach.call(scope.querySelectorAll("[data-quiz]"),function(btn){
+    btn.addEventListener("click",function(e){
+      e.stopPropagation();
+      var pv = btn.closest(".preview"); if(!pv) return;
+      var fb = pv.querySelector("[data-pv-feedback]");
+      Array.prototype.forEach.call(pv.querySelectorAll("[data-quiz]"),function(b){
+        b.classList.remove("correct","wrong");
+      });
+      if(btn.getAttribute("data-quiz")==="correct"){
+        btn.classList.add("correct");
+        fb.textContent = "✓ 정답이에요!";
+      } else {
+        btn.classList.add("wrong");
+        fb.textContent = "✕ 다시 생각해 보세요";
+      }
+    });
+  });
+}
+
+/* ---------- today pick (날짜 기준 고정) ---------- */
+function renderToday(){
+  var strong = SKILLS.filter(function(s){return s.badge==="strong";});
+  var day = Math.floor(Date.now()/86400000);
+  var s = strong[day % strong.length];
+  var dateLabel = new Date().toLocaleDateString("ko-KR",{month:"long",day:"numeric",weekday:"short"});
+  $("todayPick").innerHTML =
+      '<div class="t-main"><div class="t-lab">오늘의 추천 · '+esc(dateLabel)+' · ★ 강력 추천 중 하나</div>'
+    + '<h2><span class="owner">'+esc(s.owner)+' /</span> '+esc(s.name)+'</h2>'
+    + '<p>'+esc(s.summary)+'</p></div>'
+    + '<div class="t-star">★ '+fmt(s.stars)+'</div>'
+    + '<div class="t-actions">'
+    + '<button type="button" class="install-btn" data-install="'+esc(s.repo)+'">'+downloadSvg()+' 설치</button>'
+    + '<button type="button" class="mini-btn" data-detail="'+esc(s.repo)+'">상세 보기</button>'
+    + '</div>';
+  bindActionButtons($("todayPick"));
+}
+
+/* ---------- category cards ---------- */
+function renderCatCards(){
+  var topAll = SKILLS.slice().sort(function(a,b){return b.stars-a.stars;})[0];
+  var html = "";
+  var cards = [{id:"all",label:"전체 보기",color:"#0d9488",icon:"all",
+    desc:"7개 카테고리 스킬 전체를 스타순으로 한눈에 봅니다.",
+    count:SKILLS.length, top:topAll}];
+  CATS.forEach(function(c){
+    cards.push({id:c.id,label:c.label,color:c.color,icon:c.icon,desc:c.desc,
+      count:catCount(c.id), top:catTop(c.id)});
+  });
+  cards.forEach(function(c,i){
+    var active = state.cat===c.id;
+    html += '<button type="button" class="cat-card" style="--c:'+c.color+';--i:'+i+'" data-catcard="'+c.id+'" aria-pressed="'+active+'">'
+      + '<span class="cc-check" aria-hidden="true">✓</span>'
+      + '<span class="cc-top"><span class="cat-ico">'+icon(c.icon,21)+'</span>'
+      + '<span class="cc-name">'+esc(c.label)+'</span>'
+      + '<span class="cc-count"><b>'+c.count+'</b><span>스킬</span></span></span>'
+      + '<span class="cc-desc">'+esc(c.desc)+'</span>'
+      + (c.top ? '<span class="cc-top-skill">대표 <b>'+esc(c.top.name)+'</b><span class="st">★ '+fmt(c.top.stars)+'</span></span>' : "")
+      + '</button>';
+  });
+  $("catGrid").innerHTML = html;
+  Array.prototype.forEach.call($("catGrid").querySelectorAll("[data-catcard]"),function(btn){
+    btn.addEventListener("click",function(){
+      var id = btn.getAttribute("data-catcard");
+      state.cat = (state.cat===id && id!=="all") ? "all" : id;
+      syncFilterUi(); render();
+      $("resultLine").scrollIntoView({behavior: reduced?"auto":"smooth", block:"start"});
+    });
+  });
+}
+
+/* ---------- mini chart ---------- */
+function renderChart(){
+  var maxCount = Math.max.apply(null, CATS.map(function(c){return catCount(c.id);}));
+  $("chartRows").innerHTML = CATS.map(function(c,i){
+    var n = catCount(c.id), top = catTop(c.id);
+    var w = Math.round(n/maxCount*100);
+    return '<div class="chart-row"><span class="cl">'+esc(c.label)+'</span>'
+      + '<span class="bar"><span class="fill" style="--w:'+w+'%;--i:'+i+';background:'+c.color+';display:block"></span></span>'
+      + '<span class="cv"><b>'+n+'개</b> · 최고 ★ '+(top?fmt(top.stars):"-")+'</span></div>';
+  }).join("");
+}
+
+/* ---------- chips ---------- */
+function buildChips(){
+  var html = '<button type="button" class="chip" data-cat="all" aria-pressed="'+(state.cat==="all")+'">전체 <span class="n">'+SKILLS.length+'</span></button>';
+  CATS.forEach(function(c){
+    html += '<button type="button" class="chip" data-cat="'+c.id+'" aria-pressed="'+(state.cat===c.id)+'">'
+      + '<span class="dot" style="background:'+c.color+'"></span>'+esc(c.label)
+      + ' <span class="n">'+catCount(c.id)+'</span></button>';
+  });
+  html += '<button type="button" class="chip only-rec" id="onlyStrong" aria-pressed="'+state.onlyStrong+'">★ 강력 추천만</button>';
+  html += '<button type="button" class="chip only-fav" id="onlyFav" aria-pressed="'+state.onlyFav+'">♥ 즐겨찾기만 <span class="n">'+favorites.length+'</span></button>';
+  chipsEl.innerHTML = html;
+  Array.prototype.forEach.call(chipsEl.querySelectorAll("[data-cat]"),function(btn){
+    btn.addEventListener("click",function(){ state.cat = btn.getAttribute("data-cat"); syncFilterUi(); render(); });
+  });
+  $("onlyStrong").addEventListener("click",function(){ state.onlyStrong = !state.onlyStrong; buildChips(); render(); });
+  $("onlyFav").addEventListener("click",function(){ state.onlyFav = !state.onlyFav; buildChips(); render(); });
+}
+function syncFilterUi(){ buildChips(); renderCatCards(); }
+
+/* ---------- filtering / sorting ---------- */
+function filtered(){
+  var q = state.q.trim().toLowerCase();
+  var list = SKILLS.filter(function(s){
+    if(state.cat!=="all" && s.cats.indexOf(state.cat)===-1) return false;
+    if(state.onlyStrong && s.badge!=="strong") return false;
+    if(state.onlyFav && !isFav(s.repo)) return false;
+    if(q){
+      var hay = (s.repo+" "+s.desc+" "+s.summary+" "+s.tags+" "+s.cats.map(function(c){return CAT[c].label;}).join(" ")).toLowerCase();
+      var terms = q.split(/\s+/);
+      for(var i=0;i<terms.length;i++){ if(hay.indexOf(terms[i])===-1) return false; }
+    }
+    return true;
+  });
+  list.sort(function(a,b){
+    if(state.sort==="name") return a.repo.toLowerCase().localeCompare(b.repo.toLowerCase());
+    if(state.sort==="rec"){
+      var wa = a.badge?BADGE[a.badge].w:0, wb = b.badge?BADGE[b.badge].w:0;
+      if(wb!==wa) return wb-wa;
+    }
+    return b.stars-a.stars;
+  });
+  return list;
+}
+
+/* ---------- skill card ---------- */
+function cardHtml(s, rank, i){
+  var added = inStack(s.repo), fav = isFav(s.repo), cmp = inCompare(s.repo);
+  return '<article class="card" style="--i:'+Math.min(i,14)+'" tabindex="0" role="button" data-repo="'+esc(s.repo)+'" aria-label="'+esc(s.repo)+' 상세 보기">'
+    + previewHtml(s,false)
+    + '<div class="top"><span class="rank'+(rank<=3?" top3":"")+'">#'+rank+'</span>'+badgeHtml(s)
+    + '<button type="button" class="fav-btn" data-fav="'+esc(s.repo)+'" aria-pressed="'+fav+'" aria-label="'+esc(s.name)+' 즐겨찾기 '+(fav?"해제":"추가")+'" title="즐겨찾기">'+starSvg(18,fav)+'</button></div>'
+    + '<div class="repo"><span class="owner">'+esc(s.owner)+' /</span> '+esc(s.name)+'</div>'
+    + '<p class="tagline">'+esc(s.desc)+'</p>'
+    + '<p class="desc">'+esc(s.summary)+'</p>'
+    + '<div class="cats">'+catTagsHtml(s)+'</div>'
+    + '<div class="foot"><span class="stars">'+starSvg(16,true)+fmt(s.stars)+' <small>스타</small></span>'
+    + '<button type="button" class="install-btn" data-install="'+esc(s.repo)+'">'+downloadSvg()+' 설치</button></div>'
+    + '<div class="sub-actions">'
+    + '<button type="button" class="mini-btn'+(added?" added":"")+'" data-add="'+esc(s.repo)+'" aria-pressed="'+added+'">'+(added?"✓ 담김":"+ 내 스택")+'</button>'
+    + '<button type="button" class="mini-btn'+(cmp?" comparing":"")+'" data-compare="'+esc(s.repo)+'" aria-pressed="'+cmp+'">'+(cmp?"✓ 비교 중":"⇄ 비교")+'</button>'
+    + '</div>'
+    + '</article>';
+}
+
+function bindActionButtons(scope){
+  Array.prototype.forEach.call(scope.querySelectorAll("[data-install]"),function(btn){
+    btn.addEventListener("click",function(e){ e.stopPropagation(); openInstall(btn.getAttribute("data-install")); });
+  });
+  Array.prototype.forEach.call(scope.querySelectorAll("[data-detail]"),function(btn){
+    btn.addEventListener("click",function(e){ e.stopPropagation(); openDetail(btn.getAttribute("data-detail")); });
+  });
+  Array.prototype.forEach.call(scope.querySelectorAll("[data-add]"),function(btn){
+    btn.addEventListener("click",function(e){ e.stopPropagation(); toggleStack(btn.getAttribute("data-add")); });
+  });
+  Array.prototype.forEach.call(scope.querySelectorAll("[data-fav]"),function(btn){
+    btn.addEventListener("click",function(e){ e.stopPropagation(); toggleFav(btn.getAttribute("data-fav")); });
+  });
+  Array.prototype.forEach.call(scope.querySelectorAll("[data-compare]"),function(btn){
+    btn.addEventListener("click",function(e){ e.stopPropagation(); toggleCompare(btn.getAttribute("data-compare")); });
+  });
+}
+function bindCards(scope){
+  Array.prototype.forEach.call(scope.querySelectorAll(".card"),function(card){
+    card.addEventListener("click",function(e){
+      if(e.target.closest("button,a,.preview")) return;
+      openDetail(card.getAttribute("data-repo"));
+    });
+    card.addEventListener("keydown",function(e){
+      if(e.target!==card) return;
+      if(e.key==="Enter" || e.key===" "){ e.preventDefault(); openDetail(card.getAttribute("data-repo")); }
+    });
+  });
+  bindActionButtons(scope);
+  bindPreviews(scope);
+}
+
+/* ---------- render ---------- */
+var SORT_LABEL = {stars:"스타 내림차순", rec:"추천순 (강력 추천 → 스타순)", name:"이름순"};
+function render(){
+  var list = filtered();
+  $("resCount").textContent = list.length+"개";
+  var scope = state.cat==="all" ? "전체 스킬" : CAT[state.cat].label;
+  if(state.onlyStrong) scope += " · 강력 추천만";
+  if(state.onlyFav) scope += " · 즐겨찾기만";
+  if(state.q.trim()) scope += ' · "'+state.q.trim()+'" 검색';
+  $("resDesc").textContent = scope+" · "+SORT_LABEL[state.sort];
+
+  if(!list.length){
+    main.innerHTML = '<div class="empty"><div class="big">조건에 맞는 스킬이 없어요</div>'
+      + (state.onlyFav && !favorites.length
+          ? '아직 즐겨찾기한 스킬이 없어요. 카드 오른쪽 위 별표를 눌러 모아 보세요.<br>'
+          : '검색어를 줄이거나 카테고리를 바꿔 보세요.<br>')
+      + '<button type="button" id="resetBtn">필터 초기화</button></div>';
+    $("resetBtn").addEventListener("click",resetFilters);
+    return;
+  }
+
+  if(state.view==="grid"){
+    main.innerHTML = '<div class="grid'+(state.density==="compact"?" compact":"")+'">'
+      + list.map(function(s,i){ return cardHtml(s,i+1,i); }).join("")
+      + '</div>';
+  } else {
+    var cols = state.cat==="all" ? CATS : [CAT[state.cat]];
+    var html = '<div class="board'+(state.density==="compact"?" compact":"")+'">';
+    cols.forEach(function(c){
+      var items = list.filter(function(s){ return s.cats.indexOf(c.id)>-1; });
+      var sum = items.reduce(function(a,s){return a+s.stars;},0);
+      html += '<section class="col"><div class="col-head">'
+        + '<span class="dot" style="background:'+c.color+'"></span><h3>'+esc(c.label)+'</h3>'
+        + '<span class="n">'+items.length+'개</span>'
+        + (items.length?'<span class="sum">★ '+fmt(sum)+'</span>':"")
+        + '</div>';
+      if(items.length){
+        html += items.map(function(s,i){ return cardHtml(s,i+1,i); }).join("");
+      } else {
+        html += '<div class="col-empty">조건에 맞는 스킬이 없어요</div>';
+      }
+      html += '</section>';
+    });
+    html += '</div>';
+    main.innerHTML = html;
+  }
+  bindCards(main);
+}
+function resetFilters(){
+  state.q=""; state.cat="all"; state.onlyStrong=false; state.onlyFav=false;
+  $("q").value=""; $("searchBox").classList.remove("has-q");
+  syncFilterUi(); render();
+}
+
+/* ---------- controls ---------- */
+var qInput = $("q");
+qInput.addEventListener("input",function(){
+  state.q = qInput.value;
+  $("searchBox").classList.toggle("has-q", !!qInput.value);
+  render();
+});
+$("clearQ").addEventListener("click",function(){
+  qInput.value=""; state.q=""; $("searchBox").classList.remove("has-q"); render(); qInput.focus();
+});
+$("sort").addEventListener("change",function(){ state.sort = this.value; render(); });
+$("viewGrid").addEventListener("click",function(){ setView("grid"); });
+$("viewBoard").addEventListener("click",function(){ setView("board"); });
+function setView(v){
+  state.view=v;
+  $("viewGrid").setAttribute("aria-pressed", v==="grid");
+  $("viewBoard").setAttribute("aria-pressed", v==="board");
+  render();
+}
+$("densityWide").addEventListener("click",function(){ setDensity("wide"); });
+$("densityCompact").addEventListener("click",function(){ setDensity("compact"); });
+function setDensity(d){
+  state.density=d;
+  $("densityWide").setAttribute("aria-pressed", d==="wide");
+  $("densityCompact").setAttribute("aria-pressed", d==="compact");
+  render();
+}
+
+/* ---------- drawers / modal ---------- */
+var scrim = $("scrim"), openDrawerEl = null, lastFocus = null, compareOpen = false;
+function openDrawer(el){
+  lastFocus = document.activeElement;
+  ["detailDrawer","installDrawer","stackDrawer"].forEach(function(id){
+    var d=$(id); if(d!==el){ d.classList.remove("open"); d.hidden=true; }
+  });
+  el.hidden=false;
+  requestAnimationFrame(function(){ el.classList.add("open"); scrim.classList.add("open"); });
+  openDrawerEl = el;
+  var x = el.querySelector("[data-close]"); if(x) x.focus();
+}
+function closeDrawers(){
+  ["detailDrawer","installDrawer","stackDrawer"].forEach(function(id){
+    var d=$(id); d.classList.remove("open");
+    setTimeout(function(){ if(!d.classList.contains("open")) d.hidden=true; }, reduced?0:330);
+  });
+  if(!compareOpen) scrim.classList.remove("open");
+  openDrawerEl = null;
+  if(lastFocus && lastFocus.focus) lastFocus.focus();
+}
+function closeCompare(){
+  compareOpen = false;
+  $("compareModal").classList.remove("open");
+  if(!openDrawerEl) scrim.classList.remove("open");
+}
+scrim.addEventListener("click",function(){ closeDrawers(); closeCompare(); });
+Array.prototype.forEach.call(document.querySelectorAll("[data-close]"),function(b){
+  b.addEventListener("click",closeDrawers);
+});
+$("compareClose").addEventListener("click",closeCompare);
+$("compareModal").addEventListener("click",function(e){
+  if(e.target===this) closeCompare();
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){
+    if(compareOpen) closeCompare();
+    else if(openDrawerEl) closeDrawers();
+    return;
+  }
+  if(e.key==="/" && !e.metaKey && !e.ctrlKey && !e.altKey){
+    var t = e.target;
+    var typing = t && (t.tagName==="INPUT" || t.tagName==="TEXTAREA" || t.tagName==="SELECT" || t.isContentEditable);
+    if(!typing){
+      e.preventDefault();
+      qInput.focus(); qInput.select();
+      $("controls").scrollIntoView({behavior: reduced?"auto":"smooth", block:"start"});
+    }
+  }
+});
+
+/* ---------- detail ---------- */
+var EXAMPLES = {
+  web:{result:"브라우저에서 바로 열리는 홈페이지 화면이 나와요. 히어로 섹션, 메뉴, 카드 목록처럼 첫인상을 정하는 구성이 갖춰진 형태로 시작할 수 있습니다.",
+       scene:"학교·동아리 소개 페이지, 수업 프로젝트 발표 페이지의 첫 화면을 만들 때"},
+  ppt:{result:"슬라이드 덱 형태의 결과물이 나와요. 제목 슬라이드부터 본문, 마무리까지 흐름이 잡힌 발표 자료를 받아 내용만 다듬으면 됩니다.",
+       scene:"수업 발표, 연수·보고 자료처럼 제한 시간 안에 덱을 완성해야 할 때"},
+  html:{result:"브라우저에서 눌러보고 움직이는 인터랙티브 HTML 결과물이 나와요. 차트, 도식, 버튼 반응처럼 학생이 직접 조작하며 이해하는 화면이 됩니다.",
+       scene:"개념을 눈으로 보여주는 수업 자료, 데이터·설문 결과 공유 화면을 만들 때"},
+  agent:{result:"에이전트가 작업을 나눠 맡는 구성이나, 코딩 도구에 붙여 쓰는 스킬 세트가 결과물이에요. 반복 작업을 맡기고 사람은 검토에 집중할 수 있습니다.",
+       scene:"에이전트 웹앱을 구상하거나, 코딩 에이전트 작업 방식을 체계화하고 싶을 때"},
+  edu:{result:"수업 설계안, 튜터 대화, 학습 활동처럼 교육 현장에서 바로 쓰는 결과물이 나와요. 학습 목표에 맞춰 활동을 고르고 조정할 수 있습니다.",
+       scene:"새 단원 수업 설계, 수준별 활동지·퀴즈를 준비할 때"},
+  uiux:{result:"버튼·카드·전환 같은 화면 요소가 다듬어진 UI 결과물이 나와요. 같은 기능이라도 더 깔끔하고 쓰기 편한 화면으로 정리됩니다.",
+       scene:"만들어 둔 웹앱 화면을 다듬거나, 디자인 품질을 한 단계 올리고 싶을 때"},
+  material:{result:"학습 카드, 슬라이드, 인터랙티브 자료처럼 학생에게 바로 나눠줄 수 있는 교육자료가 나와요.",
+       scene:"수업 자료를 빠르게 제작해 인쇄·공유해야 할 때"}
+};
+function openDetail(repo){
+  var s = BY_REPO[repo]; if(!s) return;
+  var badge = s.badge ? badgeHtml(s) : '<span style="color:var(--muted);font-weight:700">일반</span>';
+  var added = inStack(s.repo), fav = isFav(s.repo), cmp = inCompare(s.repo);
+  var ex = EXAMPLES[s.cats[0]] || EXAMPLES.material;
+  $("detailBody").innerHTML =
+      previewHtml(s,true)
+    + '<p class="pv-note">위 미리보기는 이해를 돕기 위한 목업이라, 실제 결과물과 다를 수 있습니다. 버튼을 눌러 미니 데모를 확인해 보세요.</p>'
+    + '<p class="d-repo" style="margin-top:16px"><span class="owner">'+esc(s.owner)+' /</span> '+esc(s.name)+'</p>'
+    + '<p class="d-tagline">'+esc(s.desc)+'</p>'
+    + '<div class="cats" style="margin-bottom:16px">'+catTagsHtml(s)+'</div>'
+    + '<div class="d-meta">'
+    +   '<div class="cell"><div class="k">스타 (2026-12-15 확인)</div><div class="v">★ '+fmt(s.stars)+'</div></div>'
+    +   '<div class="cell"><div class="k">추천 등급</div><div class="v">'+badge+'</div></div>'
+    + '</div>'
+    + '<div class="d-sec">설명서 요약</div>'
+    + '<div class="d-summary">'+esc(s.summary)+'</div>'
+    + '<div class="d-sec">이런 결과물이 나와요</div>'
+    + '<div class="d-summary">'+esc(ex.result)+'</div>'
+    + '<div class="d-sec">대표 사용 장면</div>'
+    + '<div class="d-reason">'+esc(ex.scene)+'</div>'
+    + '<div class="d-sec">추천 이유</div>'
+    + '<div class="d-reason">'+esc(s.reason)+'</div>'
+    + '<div class="d-actions">'
+    +   '<button type="button" class="btn-primary" data-install="'+esc(s.repo)+'">'+downloadSvg()+' 설치하기</button>'
+    +   '<a class="btn-dark" href="'+esc(s.url)+'" target="_blank" rel="noopener">GitHub에서 열기 ↗</a>'
+    +   '<button type="button" class="btn-ghost'+(added?" added":"")+'" id="detailAdd" aria-pressed="'+added+'">'
+    +     (added?"✓ 내 스택에 담김 — 눌러서 빼기":"+ 내 스택에 담기")+'</button>'
+    +   '<button type="button" class="btn-ghost" id="detailFav" aria-pressed="'+fav+'">'
+    +     (fav?"★ 즐겨찾기 해제":"☆ 즐겨찾기에 추가")+'</button>'
+    +   '<button type="button" class="btn-ghost" id="detailCompare" aria-pressed="'+cmp+'">'
+    +     (cmp?"✓ 비교 목록에 있음 — 눌러서 빼기":"⇄ 비교 목록에 넣기")+'</button>'
+    + '</div>';
+  openDrawer($("detailDrawer"));
+  bindActionButtons($("detailBody"));
+  bindPreviews($("detailBody"));
+  $("detailAdd").addEventListener("click",function(){ toggleStack(s.repo); openDetail(s.repo); });
+  $("detailFav").addEventListener("click",function(){ toggleFav(s.repo); openDetail(s.repo); });
+  $("detailCompare").addEventListener("click",function(){ toggleCompare(s.repo); openDetail(s.repo); });
+}
+
+/* ---------- install ---------- */
+function aiPrompt(s){
+  return "다음 GitHub 스킬 저장소를 설치하고 사용법을 알려줘: "+s.url
+    + " 설치 전에 README와 라이선스를 먼저 확인하고, 설치 명령과 기본 사용 예시를 단계별로 설명해줘.";
+}
+function openInstall(repo){
+  var s = BY_REPO[repo]; if(!s) return;
+  var cloneCmd = "git clone "+s.url+".git";
+  $("installBody").innerHTML =
+      '<p class="d-repo"><span class="owner">'+esc(s.owner)+' /</span> '+esc(s.name)+'</p>'
+    + '<p class="d-tagline">'+esc(s.desc)+' · ★ '+fmt(s.stars)+'</p>'
+    + '<div class="install-opt"><h3>'+downloadSvg()+' ZIP으로 다운로드</h3>'
+    + '<p>저장소 전체를 ZIP 파일로 바로 내려받습니다. 압축을 풀면 스킬 파일을 확인할 수 있어요.</p>'
+    + '<a class="btn-primary" href="'+esc(s.zip)+'" target="_blank" rel="noopener">ZIP 다운로드 시작</a></div>'
+    + '<div class="install-opt"><h3>⌨ git clone으로 받기</h3>'
+    + '<p>터미널에서 아래 명령을 실행하면 저장소를 복제합니다. 업데이트를 받기 쉬운 방법이에요.</p>'
+    + '<div class="clone-box"><code>'+esc(cloneCmd)+'</code>'
+    + '<button type="button" id="copyClone">복사</button></div></div>'
+    + '<div class="install-opt"><h3>🤖 AI에게 설치 맡기기</h3>'
+    + '<p>아래 문장을 복사해 AI에게 붙여넣으면, 설치와 사용법을 단계별로 안내받을 수 있어요.</p>'
+    + '<div class="prompt-box">'+esc(aiPrompt(s))+'</div>'
+    + '<button type="button" class="btn-ghost" id="copyPrompt">프롬프트 복사</button></div>'
+    + '<div class="install-opt"><h3>GitHub에서 먼저 살펴보기</h3>'
+    + '<p>설명서와 예시, 최근 업데이트를 저장소에서 직접 확인하세요.</p>'
+    + '<a class="btn-dark" href="'+esc(s.url)+'" target="_blank" rel="noopener">GitHub에서 보기 ↗</a></div>'
+    + '<div class="caution"><span aria-hidden="true">⚠</span><span>설치 전 README와 라이선스를 꼭 확인하세요. 사용 조건과 필요한 환경이 저장소마다 다릅니다.</span></div>';
+  openDrawer($("installDrawer"));
+  $("copyClone").addEventListener("click",function(){ copyText(cloneCmd,"git clone 명령을 복사했어요"); });
+  $("copyPrompt").addEventListener("click",function(){ copyText(aiPrompt(s),"AI 설치 프롬프트를 복사했어요"); });
+}
+
+/* ---------- favorites ---------- */
+function toggleFav(repo){
+  var i = favorites.indexOf(repo);
+  if(i>-1){ favorites.splice(i,1); toast(BY_REPO[repo].name+" 즐겨찾기를 해제했어요"); }
+  else { favorites.push(repo); toast(BY_REPO[repo].name+"을(를) 즐겨찾기에 추가했어요"); }
+  buildChips(); render();
+}
+
+/* ---------- compare ---------- */
+function toggleCompare(repo){
+  var i = compare.indexOf(repo);
+  if(i>-1){ compare.splice(i,1); }
+  else {
+    if(compare.length>=3){ toast("비교는 최대 3개까지 고를 수 있어요"); return; }
+    compare.push(repo);
+    toast(BY_REPO[repo].name+"을(를) 비교 목록에 넣었어요 ("+compare.length+"/3)");
+  }
+  syncCompareBar(); render();
+}
+function syncCompareBar(){
+  var bar = $("compareBar");
+  bar.classList.toggle("show", compare.length>0);
+  $("compareNames").innerHTML = compare.length
+    ? "<span>비교 목록</span> " + compare.map(function(r){return esc(BY_REPO[r].name);}).join(" · ")
+      + (compare.length<2 ? ' <span>— 1개 더 골라주세요</span>' : "")
+    : "";
+  $("compareGo").disabled = compare.length<2;
+}
+$("compareClear").addEventListener("click",function(){
+  compare = []; syncCompareBar(); render(); toast("비교 목록을 비웠어요");
+});
+$("compareGo").addEventListener("click",function(){
+  if(compare.length<2) return;
+  var items = compare.map(function(r){return BY_REPO[r];});
+  var maxStars = Math.max.apply(null, items.map(function(s){return s.stars;}));
+  $("compareBody").innerHTML = '<div class="cmp-grid c'+items.length+'">'
+    + items.map(function(s){
+        return '<div class="cmp-col">'
+          + previewHtml(s,false)
+          + '<div class="cmp-name"><span class="owner">'+esc(s.owner)+' /</span> '+esc(s.name)+'</div>'
+          + '<div>'+(s.badge?badgeHtml(s):'<span style="color:var(--muted);font-weight:700;font-size:13px">일반</span>')+'</div>'
+          + '<div class="cmp-row"><div class="k">스타</div><div class="v big">★ '+fmt(s.stars)+(s.stars===maxStars?' <span style="font-size:12px;color:var(--amber)">가장 많음</span>':"")+'</div></div>'
+          + '<div class="cmp-row"><div class="k">카테고리</div><div class="v">'+s.cats.map(function(c){return CAT[c].label;}).join(", ")+'</div></div>'
+          + '<div class="cmp-row"><div class="k">한 줄 설명</div><div class="v">'+esc(s.desc)+'</div></div>'
+          + '<div class="cmp-row"><div class="k">설명서 요약</div><div class="v">'+esc(s.summary)+'</div></div>'
+          + '<button type="button" class="install-btn" data-install="'+esc(s.repo)+'">'+downloadSvg()+' 설치</button>'
+          + '</div>';
+      }).join("")
+    + '</div>';
+  compareOpen = true;
+  $("compareModal").classList.add("open");
+  scrim.classList.add("open");
+  bindActionButtons($("compareBody"));
+  bindPreviews($("compareBody"));
+  $("compareClose").focus();
+});
+
+/* ---------- stack ---------- */
+function toggleStack(repo){
+  var i = stack.indexOf(repo);
+  if(i>-1){ stack.splice(i,1); toast(BY_REPO[repo].name+"을(를) 내 스택에서 뺐어요"); }
+  else { stack.push(repo); toast(BY_REPO[repo].name+"을(를) 내 스택에 담았어요"); }
+  syncStackUi(); render();
+  if(openDrawerEl===$("stackDrawer")) renderStack();
+}
+function syncStackUi(){
+  $("stackCnt").textContent = stack.length;
+  $("statStack").textContent = stack.length;
+  $("stackHeadCnt").textContent = stack.length ? "("+stack.length+"개)" : "";
+}
+function stackMarkdown(){
+  var lines = ["# 내 GitHub 스킬 스택 ("+stack.length+"개)","","스타 수는 2026-12-15 확인 시점 값입니다.",""];
+  CATS.forEach(function(c){
+    var items = stack.map(function(r){return BY_REPO[r];}).filter(function(s){return s.cats.indexOf(c.id)>-1;});
+    if(!items.length) return;
+    lines.push("## "+c.label,"");
+    items.forEach(function(s){
+      lines.push("- ["+s.repo+"]("+s.url+") ★"+fmt(s.stars)+(s.badge?" ["+BADGE[s.badge].label.replace(/^[★●◆]\s*/,"")+"]":"")+" — "+s.desc);
+      lines.push("  - 요약: "+s.summary);
+      lines.push("  - 설치 ZIP: "+s.zip);
+    });
+    lines.push("");
+  });
+  return lines.join("\n");
+}
+function renderStack(){
+  var body = $("stackBody");
+  if(!stack.length){
+    body.innerHTML = '<div class="stack-empty">아직 담은 스킬이 없어요.<br>카드의 <strong>+ 내 스택</strong> 버튼으로<br>마음에 드는 스킬을 모아 보세요.</div>';
+    return;
+  }
+  var html = '<div class="stack-note">담은 목록은 이 화면을 열어둔 동안만 유지돼요. 창을 닫기 전에 아래에서 목록을 복사하거나 파일로 내려받아 보관하세요.</div>';
+  stack.forEach(function(repo){
+    var s = BY_REPO[repo];
+    html += '<div class="stack-item"><div class="info">'
+      + '<div class="nm">'+esc(s.repo)+'</div>'
+      + '<div class="sub">★ '+fmt(s.stars)+' · '+s.cats.map(function(c){return CAT[c].label;}).join(", ")
+      + (s.badge?' · '+BADGE[s.badge].label:"")
+      + '<br><a href="'+esc(s.url)+'" target="_blank" rel="noopener">GitHub ↗</a>'
+      + ' · <a href="'+esc(s.zip)+'" target="_blank" rel="noopener">ZIP 다운로드</a></div>'
+      + '</div><button type="button" class="rm-btn" data-rm="'+esc(s.repo)+'" aria-label="'+esc(s.repo)+' 빼기">✕</button></div>';
+  });
+  html += '<div class="d-actions">'
+    + '<button type="button" class="btn-primary" id="copyStack">목록 복사 (마크다운)</button>'
+    + '<button type="button" class="btn-ghost" id="dlStack">.md 파일로 내려받기</button>'
+    + '<button type="button" class="btn-ghost" id="clearStack" style="border-color:var(--line);color:var(--muted)">전부 비우기</button>'
+    + '</div>';
+  body.innerHTML = html;
+  Array.prototype.forEach.call(body.querySelectorAll("[data-rm]"),function(b){
+    b.addEventListener("click",function(){ toggleStack(b.getAttribute("data-rm")); });
+  });
+  $("copyStack").addEventListener("click",function(){ copyText(stackMarkdown(),"내 스택 목록을 복사했어요"); });
+  $("dlStack").addEventListener("click",function(){
+    var blob = new Blob([stackMarkdown()],{type:"text/markdown;charset=utf-8"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "my-github-skill-stack.md";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); },1000);
+    toast("스택 목록 파일을 내려받았어요");
+  });
+  $("clearStack").addEventListener("click",function(){
+    stack = []; syncStackUi(); render(); renderStack(); toast("내 스택을 비웠어요");
+  });
+}
+$("openStack").addEventListener("click",function(){ renderStack(); openDrawer($("stackDrawer")); });
+
+/* ---------- toast / copy ---------- */
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+}
+function copyText(text, okMsg){
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); toast(okMsg); }
+    catch(e){ toast("복사에 실패했어요. 직접 선택해 복사해 주세요"); }
+    ta.remove();
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast(okMsg); }, fallback);
+  } else fallback();
+}
+
+/* ---------- init ---------- */
+renderToday();
+renderCatCards();
+renderChart();
+buildChips();
+syncStackUi();
+syncCompareBar();
+render();
+})();
+</script>
+</body>
+</html>
