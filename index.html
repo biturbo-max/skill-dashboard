@@ -638,7 +638,7 @@
   </div>
 
   <div class="result-line" id="resultLine">
-    <span><strong id="resCount">34개</strong> <span id="resDesc">전체 스킬 · 스타 내림차순</span></span>
+    <span><strong id="resCount">35개</strong> <span id="resDesc">전체 스킬 · 스타 내림차순</span></span>
     <span class="asof">스타 수는 2026-12-15 GitHub 확인 시점 값</span>
   </div>
 
@@ -922,7 +922,12 @@ var SKILLS = [
    desc:"디자인 스타일 스킬 모음 (소프트 UI 포함)",
    summary:"클로드 코드·커서 등 AI 코딩 에이전트용 무료 UI 디자인 스킬 모음으로, 뉴모피즘 같은 스타일별 스킬을 골라 쓸 수 있습니다. 소프트 UI 스타일을 에이전트에게 바로 지시하고 싶을 때 살펴볼 만하지만, 스타 수가 아직 없어 품질은 직접 확인이 필요합니다.",
    tags:"디자인 스타일 스킬 뉴모피즘 소프트 ui 모음 skillsui",
-   reason:"스타일별 디자인 스킬 모음이라, 소프트 UI 같은 분위기를 에이전트에게 지시할 때 골라 쓰기 좋습니다."}
+   reason:"스타일별 디자인 스킬 모음이라, 소프트 UI 같은 분위기를 에이전트에게 지시할 때 골라 쓰기 좋습니다."},
+  {repo:"chrisryugj/kordoc", added:"2026-12-17", stars:3349, cats:["agent","material"], badge:"rec",
+   desc:"한글 공문서를 AI가 읽고 쓰는 도구",
+   summary:"HWP·HWPX·PDF·오피스·스캔 이미지를 마크다운으로 바꾸고, 마크다운을 다시 HWPX 공문서로 만들어 양식 채우기와 서식 보존 편집까지 해주는 라이브러리·CLI·MCP 서버입니다. 메모 몇 줄을 수신·제목·결재란 갖춘 한글 기안문으로 만드는 식이라, 학교 공문·기안 업무 자동화에 바로 닿습니다. 결재 전 내용 검수는 필수입니다.",
+   tags:"한글 hwp hwpx 공문서 기안문 문서 변환 MCP kordoc",
+   reason:"한글 공문서를 AI가 읽고 쓰게 해주는 도구라, 학교 기안·공문 업무를 에이전트에게 맡길 때 핵심 연결고리가 됩니다."}
 ];
 SKILLS.forEach(function(s){
   s.url = "https://github.com/" + s.repo;
