@@ -138,6 +138,7 @@
     background:var(--c);color:#fff;display:none;place-items:center;font-size:13px;font-weight:800;
   }
   .cat-card.special{background:linear-gradient(135deg,var(--amber-soft),var(--panel) 68%)}
+  .cat-card.new-special{background:linear-gradient(135deg,var(--teal-soft),var(--panel) 68%)}
   .cat-card.special .cc-name{letter-spacing:-.01em}
   .cat-card[aria-pressed="true"] .cc-check{display:grid}
   .cat-card[aria-pressed="true"] .cc-count{margin-right:26px}
@@ -249,6 +250,10 @@
   .badge.rec-strong{background:var(--amber-soft);color:var(--amber)}
   .badge.rec{background:var(--teal-soft);color:var(--teal-ink)}
   .badge.interest{background:var(--rose-soft);color:var(--rose)}
+  .badge.new{background:var(--teal);color:#fff;margin-left:0}
+  .card .top .badge{margin-left:0}
+  .card .top .fav-btn{margin-left:auto}
+  .cat-tag.new-tag{color:var(--teal-ink);background:var(--teal-soft);border-color:color-mix(in srgb,var(--teal) 42%,transparent)}
   .fav-btn{
     flex:none;width:38px;height:38px;border-radius:50%;cursor:pointer;
     border:1px solid var(--line);background:var(--panel2);color:var(--muted);
@@ -594,13 +599,13 @@
 
   <div class="sec-head">
     <h2>카테고리로 탐색</h2>
-    <p>카드를 누르면 해당 카테고리 스킬만 보여줍니다. TOP 10 카드는 좋아요 상위 10개를 1~10위 순위순으로 보여줍니다. 다시 누르면 전체로 돌아갑니다.</p>
+    <p>카드를 누르면 해당 카테고리 스킬만 보여줍니다. TOP 10 카드는 좋아요 상위 10개를, 이번 주 새로 추가 카드는 가장 최근에 수집된 스킬 묶음을 보여줍니다. 다시 누르면 전체로 돌아갑니다.</p>
   </div>
   <div class="cat-grid" id="catGrid" role="group" aria-label="카테고리 카드"></div>
 
   <section class="chart-panel" aria-label="카테고리별 통계">
     <h3>카테고리별 통계</h3>
-    <p class="cp-sub">막대는 스킬 수, 오른쪽 숫자는 카테고리 내 최고 스타입니다. TOP 10은 카테고리와 겹쳐 이 차트에서는 제외했습니다.</p>
+    <p class="cp-sub">막대는 스킬 수, 오른쪽 숫자는 카테고리 내 최고 스타입니다. TOP 10과 이번 주 새로 추가는 카테고리와 겹쳐 이 차트에서는 제외했습니다.</p>
     <div class="chart-rows" id="chartRows"></div>
   </section>
 
@@ -718,6 +723,12 @@ var CAT = {}; CATS.forEach(function(c){ CAT[c.id]=c; });
 var TOP10_CAT = {id:"top10", label:"GitHub 좋아요 TOP 10", color:"#b8860b", icon:"trophy",
   desc:"카테고리와 상관없이, 수집된 전체 스킬 중 좋아요(스타)를 가장 많이 받은 10개를 1~10위 순위순으로 소개합니다."};
 CAT[TOP10_CAT.id] = TOP10_CAT;
+/* 특별 카테고리: 가장 최근 added 날짜에 추가된 스킬 묶음.
+   목록을 하드코딩하지 않고 SKILLS의 added에서 매번 파생 계산하므로,
+   주간 수집 때 새 스킬에 added 날짜만 찍으면 이 카드가 자동으로 바뀝니다. */
+var NEW_CAT = {id:"new", label:"이번 주 새로 추가", color:"#0d9488", icon:"sparkle",
+  desc:"가장 최근에 대시보드에 추가된 스킬 묶음입니다."};
+CAT[NEW_CAT.id] = NEW_CAT;
 
 var ICONS = {
   all:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',
@@ -728,7 +739,8 @@ var ICONS = {
   book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
   layout:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
   pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
-  trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3"/><path d="M12 14v3M8.5 21h7M10 17h4l.7 4H9.3z"/>'
+  trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3"/><path d="M12 14v3M8.5 21h7M10 17h4l.7 4H9.3z"/>',
+  sparkle:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>'
 };
 function icon(name,size){
   return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[name]+'</svg>';
@@ -896,17 +908,17 @@ var SKILLS = [
    summary:"플랫폼 디자인과 접근성 가이드를 다루는 스킬입니다. 누구나 쓰기 편한 학교 웹앱을 만들 때 챙겨볼 만하며, 접근성은 마지막 점검이 아니라 설계 단계부터 반영할수록 효과가 큽니다.",
    tags:"플랫폼 디자인 접근성 가이드",
    reason:"플랫폼 디자인과 접근성 가이드를 다뤄, 누구나 쓰기 편한 학교 웹앱을 만들 때 챙겨볼 만합니다."},
-  {repo:"creativetimofficial/soft-ui-design-system", stars:219, cats:["uiux","web"], badge:"interest",
+  {repo:"creativetimofficial/soft-ui-design-system", added:"2026-12-17", stars:219, cats:["uiux","web"], badge:"interest",
    desc:"소프트 UI 디자인 시스템 (Bootstrap 5)",
    summary:"부드러운 그림자와 둥근 모서리의 소프트 UI 스타일을 Bootstrap 5 디자인 시스템으로 구현한 오픈소스입니다. 릴스에서 본 말랑한 위젯 느낌을 웹앱에 적용할 때 컴포넌트 참고로 좋으며, 스킬이 아니라 디자인 시스템이라 설치 방식은 README를 확인하세요.",
    tags:"소프트 UI soft ui 뉴모피즘 디자인 시스템 bootstrap 말랑",
    reason:"소프트 UI 스타일을 실제 컴포넌트로 구현한 디자인 시스템이라, 말랑한 위젯 느낌의 화면을 만들 때 참고하기 좋습니다."},
-  {repo:"larashero3-dotcom/lieflat-diagrams", stars:28, cats:["uiux","html"], badge:"interest",
+  {repo:"larashero3-dotcom/lieflat-diagrams", added:"2026-12-17", stars:28, cats:["uiux","html"], badge:"interest",
    desc:"리퀴드 글래스 다이어그램 스킬 35종",
    summary:"유리처럼 투명하고 부드러운 리퀴드 글래스 스타일 다이어그램 템플릿 35종을 담은 에이전트 스킬입니다. lieflat-charts와 같은 제작자라 차트와 도식을 같은 분위기로 맞추기 좋으며, 스타 수가 적어 초기 단계인 점은 감안하세요.",
    tags:"리퀴드 글래스 liquid glass 다이어그램 유리 소프트",
    reason:"리퀴드 글래스 스타일 다이어그램 스킬이라, 부드럽고 투명한 느낌의 도식을 자료에 넣을 때 어울립니다."},
-  {repo:"skillsui/claude-code-design-skills", stars:0, cats:["uiux"], badge:"",
+  {repo:"skillsui/claude-code-design-skills", added:"2026-12-17", stars:0, cats:["uiux"], badge:"",
    desc:"디자인 스타일 스킬 모음 (소프트 UI 포함)",
    summary:"클로드 코드·커서 등 AI 코딩 에이전트용 무료 UI 디자인 스킬 모음으로, 뉴모피즘 같은 스타일별 스킬을 골라 쓸 수 있습니다. 소프트 UI 스타일을 에이전트에게 바로 지시하고 싶을 때 살펴볼 만하지만, 스타 수가 아직 없어 품질은 직접 확인이 필요합니다.",
    tags:"디자인 스타일 스킬 뉴모피즘 소프트 ui 모음 skillsui",
@@ -936,6 +948,22 @@ function topRankOf(s){
   var list = top10List();
   for(var i=0;i<list.length;i++){ if(list[i].repo===s.repo) return i+1; }
   return 0;
+}
+
+/* 이번 주 새로 추가 파생 계산: added 날짜가 가장 최근인 스킬 묶음 */
+function latestAddedDate(){
+  var latest = "";
+  SKILLS.forEach(function(s){ if(s.added && s.added>latest) latest = s.added; });
+  return latest;
+}
+function newList(){
+  var latest = latestAddedDate();
+  if(!latest) return [];
+  return SKILLS.filter(function(s){ return s.added===latest; });
+}
+function isNewSkill(s){ return !!s.added && s.added===latestAddedDate(); }
+function newBadgeHtml(s){
+  return isNewSkill(s) ? '<span class="badge new" title="'+esc(s.added)+' 추가">NEW</span>' : "";
 }
 
 /* ---------- state (이 화면을 열어둔 동안만 유지) ---------- */
@@ -988,10 +1016,15 @@ countUp($("statCats"), CATS.length);
 /* ---------- helpers ---------- */
 function catCount(id){
   if(id==="top10") return top10List().length;
+  if(id==="new") return newList().length;
   return SKILLS.filter(function(s){return s.cats.indexOf(id)>-1;}).length;
 }
 function catTop(id){
   if(id==="top10") return top10List()[0] || null;
+  if(id==="new"){
+    var news = newList().slice().sort(function(a,b){return b.stars-a.stars;});
+    return news[0] || null;
+  }
   var items = SKILLS.filter(function(s){return s.cats.indexOf(id)>-1;});
   items.sort(function(a,b){return b.stars-a.stars;});
   return items[0] || null;
@@ -1142,14 +1175,17 @@ function renderCatCards(){
     desc:"7개 카테고리 스킬 전체를 스타순으로 한눈에 봅니다.",
     count:SKILLS.length, top:topAll, topLabel:"대표"},
     {id:TOP10_CAT.id,label:TOP10_CAT.label,color:TOP10_CAT.color,icon:TOP10_CAT.icon,
-    desc:TOP10_CAT.desc, count:catCount("top10"), top:catTop("top10"), topLabel:"1위", special:true}];
+    desc:TOP10_CAT.desc, count:catCount("top10"), top:catTop("top10"), topLabel:"1위", special:true},
+    {id:NEW_CAT.id,label:NEW_CAT.label,color:NEW_CAT.color,icon:NEW_CAT.icon,
+    desc:(latestAddedDate() ? latestAddedDate()+"에 추가된 스킬 "+catCount("new")+"개입니다. " : "")+"카테고리와 상관없이 가장 최근에 수집된 묶음만 모아 보여줍니다.",
+    count:catCount("new"), top:catTop("new"), topLabel:"최신", special:true, newSpecial:true}];
   CATS.forEach(function(c){
     cards.push({id:c.id,label:c.label,color:c.color,icon:c.icon,desc:c.desc,
       count:catCount(c.id), top:catTop(c.id), topLabel:"대표"});
   });
   cards.forEach(function(c,i){
     var active = state.cat===c.id;
-    html += '<button type="button" class="cat-card'+(c.special?" special":"")+'" style="--c:'+c.color+';--i:'+i+'" data-catcard="'+c.id+'" aria-pressed="'+active+'">'
+    html += '<button type="button" class="cat-card'+(c.special?" special":"")+(c.newSpecial?" new-special":"")+'" style="--c:'+c.color+';--i:'+i+'" data-catcard="'+c.id+'" aria-pressed="'+active+'">'
       + '<span class="cc-check" aria-hidden="true">✓</span>'
       + '<span class="cc-top"><span class="cat-ico">'+icon(c.icon,21)+'</span>'
       + '<span class="cc-name">'+esc(c.label)+'</span>'
@@ -1187,6 +1223,9 @@ function buildChips(){
   html += '<button type="button" class="chip" data-cat="top10" aria-pressed="'+(state.cat==="top10")+'">'
     + '<span class="dot" style="background:'+TOP10_CAT.color+'"></span>★ 좋아요 TOP 10'
     + ' <span class="n">'+catCount("top10")+'</span></button>';
+  html += '<button type="button" class="chip" data-cat="new" aria-pressed="'+(state.cat==="new")+'">'
+    + '<span class="dot" style="background:'+NEW_CAT.color+'"></span>✦ 이번 주 새로 추가'
+    + ' <span class="n">'+catCount("new")+'</span></button>';
   CATS.forEach(function(c){
     html += '<button type="button" class="chip" data-cat="'+c.id+'" aria-pressed="'+(state.cat===c.id)+'">'
       + '<span class="dot" style="background:'+c.color+'"></span>'+esc(c.label)
@@ -1208,14 +1247,18 @@ function filtered(){
   var q = state.q.trim().toLowerCase();
   var topRepos = state.cat==="top10"
     ? top10List().map(function(s){return s.repo;}) : null;
+  var newRepos = state.cat==="new"
+    ? newList().map(function(s){return s.repo;}) : null;
   var list = SKILLS.filter(function(s){
     if(state.cat==="top10"){ if(topRepos.indexOf(s.repo)===-1) return false; }
+    else if(state.cat==="new"){ if(newRepos.indexOf(s.repo)===-1) return false; }
     else if(state.cat!=="all" && s.cats.indexOf(state.cat)===-1) return false;
     if(state.onlyStrong && s.badge!=="strong") return false;
     if(state.onlyFav && !isFav(s.repo)) return false;
     if(q){
       var hay = (s.repo+" "+s.desc+" "+s.summary+" "+s.tags+" "+s.cats.map(function(c){return CAT[c].label;}).join(" ")
-        + (topRankOf(s) ? " 좋아요 top10 top 10 랭킹 순위" : "")).toLowerCase();
+        + (topRankOf(s) ? " 좋아요 top10 top 10 랭킹 순위" : "")
+        + (isNewSkill(s) ? " new 신규 이번 주 새로 추가 "+s.added : "")).toLowerCase();
       var terms = q.split(/\s+/);
       for(var i=0;i<terms.length;i++){ if(hay.indexOf(terms[i])===-1) return false; }
     }
@@ -1245,7 +1288,7 @@ function cardHtml(s, rank, i){
   var rankLabel = isTopView ? displayRank+"위" : "#"+displayRank;
   return '<article class="card" style="--i:'+Math.min(i,14)+'" tabindex="0" role="button" data-repo="'+esc(s.repo)+'" aria-label="'+esc(s.repo)+' 상세 보기">'
     + previewHtml(s,false)
-    + '<div class="top"><span class="rank'+rankCls+'"'+(isTopView?' aria-label="좋아요 '+displayRank+'위"':"")+'>'+rankLabel+'</span>'+badgeHtml(s)
+    + '<div class="top"><span class="rank'+rankCls+'"'+(isTopView?' aria-label="좋아요 '+displayRank+'위"':"")+'>'+rankLabel+'</span>'+badgeHtml(s)+newBadgeHtml(s)
     + '<button type="button" class="fav-btn" data-fav="'+esc(s.repo)+'" aria-pressed="'+fav+'" aria-label="'+esc(s.name)+' 즐겨찾기 '+(fav?"해제":"추가")+'" title="즐겨찾기">'+starSvg(18,fav)+'</button></div>'
     + '<div class="repo"><span class="owner">'+esc(s.owner)+' /</span> '+esc(s.name)+'</div>'
     + '<p class="tagline">'+esc(s.desc)+'</p>'
@@ -1302,7 +1345,9 @@ function render(){
   if(state.onlyFav) scope += " · 즐겨찾기만";
   if(state.q.trim()) scope += ' · "'+state.q.trim()+'" 검색';
   $("resDesc").textContent = scope+" · "
-    + (state.cat==="top10" ? "좋아요 순위순 (1~10위)" : SORT_LABEL[state.sort]);
+    + (state.cat==="top10" ? "좋아요 순위순 (1~10위)"
+      : state.cat==="new" ? (latestAddedDate()+" 추가 · "+SORT_LABEL[state.sort])
+      : SORT_LABEL[state.sort]);
 
   if(!list.length){
     main.innerHTML = '<div class="empty"><div class="big">조건에 맞는 스킬이 없어요</div>'
@@ -1322,7 +1367,7 @@ function render(){
     var cols = state.cat==="all" ? CATS : [CAT[state.cat]];
     var html = '<div class="board'+(state.density==="compact"?" compact":"")+'">';
     cols.forEach(function(c){
-      var items = c.id==="top10" ? list.slice()
+      var items = (c.id==="top10" || c.id==="new") ? list.slice()
         : list.filter(function(s){ return s.cats.indexOf(c.id)>-1; });
       var sum = items.reduce(function(a,s){return a+s.stars;},0);
       html += '<section class="col"><div class="col-head">'
@@ -1563,6 +1608,7 @@ function openDetail(repo){
     + '<p class="d-tagline">'+esc(s.desc)+'</p>'
     + '<div class="cats" style="margin-bottom:16px">'+catTagsHtml(s)
     + (topRankOf(s) ? '<span class="cat-tag top10-tag">★ 좋아요 TOP 10 · '+topRankOf(s)+'위</span>' : "")
+    + (isNewSkill(s) ? '<span class="cat-tag new-tag">✦ NEW · '+esc(s.added)+' 추가</span>' : "")
     + '</div>'
     + '<div class="d-meta">'
     +   '<div class="cell"><div class="k">스타 (2026-12-15 확인)</div><div class="v">★ '+fmt(s.stars)+'</div></div>'
