@@ -638,7 +638,7 @@
   </div>
 
   <div class="result-line" id="resultLine">
-    <span><strong id="resCount">35개</strong> <span id="resDesc">전체 스킬 · 스타 내림차순</span></span>
+    <span><strong id="resCount">36개</strong> <span id="resDesc">전체 스킬 · 스타 내림차순</span></span>
     <span class="asof">스타 수는 2026-12-15 GitHub 확인 시점 값</span>
   </div>
 
@@ -927,7 +927,12 @@ var SKILLS = [
    desc:"한글 공문서를 AI가 읽고 쓰는 도구",
    summary:"HWP·HWPX·PDF·오피스·스캔 이미지를 마크다운으로 바꾸고, 마크다운을 다시 HWPX 공문서로 만들어 양식 채우기와 서식 보존 편집까지 해주는 라이브러리·CLI·MCP 서버입니다. 메모 몇 줄을 수신·제목·결재란 갖춘 한글 기안문으로 만드는 식이라, 학교 공문·기안 업무 자동화에 바로 닿습니다. 결재 전 내용 검수는 필수입니다.",
    tags:"한글 hwp hwpx 공문서 기안문 문서 변환 MCP kordoc",
-   reason:"한글 공문서를 AI가 읽고 쓰게 해주는 도구라, 학교 기안·공문 업무를 에이전트에게 맡길 때 핵심 연결고리가 됩니다."}
+   reason:"한글 공문서를 AI가 읽고 쓰게 해주는 도구라, 학교 기안·공문 업무를 에이전트에게 맡길 때 핵심 연결고리가 됩니다."},
+  {repo:"MiniMax-AI/MiniMax-H3", added:"2026-12-18", stars:12809, cats:["material","edu"], badge:"rec",
+   desc:"영상과 소리를 한 번에 만드는 AI 영상 모델",
+   summary:"영상과 효과음·대사·배경음을 따로 만들어 붙이지 않고 한 번의 생성에서 함께 뽑아주는 AI 영상 모델입니다. 브라우저에서 바로 첫 영상을 만들 수 있어, 수업 도입 영상이나 개념 설명 영상을 소리까지 갖춘 형태로 제작할 때 쓸 수 있습니다. 학생 얼굴·목소리 사용과 저작권은 확인이 필요합니다.",
+   tags:"영상 생성 AI비디오 소리 대사 효과음 minimax h3 교육영상",
+   reason:"영상과 소리를 한 번에 생성해줘서, 편집 프로그램 없이도 소리 있는 교육 영상을 만들 수 있습니다."}
 ];
 SKILLS.forEach(function(s){
   s.url = "https://github.com/" + s.repo;
