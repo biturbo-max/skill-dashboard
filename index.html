@@ -585,7 +585,7 @@
       <p>홈페이지 디자인부터 교육자료 디자인까지 7개 카테고리와, 카테고리를 가리지 않고 좋아요(스타) 상위 10개를 모은 <strong>GitHub 좋아요 TOP 10</strong>을 카드로 살펴보고, 설명 요약을 읽은 뒤 설치 버튼으로 바로 내려받으세요.</p>
       <span class="notice">⚠ GitHub에는 다운로드 순위 지표가 없어, 다운로드순 대신 스타(인기)순으로 정렬합니다.</span>
     </div>
-    <button class="theme-btn" id="themeBtn" type="button" aria-label="라이트/다크 전환">🌙 다크 모드</button>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="테마 선택: 시스템, 라이트, 다크 순환">🖥️ 시스템</button>
   </div>
 
   <section class="today" id="todayPick" aria-label="오늘의 추천"></section>
@@ -1000,9 +1000,16 @@ function isDark(){
   if(t) return t==="dark";
   return window.matchMedia("(prefers-color-scheme: dark)").matches;
 }
-function syncThemeBtn(){ themeBtn.textContent = isDark() ? "☀️ 라이트 모드" : "🌙 다크 모드"; }
+function syncThemeBtn(){
+  var t = document.documentElement.getAttribute("data-theme");
+  themeBtn.textContent = t==="light" ? "☀️ 라이트" : t==="dark" ? "🌙 다크" : "🖥️ 시스템";
+  themeBtn.setAttribute("aria-label","테마 선택: 시스템, 라이트, 다크 순환");
+}
 themeBtn.addEventListener("click",function(){
-  document.documentElement.setAttribute("data-theme", isDark() ? "light" : "dark");
+  var t = document.documentElement.getAttribute("data-theme");
+  if(!t) document.documentElement.setAttribute("data-theme","light");
+  else if(t==="light") document.documentElement.setAttribute("data-theme","dark");
+  else document.documentElement.removeAttribute("data-theme");
   syncThemeBtn();
 });
 syncThemeBtn();
