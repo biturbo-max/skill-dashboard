@@ -597,6 +597,27 @@
     <div class="stat stackstat"><div class="num" id="statStack">0</div><div class="lab">내 스택에 담은 스킬</div></div>
   </div>
 
+  <section class="chart-panel" aria-label="마이크로 인터랙션 미리보기 소개 메뉴">
+    <h3>✨ 마이크로 인터랙션 10종 미리보기</h3>
+    <p class="cp-sub">AI가 만든 화면에 고급스러운 손맛을 더하는 작은 움직임 메뉴입니다. 항목을 누르면 아래 토글 데모가 그 느낌으로 반응합니다. 실제 스킬 결과물이 아닌 재현 미리보기입니다.</p>
+    <div id="microMenu" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"></div>
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <button id="microDemo" type="button" aria-pressed="false" style="width:96px;height:52px;border-radius:999px;border:0;cursor:pointer;background:#ccfbf1;position:relative;transition:all .35s cubic-bezier(.2,.8,.25,1.3)">
+        <span id="microKnob" style="position:absolute;top:5px;left:5px;width:42px;height:42px;border-radius:50%;background:#0f766e;transition:all .35s cubic-bezier(.2,.8,.25,1.35)"></span>
+      </button>
+      <span id="microDesc" style="font-weight:700"></span>
+    </div>
+  </section>
+<script>
+(function(){
+ var items=[["토글 스쿼시","누를 때 살짝 눌렸다 튀는 토글"],["길게 눌러 확인","중요한 동작은 길게 눌러 확정"],["마그네틱 버튼","커서 쪽으로 끌려오는 버튼"],["탭 알약 글라이드","선택 알약이 미끄러져 이동"],["스켈레톤 핸드오프","로딩 뼈대에서 내용으로 부드럽게"],["버튼에서 진행률로","버튼이 진행 막대로 변신"],["원점 인식 메뉴","누른 자리에서 펼쳐지는 메뉴"],["검색 확장","검색창이 넓어지며 열림"],["속도 틸트","빠르게 움직이면 기울어지는 카드"],["리퀴드 하트","액체처럼 차오르는 하트"]];
+ var menu=document.getElementById('microMenu'),desc=document.getElementById('microDesc'),demo=document.getElementById('microDemo'),knob=document.getElementById('microKnob'),on=false;
+ items.forEach(function(it,i){var b=document.createElement('button');b.type='button';b.textContent=(i+1)+'. '+it[0];b.style.cssText='padding:8px 13px;border-radius:999px;border:0;cursor:pointer;font:inherit;font-weight:700;background:#ecfdf5;color:#115e59';b.onclick=function(){desc.textContent=it[0]+' — '+it[1];demo.style.transform='scale(.92,1.08)';setTimeout(function(){demo.style.transform=''},220)};menu.appendChild(b)});
+ desc.textContent=items[0][0]+' — '+items[0][1];
+ demo.onclick=function(){on=!on;demo.setAttribute('aria-pressed',on);demo.style.background=on?'#0f766e':'#ccfbf1';knob.style.left=on?'49px':'5px';knob.style.background=on?'#ecfdf5':'#0f766e';knob.style.transform='scale(1.25,.8)';setTimeout(function(){knob.style.transform=''},200)};
+})();
+</script>
+
   <div class="sec-head">
     <h2>카테고리로 탐색</h2>
     <p>카드를 누르면 해당 카테고리 스킬만 보여줍니다. TOP 10 카드는 좋아요 상위 10개를, 이번 주 새로 추가 카드는 가장 최근에 수집된 스킬 묶음을 보여줍니다. 다시 누르면 전체로 돌아갑니다.</p>
@@ -638,7 +659,7 @@
   </div>
 
   <div class="result-line" id="resultLine">
-    <span><strong id="resCount">44개</strong> <span id="resDesc">전체 스킬 · 스타 내림차순</span></span>
+    <span><strong id="resCount">45개</strong> <span id="resDesc">전체 스킬 · 스타 내림차순</span></span>
     <span class="asof">스타 수는 2026-12-15 GitHub 확인 시점 값</span>
   </div>
 
@@ -975,7 +996,12 @@ var SKILLS = [
    desc:"3D 모델에 뼈대를 넣는 자동 리깅 모델",
    summary:"SIGGRAPH 2025 연구 모델로, 다양한 3D 모델에 뼈대를 넣어 자세를 잡고 움직일 수 있게 합니다. 생성한 캐릭터를 애니메이션으로 이어갈 때 쓰는 단계입니다.",
    tags:"3d 리깅 뼈대 애니메이션 캐릭터 unrig",
-   reason:"3D 모델 생성 다음 단계인 움직임까지 이어주는 도구라 파이프라인이 완성됩니다."}
+   reason:"3D 모델 생성 다음 단계인 움직임까지 이어주는 도구라 파이프라인이 완성됩니다."},
+  {repo:"iart-ai/web-animation-skills", added:"2026-12-20", stars:141, cats:["uiux","html"], badge:"rec",
+   desc:"마이크로 인터랙션·웹 애니메이션 스킬",
+   summary:"GSAP, SVG, Lottie, 마이크로 인터랙션, 페이지 전환, 60fps 성능을 다루는 클로드 코드용 웹 애니메이션 스킬입니다. 토글 스쿼시, 길게 눌러 확인, 마그네틱 버튼, 탭 알약 글라이드, 스켈레톤 핸드오프, 버튼에서 진행률로, 원점 인식 메뉴, 검색 확장, 속도 틸트, 리퀴드 하트 같은 작은 움직임으로 화면 손맛을 고급스럽게 만듭니다.",
+   tags:"마이크로 인터랙션 모션 토글 버튼 애니메이션 gsap micro",
+   reason:"AI가 만든 화면에 부족하기 쉬운 작은 움직임을 메뉴처럼 골라 얹을 수 있어 UI 완성도가 올라갑니다."}
 ];
 SKILLS.forEach(function(s){
   s.url = "https://github.com/" + s.repo;
