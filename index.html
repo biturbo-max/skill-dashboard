@@ -582,7 +582,7 @@
   <div class="intro">
     <div>
       <h1>카테고리별로 골라 담는<br><span class="hl">GitHub 스킬 보드</span></h1>
-      <p>홈페이지 디자인부터 교육자료 디자인까지 7개 카테고리와, 카테고리를 가리지 않고 좋아요(스타) 상위 10개를 모은 <strong>GitHub 좋아요 TOP 10</strong>을 카드로 살펴보고, 설명 요약을 읽은 뒤 설치 버튼으로 바로 내려받으세요.</p>
+      <p>홈페이지 디자인부터 3D까지 8개 카테고리와, 카테고리를 가리지 않고 좋아요(스타) 상위 10개를 모은 <strong>GitHub 좋아요 TOP 10</strong>을 카드로 살펴보고, 설명 요약을 읽은 뒤 설치 버튼으로 바로 내려받으세요.</p>
       <span class="notice">⚠ GitHub에는 다운로드 순위 지표가 없어, 다운로드순 대신 스타(인기)순으로 정렬합니다.</span>
     </div>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="테마 선택: 시스템, 라이트, 다크 순환">🖥️ 시스템</button>
@@ -638,7 +638,7 @@
   </div>
 
   <div class="result-line" id="resultLine">
-    <span><strong id="resCount">40개</strong> <span id="resDesc">전체 스킬 · 스타 내림차순</span></span>
+    <span><strong id="resCount">44개</strong> <span id="resDesc">전체 스킬 · 스타 내림차순</span></span>
     <span class="asof">스타 수는 2026-12-15 GitHub 확인 시점 값</span>
   </div>
 
@@ -714,7 +714,9 @@ var CATS = [
   {id:"uiux",     label:"UI/UX",            color:"#e11d63", icon:"layout",
    desc:"화면 품질, 모션, 접근성을 끌어올리는 UI/UX 스킬"},
   {id:"material", label:"교육자료 디자인",  color:"#c2418f", icon:"pen",
-   desc:"교육·PPT·HTML 중 자료 제작에 바로 쓰이는 스킬 모음"}
+   desc:"교육·PPT·HTML 중 자료 제작에 바로 쓰이는 스킬 모음"},
+  {id:"3d",       label:"3D",              color:"#0891b2", icon:"cube",
+   desc:"3D 장면·모델 생성, 블렌더 조작, 웹 3D를 돕는 스킬과 도구"}
 ];
 var CAT = {}; CATS.forEach(function(c){ CAT[c.id]=c; });
 /* 특별 카테고리: 수집된 전체 스킬 중 스타(좋아요) 상위 10개.
@@ -740,6 +742,7 @@ var ICONS = {
   layout:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
   pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
   trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3"/><path d="M12 14v3M8.5 21h7M10 17h4l.7 4H9.3z"/>',
+  cube:'<path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/>',
   sparkle:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>'
 };
 function icon(name,size){
@@ -943,7 +946,7 @@ var SKILLS = [
    summary:"색 공간, 접근성 대비(APCA·WCAG), 팔레트 생성, 안료 혼합, 색채 이론까지 다루는 에이전트 스킬입니다. 민트처럼 산뜻하고 부드러운 팔레트를 라이트 소프트 UI에 맞게 뽑고, 글자 대비까지 검사할 때 쓸 수 있습니다. 클로드 코드·커서 등 여러 에이전트에서 동작합니다.",
    tags:"색상 팔레트 민트 mint 컬러 대비 접근성 color palette",
    reason:"민트 같은 프리미엄 팔레트를 감이 아니라 색채 과학과 대비 검사로 뽑을 수 있어, 소프트 UI 색 정하기에 어울립니다."},
-  {repo:"jcm-developer/liquid-glass-components", added:"2026-12-19", stars:12, cats:["uiux","html"], badge:"interest",
+  {repo:"jcm-developer/liquid-glass-components", added:"2026-12-19", stars:12, cats:["uiux","html","3d"], badge:"interest",
    desc:"리퀴드 글래스 UI 컴포넌트 + AI 스킬",
    summary:"애플 디자인 언어에서 영감받은 리퀴드 글래스 웹 컴포넌트입니다. 실제 SVG 굴절, 반사광, 스프링 모션을 쓰고 접근성을 챙긴 복사·붙여넣기 CSS와 클로드 코드용 AI 스킬을 함께 제공합니다. SOMA 보태니컬 스튜디오처럼 유리 카드가 3D 배경 위에 떠 있는 UI, 포레스트·민트·라임 팔레트와 잘 어울립니다. 스타는 아직 적어 품질은 직접 확인이 필요합니다.",
    tags:"글래스 유리 글래스모피즘 리퀴드글래스 glass liquid soma 보태니컬 민트",
@@ -952,7 +955,27 @@ var SKILLS = [
    desc:"유리 질감 로그인·회원가입 템플릿",
    summary:"React와 Vite로 만든 유리 질감(글래스모피즘) 로그인·회원가입 페이지 템플릿입니다. 애니메이션 배경 위에 반투명 유리 입력 폼이 떠 있는 구조로, 리퀴드 글래스 로그인 UI를 만들 때 참고하기 좋습니다. 에이전트 스킬이 아니라 템플릿 저장소이며, 스타가 적어 코드 품질과 라이선스는 직접 확인이 필요합니다.",
    tags:"로그인 유리 글래스 글래스모피즘 윈도우글래스 login glass auth",
-   reason:"유리 로그인 화면의 입력 필드·전환 애니메이션 구성을 그대로 참고할 수 있어, 학생용 웹앱 로그인 화면 디자인에 어울립니다."}
+   reason:"유리 로그인 화면의 입력 필드·전환 애니메이션 구성을 그대로 참고할 수 있어, 학생용 웹앱 로그인 화면 디자인에 어울립니다."},
+  {repo:"ahujasid/mcp-for-blender", added:"2026-12-20", stars:40118, cats:["3d","agent"], badge:"strong",
+   desc:"LLM이 블렌더를 직접 조작하는 MCP 플러그인",
+   summary:"클로드 같은 LLM이 블렌더를 직접 조작해 3D 장면을 짓고 캐릭터·소품·애니메이션을 넣을 수 있게 하는 커뮤니티 MCP 플러그인입니다. 블렌더 재단 공식은 아닙니다.",
+   tags:"3d 블렌더 blender mcp 장면 모델링",
+   reason:"말로 지시해 3D 장면을 만드는 핵심 연결 고리라 3D 카테고리 대표로 어울립니다."},
+  {repo:"microsoft/TRELLIS.2", added:"2026-12-20", stars:13822, cats:["3d"], badge:"rec",
+   desc:"사진 한 장을 3D 모델로 만드는 생성 모델",
+   summary:"마이크로소프트의 3D 생성 모델로, 사진 한 장에서 정교한 3D 모델을 만듭니다. 릴스에서는 라이선스 문제로 Hunyuan3D 대신 MIT 라이선스인 이쪽이 안내됐습니다. 실행에는 GPU 환경 확인이 필요합니다.",
+   tags:"3d 모델 생성 사진 trellis 이미지투3d",
+   reason:"수업 소품이나 캐릭터를 사진에서 바로 3D로 바꿀 수 있어 교육자료 제작과도 연결됩니다."},
+  {repo:"CloudAI-X/threejs-skills", added:"2026-12-20", stars:5435, cats:["3d","html"], badge:"rec",
+   desc:"웹 3D three.js 에이전트 스킬",
+   summary:"브라우저에서 돌아가는 three.js 3D 장면을 에이전트가 만들 수 있게 돕는 스킬 모음입니다. 스크롤 카메라, 유리 질감, 입체 카드 같은 웹 3D 표현의 뼈대가 됩니다.",
+   tags:"3d threejs 웹글 webgl 스크롤 카메라",
+   reason:"IGLOO 같은 3D 홈페이지 패턴을 웹앱에 얹을 때 기준이 되는 스킬입니다."},
+  {repo:"VAST-AI-Research/UniRig", added:"2026-12-20", stars:2704, cats:["3d"], badge:"interest",
+   desc:"3D 모델에 뼈대를 넣는 자동 리깅 모델",
+   summary:"SIGGRAPH 2025 연구 모델로, 다양한 3D 모델에 뼈대를 넣어 자세를 잡고 움직일 수 있게 합니다. 생성한 캐릭터를 애니메이션으로 이어갈 때 쓰는 단계입니다.",
+   tags:"3d 리깅 뼈대 애니메이션 캐릭터 unrig",
+   reason:"3D 모델 생성 다음 단계인 움직임까지 이어주는 도구라 파이프라인이 완성됩니다."}
 ];
 SKILLS.forEach(function(s){
   s.url = "https://github.com/" + s.repo;
