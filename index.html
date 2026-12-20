@@ -659,7 +659,7 @@
   </div>
 
   <div class="result-line" id="resultLine">
-    <span><strong id="resCount">48개</strong> <span id="resDesc">전체 스킬 · 스타 내림차순</span></span>
+    <span><strong id="resCount">49개</strong> <span id="resDesc">전체 스킬 · 스타 내림차순</span></span>
     <span class="asof">스타 수는 2026-12-15 GitHub 확인 시점 값</span>
   </div>
 
@@ -1018,7 +1018,12 @@ var SKILLS = [
    desc:"웹사이트용 애니메이션 3D 배경 라이브러리",
    summary:"구름, 파도, 새 떼, 안개 같은 애니메이션 3D 배경을 웹사이트에 몇 줄로 붙이는 라이브러리입니다. 에이전트 스킬이 아니라 웹앱에 붙이는 부품이며, 눈 풍경 같은 계절 배경이나 표지 화면 분위기를 만들 때 쓰기 좋습니다. 배경이 화려할수록 글자 대비를 따로 챙겨야 합니다.",
    tags:"배경 애니메이션 3d 구름 파도 안개 눈 vanta background",
-   reason:"배경 하나로 화면 분위기가 확 달라져, 표지와 대시보드 첫 화면에 어울립니다."}
+   reason:"배경 하나로 화면 분위기가 확 달라져, 표지와 대시보드 첫 화면에 어울립니다."},
+  {repo:"emilkowalski/skills", added:"2026-12-21", stars:66991, cats:["uiux","motion"], badge:"strong",
+   desc:"애플 WWDC 디자인 원칙 스킬 모음",
+   summary:"애플 WWDC 디자인 강연을 17개 항목으로 정리한 apple-design 스킬을 담은 디자이너·엔지니어용 스킬 모음입니다. 앱을 구현한 뒤 마지막에 만졌을 때의 느낌을 애플 스타일로 다듬는 디테일에 강합니다. 애플 공식이 아닌 오픈소스 스킬이며, 영상 속 화면은 원칙을 재현한 예시입니다. 설치는 npx skills add emilkowalski/skills --skill apple-design 방식이 안내됩니다.",
+   tags:"애플 apple 디자인 wwdc 디테일 모션 느낌",
+   reason:"소프트 UI와 유리 질감 위에 애플식 디테일을 얹어 완성도를 끌어올리기 좋습니다."}
 ];
 SKILLS.forEach(function(s){
   s.url = "https://github.com/" + s.repo;
