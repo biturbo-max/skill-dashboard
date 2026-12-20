@@ -582,7 +582,7 @@
   <div class="intro">
     <div>
       <h1>카테고리별로 골라 담는<br><span class="hl">GitHub 스킬 보드</span></h1>
-      <p>홈페이지 디자인부터 3D까지 8개 카테고리와, 카테고리를 가리지 않고 좋아요(스타) 상위 10개를 모은 <strong>GitHub 좋아요 TOP 10</strong>을 카드로 살펴보고, 설명 요약을 읽은 뒤 설치 버튼으로 바로 내려받으세요.</p>
+      <p>홈페이지 디자인부터 모션까지 9개 카테고리와, 카테고리를 가리지 않고 좋아요(스타) 상위 10개를 모은 <strong>GitHub 좋아요 TOP 10</strong>을 카드로 살펴보고, 설명 요약을 읽은 뒤 설치 버튼으로 바로 내려받으세요.</p>
       <span class="notice">⚠ GitHub에는 다운로드 순위 지표가 없어, 다운로드순 대신 스타(인기)순으로 정렬합니다.</span>
     </div>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="테마 선택: 시스템, 라이트, 다크 순환">🖥️ 시스템</button>
@@ -659,7 +659,7 @@
   </div>
 
   <div class="result-line" id="resultLine">
-    <span><strong id="resCount">45개</strong> <span id="resDesc">전체 스킬 · 스타 내림차순</span></span>
+    <span><strong id="resCount">46개</strong> <span id="resDesc">전체 스킬 · 스타 내림차순</span></span>
     <span class="asof">스타 수는 2026-12-15 GitHub 확인 시점 값</span>
   </div>
 
@@ -737,7 +737,9 @@ var CATS = [
   {id:"material", label:"교육자료 디자인",  color:"#c2418f", icon:"pen",
    desc:"교육·PPT·HTML 중 자료 제작에 바로 쓰이는 스킬 모음"},
   {id:"3d",       label:"3D",              color:"#0891b2", icon:"cube",
-   desc:"3D 장면·모델 생성, 블렌더 조작, 웹 3D를 돕는 스킬과 도구"}
+   desc:"3D 장면·모델 생성, 블렌더 조작, 웹 3D를 돕는 스킬과 도구"},
+  {id:"motion",   label:"모션",            color:"#db2777", icon:"sparkle",
+   desc:"스크롤·커서·전환 효과와 마이크로 인터랙션으로 손맛을 더하는 스킬"}
 ];
 var CAT = {}; CATS.forEach(function(c){ CAT[c.id]=c; });
 /* 특별 카테고리: 수집된 전체 스킬 중 스타(좋아요) 상위 10개.
@@ -997,11 +999,16 @@ var SKILLS = [
    summary:"SIGGRAPH 2025 연구 모델로, 다양한 3D 모델에 뼈대를 넣어 자세를 잡고 움직일 수 있게 합니다. 생성한 캐릭터를 애니메이션으로 이어갈 때 쓰는 단계입니다.",
    tags:"3d 리깅 뼈대 애니메이션 캐릭터 unrig",
    reason:"3D 모델 생성 다음 단계인 움직임까지 이어주는 도구라 파이프라인이 완성됩니다."},
-  {repo:"iart-ai/web-animation-skills", added:"2026-12-20", stars:141, cats:["uiux","html"], badge:"rec",
+  {repo:"iart-ai/web-animation-skills", added:"2026-12-20", stars:141, cats:["uiux","html","motion"], badge:"rec",
    desc:"마이크로 인터랙션·웹 애니메이션 스킬",
    summary:"GSAP, SVG, Lottie, 마이크로 인터랙션, 페이지 전환, 60fps 성능을 다루는 클로드 코드용 웹 애니메이션 스킬입니다. 토글 스쿼시, 길게 눌러 확인, 마그네틱 버튼, 탭 알약 글라이드, 스켈레톤 핸드오프, 버튼에서 진행률로, 원점 인식 메뉴, 검색 확장, 속도 틸트, 리퀴드 하트 같은 작은 움직임으로 화면 손맛을 고급스럽게 만듭니다.",
    tags:"마이크로 인터랙션 모션 토글 버튼 애니메이션 gsap micro",
-   reason:"AI가 만든 화면에 부족하기 쉬운 작은 움직임을 메뉴처럼 골라 얹을 수 있어 UI 완성도가 올라갑니다."}
+   reason:"AI가 만든 화면에 부족하기 쉬운 작은 움직임을 메뉴처럼 골라 얹을 수 있어 UI 완성도가 올라갑니다."},
+  {repo:"greensock/gsap-skills", added:"2026-12-20", stars:20188, cats:["ppt","html","motion"], badge:"strong",
+   desc:"GSAP 공식 AI 애니메이션 스킬",
+   summary:"GSAP(GreenSock Animation Platform) 공식 AI 스킬로, 에이전트가 GSAP를 올바르게 쓰도록 모범 사례와 애니메이션 패턴, 플러그인 사용법을 가르칩니다. 파티클 폭발, 중력 낙하, 하이퍼스페이스 터널, 3D 나선 갤러리, 엑스레이 커서, 이미지 트레일, 리퀴드 커서, 스크롤 줌인, 텍스트 스크램블, 가로 스크롤 같은 웹사이트 효과를 PPT형 HTML과 인터랙티브 HTML에 얹을 때 기준이 됩니다.",
+   tags:"모션 gsap 스크롤 커서 파티클 효과 애니메이션 motion",
+   reason:"공식 스킬이라 신뢰도가 높고, AI 티 나는 화면을 효과 하나로 바꾸는 모션의 뼈대가 됩니다."}
 ];
 SKILLS.forEach(function(s){
   s.url = "https://github.com/" + s.repo;
