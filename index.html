@@ -582,7 +582,7 @@
   <div class="intro">
     <div>
       <h1>카테고리별로 골라 담는<br><span class="hl">GitHub 스킬 보드</span></h1>
-      <p>홈페이지 디자인부터 모션까지 9개 카테고리와, 카테고리를 가리지 않고 좋아요(스타) 상위 10개를 모은 <strong>GitHub 좋아요 TOP 10</strong>을 카드로 살펴보고, 설명 요약을 읽은 뒤 설치 버튼으로 바로 내려받으세요.</p>
+      <p>홈페이지 디자인부터 영상까지 10개 카테고리와, 카테고리를 가리지 않고 좋아요(스타) 상위 10개를 모은 <strong>GitHub 좋아요 TOP 10</strong>을 카드로 살펴보고, 설명 요약을 읽은 뒤 설치 버튼으로 바로 내려받으세요.</p>
       <span class="notice">⚠ GitHub에는 다운로드 순위 지표가 없어, 다운로드순 대신 스타(인기)순으로 정렬합니다.</span>
     </div>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="테마 선택: 시스템, 라이트, 다크 순환">🖥️ 시스템</button>
@@ -659,14 +659,14 @@
   </div>
 
   <div class="result-line" id="resultLine">
-    <span><strong id="resCount">55개</strong> <span id="resDesc">전체 스킬 · 스타 내림차순</span></span>
-    <span class="asof">스타 수는 2026-12-21 GitHub 확인 시점 값</span>
+    <span><strong id="resCount">60개</strong> <span id="resDesc">전체 스킬 · 스타 내림차순</span></span>
+    <span class="asof">스타 수는 항목별 GitHub 확인 시점 값 (최근 2026-12-22)</span>
   </div>
 
   <main id="main"></main>
 
   <footer>
-    스타 수는 2026년 12월 15일 GitHub에서 확인한 값이라 지금 수치와 다를 수 있습니다. 설치 전에는 각 저장소의 README와 라이선스를 꼭 확인하세요.
+    스타 수는 항목별로 GitHub에서 확인한 시점의 값이라 지금 수치와 다를 수 있습니다. 설치 전에는 각 저장소의 README와 라이선스를 꼭 확인하세요.
     교육자료 디자인 카테고리는 교육·PPT·인터랙티브 HTML에서 자료 제작에 바로 쓰이는 스킬을 함께 보여줍니다. GitHub 좋아요 TOP 10은 수집된 전체 스킬의 스타 수에서 자동으로 계산되므로, 스타 수가 갱신되면 순위도 함께 바뀝니다.
     단축키: <kbd>/</kbd> 검색창으로 이동, <kbd>Esc</kbd> 패널 닫기.
   </footer>
@@ -720,7 +720,7 @@
 (function(){
 "use strict";
 
-/* ---------- data (2026-12-21 GitHub 확인) ---------- */
+/* ---------- data (스타 수 항목별 GitHub 확인, 최근 2026-12-22) ---------- */
 var CATS = [
   {id:"web",      label:"홈페이지 디자인",   color:"#0ea5a4", icon:"globe",
    desc:"학교·수업 웹페이지의 첫인상과 레이아웃을 잡는 디자인 스킬"},
@@ -739,7 +739,9 @@ var CATS = [
   {id:"3d",       label:"3D",              color:"#0891b2", icon:"cube",
    desc:"3D 장면·모델 생성, 블렌더 조작, 웹 3D를 돕는 스킬과 도구"},
   {id:"motion",   label:"모션",            color:"#db2777", icon:"sparkle",
-   desc:"스크롤·커서·전환 효과와 마이크로 인터랙션으로 손맛을 더하는 스킬"}
+   desc:"스크롤·커서·전환 효과와 마이크로 인터랙션으로 손맛을 더하는 스킬"},
+  {id:"video",    label:"영상",            color:"#dc2626", icon:"play",
+   desc:"영상을 보고 듣고 찾고 받고 새로 만드는 영상 감각 스킬"}
 ];
 var CAT = {}; CATS.forEach(function(c){ CAT[c.id]=c; });
 /* 특별 카테고리: 수집된 전체 스킬 중 스타(좋아요) 상위 10개.
@@ -766,7 +768,8 @@ var ICONS = {
   pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
   trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3"/><path d="M12 14v3M8.5 21h7M10 17h4l.7 4H9.3z"/>',
   cube:'<path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/>',
-  sparkle:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>'
+  sparkle:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+  play:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>'
 };
 function icon(name,size){
   return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[name]+'</svg>';
@@ -954,7 +957,7 @@ var SKILLS = [
    summary:"HWP·HWPX·PDF·오피스·스캔 이미지를 마크다운으로 바꾸고, 마크다운을 다시 HWPX 공문서로 만들어 양식 채우기와 서식 보존 편집까지 해주는 라이브러리·CLI·MCP 서버입니다. 메모 몇 줄을 수신·제목·결재란 갖춘 한글 기안문으로 만드는 식이라, 학교 공문·기안 업무 자동화에 바로 닿습니다. 결재 전 내용 검수는 필수입니다.",
    tags:"한글 hwp hwpx 공문서 기안문 문서 변환 MCP kordoc",
    reason:"한글 공문서를 AI가 읽고 쓰게 해주는 도구라, 학교 기안·공문 업무를 에이전트에게 맡길 때 핵심 연결고리가 됩니다."},
-  {repo:"MiniMax-AI/MiniMax-H3", added:"2026-12-18", stars:12855, cats:["material","edu"], badge:"rec",
+  {repo:"MiniMax-AI/MiniMax-H3", added:"2026-12-18", stars:12855, cats:["material","edu","video"], badge:"rec",
    desc:"영상과 소리를 한 번에 만드는 AI 영상 모델",
    summary:"영상과 효과음·대사·배경음을 따로 만들어 붙이지 않고 한 번의 생성에서 함께 뽑아주는 AI 영상 모델입니다. 브라우저에서 바로 첫 영상을 만들 수 있어, 수업 도입 영상이나 개념 설명 영상을 소리까지 갖춘 형태로 제작할 때 쓸 수 있습니다. 학생 얼굴·목소리 사용과 저작권은 확인이 필요합니다.",
    tags:"영상 생성 AI비디오 소리 대사 효과음 minimax h3 교육영상",
@@ -1009,7 +1012,7 @@ var SKILLS = [
    summary:"GSAP(GreenSock Animation Platform) 공식 AI 스킬로, 에이전트가 GSAP를 올바르게 쓰도록 모범 사례와 애니메이션 패턴, 플러그인 사용법을 가르칩니다. 파티클 폭발, 중력 낙하, 하이퍼스페이스 터널, 3D 나선 갤러리, 엑스레이 커서, 이미지 트레일, 리퀴드 커서, 스크롤 줌인, 텍스트 스크램블, 가로 스크롤 같은 웹사이트 효과를 PPT형 HTML과 인터랙티브 HTML에 얹을 때 기준이 됩니다.",
    tags:"모션 gsap 스크롤 커서 파티클 효과 애니메이션 motion",
    reason:"공식 스킬이라 신뢰도가 높고, AI 티 나는 화면을 효과 하나로 바꾸는 모션의 뼈대가 됩니다."},
-  {repo:"lemomo-ai/lemo-opuscar", added:"2026-12-20", stars:31377, cats:["html","motion","material"], badge:"strong",
+  {repo:"lemomo-ai/lemo-opuscar", added:"2026-12-20", stars:31377, cats:["html","motion","material","video"], badge:"strong",
    desc:"코드만으로 만드는 설명 영상 스타일 99종",
    summary:"화이트보드, 카툰, 수채화, 다큐멘터리까지 99가지 영상 스타일을 골라 쓰는 클로드 코드 플러그인입니다. 아이디어를 한 문장으로 적으면 이야기, 내레이션, 스토리보드, 음악, 효과음까지 만들고 코드로 한 프레임씩 렌더링합니다. 영상 생성 AI나 스톡 영상을 쓰지 않으며, 브랜드 색과 로고를 더한 나만의 스타일도 저장해 재사용할 수 있습니다. 스킬은 무료지만 클로드 코드는 유료 플랜이 필요하고, 영상 한 편에 30~60분 작업 시간과 사용량이 듭니다.",
    tags:"영상 설명 애니메이션 화이트보드 카툰 수채화 스타일 opuscar",
@@ -1053,7 +1056,32 @@ var SKILLS = [
    desc:"스큐어모피즘 등 UI 스타일 10종 에이전트 스킬",
    summary:"스큐어모피즘·뉴모피즘·클레이모피즘·글래스모피즘·리퀴드 글래스 등 UI 스타일 10종의 기법과 비용을 담은 에이전트 스킬입니다. 도자기처럼 솟은 카드와 광택 스위치의 말랑한 핀테크 대시보드 같은 촉감 있는 화면을 지시할 때 스타일 선택 기준이 되며, 뉴모피즘은 대비 부족을 지적하고 클레이모피즘 대안을 제시하는 등 접근성 하한을 함께 챙깁니다. 스타 수가 아직 적어 품질은 직접 확인이 필요합니다(2026-12-22 확인).",
    tags:"스큐어모피즘 skeuomorphism 뉴모피즘 클레이모피즘 소프트 ui 촉감 대시보드 핀테크 접근성",
-   reason:"말랑하고 촉감 있는 소프트 UI 스타일을 이름과 기법으로 골라 지시할 수 있게 해주며, 대비 같은 접근성 비용까지 함께 짚어줍니다."}
+   reason:"말랑하고 촉감 있는 소프트 UI 스타일을 이름과 기법으로 골라 지시할 수 있게 해주며, 대비 같은 접근성 비용까지 함께 짚어줍니다."},
+  {repo:"bradautomates/claude-video", added:"2026-12-22", stars:24127, cats:["video","agent"], badge:"rec",
+   desc:"Watch — 클로드에게 눈을 달아주는 영상 보기 스킬",
+   summary:"영상 링크나 파일을 받아 프레임을 추출하고 타임스탬프 자막을 붙여, 에이전트가 몇 초에 어떤 화면과 대사가 나오는지 맞춰 보게 하는 Watch 스킬입니다. 제목·설명만으로 짐작하던 영상 분석을 실제 장면 근거로 바꿔줍니다. 영상 감각 통합 스킬의 '눈' 담당(기본값)이며, ffmpeg·yt-dlp가 필요하고 자막이 없으면 음성 인식 경로를 확인해야 합니다(2026-12-22 확인).",
+   tags:"watch 워치 영상 분석 프레임 자막 타임스탬프 릴스 유튜브 눈",
+   reason:"릴스·강의 영상을 근거 타임스탬프와 함께 분석하는 출발점이라 영상 카테고리의 기본값으로 어울립니다."},
+  {repo:"Leonxlnx/earshot", added:"2026-12-22", stars:7634, cats:["video","agent"], badge:"rec",
+   desc:"Earshot — 소리를 듣고 효과음을 만드는 귀 스킬",
+   summary:"소리 파일을 초 단위 타임라인으로 듣고 말과 숫자로 풀어주며, 없는 효과음은 코드로 비슷하게 만들어내는 Earshot입니다. CPU만으로 도는 오픈소스라 영상 소리 점검과 효과음 제작에 쓰기 좋습니다. 다만 말의 내용 자체는 판단하지 못해 대사 전사는 Watch 쪽이 맡습니다. 영상 감각 통합 스킬의 '귀' 담당입니다(2026-12-22 확인).",
+   tags:"earshot 이어샷 소리 효과음 오디오 타임라인 귀 사운드",
+   reason:"수업·연수 영상의 효과음과 소리 싱크를 에이전트가 직접 듣고 다듬을 수 있게 해줍니다."},
+  {repo:"Panniantong/Agent-Reach", added:"2026-12-22", stars:122856, cats:["video","agent"], badge:"strong",
+   desc:"Agent Reach — 막힌 플랫폼을 읽는 인터넷 스킬",
+   summary:"유튜브·인스타·X·레딧 등 에이전트가 막히던 플랫폼을 한 명령으로 읽고 검색하는 Agent Reach입니다. 요즘 뜨는 영상과 게시물을 찾아오는 수집 담당으로, 읽기 전용이라 게시·댓글은 하지 않습니다. 일부 채널은 로그인·쿠키가 필요하고 자동 접근으로 계정이 제한될 수 있어 본계정 대신 별도 계정을 권합니다. 영상 감각 통합 스킬의 '인터넷' 담당입니다(2026-12-22 확인).",
+   tags:"agent reach 에이전트 리치 유튜브 인스타 x 레딧 트렌드 수집 검색",
+   reason:"릴스·유튜브 트렌드 수집처럼 평소 검색이 막히는 곳을 읽어오는 힘이 커서 강력 추천입니다."},
+  {repo:"yt-dlp/yt-dlp", added:"2026-12-22", stars:217440, cats:["video","agent"], badge:"strong",
+   desc:"yt-dlp — 최고 화질 영상 다운로드 도구",
+   summary:"유튜브·인스타·틱톡 등에서 최고 화질, 소리만, 재생목록 통째로 받을 수 있는 명령줄 다운로드 도구입니다. 에이전트 스킬이 아니라 도구라 설치 방식이 다릅니다. 내 영상이거나 허락받은 영상만 받아야 하며 저작권 있는 영상의 재배포는 안 됩니다. 영상 감각 통합 스킬의 '다운로드' 담당입니다(2026-12-22 확인).",
+   tags:"yt-dlp 다운로드 유튜브 인스타 틱톡 오디오 추출 재생목록",
+   reason:"Watch 분석과 자료 백업의 바탕이 되는 사실상 표준 도구라 강력 추천입니다."},
+  {repo:"OpenMontageInc/OpenMontage", added:"2026-12-22", stars:90338, cats:["video","material","agent"], badge:"strong",
+   desc:"OpenMontage — 참고 영상으로 새 영상을 만드는 제작 시스템",
+   summary:"참고 영상 링크를 주면 훅·구성·페이싱을 분석해 주제만 바꾼 새 영상 기획안과 예상 비용을 먼저 제시하고, 승인 후 제작까지 진행하는 오픈소스 영상 제작 시스템입니다. 영상 감각 통합 스킬의 '제작' 담당입니다. AGPL-3.0 라이선스이고 프리미엄 생성 API를 붙이면 비용이 들며, 참고 영상의 대사·화면을 그대로 복제하면 안 됩니다(2026-12-22 확인).",
+   tags:"openmontage 오픈몽타주 영상 제작 편집 릴스 쇼츠 기획 비용",
+   reason:"좋아하는 영상의 구성을 살려 수업·연수용 새 영상으로 바꾸는 흐름을 기획·비용 견적부터 잡아줘 강력 추천입니다."}
 ];
 SKILLS.forEach(function(s){
   s.url = "https://github.com/" + s.repo;
@@ -1191,7 +1219,7 @@ function previewType(s){
 }
 var DEMO_LABEL = {
   web:"테마 바꾸기", ppt:"다음 슬라이드", html:"차트 재생", agent:"답변 받기",
-  uiux:"눌러보기", material:"정답 보기"
+  uiux:"눌러보기", material:"정답 보기", video:"장면 넘기기"
 };
 function previewHtml(s, large){
   var type = previewType(s);
@@ -1232,6 +1260,10 @@ function previewHtml(s, large){
       + '<div class="pv-row"><span class="pv-pop">'+(motion?"모션 재생":"버튼")+'</span>'
       + '<span class="pv-toggle" aria-hidden="true"></span></div>'
       + '<div class="pv-row"><span class="pv-slider" aria-hidden="true"></span></div></div>';
+  } else if(type==="video"){
+    inner = '<div class="pv-name">'+name+'</div><div class="pv-head">'+head+'</div>'
+      + '<div class="pv-row"><span class="pv-pop" data-pv-scene>▶ 0:00 장면</span></div>'
+      + '<div class="pv-line" style="width:64%"></div>';
   } else { /* material */
     inner = '<div class="pv-learn"><div class="pv-term">학습 카드 · '+name+'</div>'
       + '<div class="pv-head">'+head+'</div>'
@@ -1249,7 +1281,10 @@ function bindPreviews(scope){
       e.stopPropagation();
       var pv = btn.closest(".preview"); if(!pv) return;
       var type = btn.getAttribute("data-demo");
-      if(type==="ppt"){
+      if(type==="video"){
+      var sc = pv.querySelector("[data-pv-scene]");
+      if(sc){ var times=["▶ 0:00 장면","▶ 0:07 장면","▶ 0:15 장면"]; var ci=(times.indexOf(sc.textContent)+1)%3; sc.textContent=times[ci]; }
+    } else if(type==="ppt"){
         var numEl = pv.querySelector("[data-pv-num]");
         var titleEl = pv.querySelector("[data-pv-title]");
         var barEl = pv.querySelector("[data-pv-bar]");
@@ -1310,7 +1345,7 @@ function renderCatCards(){
   var topAll = SKILLS.slice().sort(function(a,b){return b.stars-a.stars;})[0];
   var html = "";
   var cards = [{id:"all",label:"전체 보기",color:"#0d9488",icon:"all",
-    desc:"9개 카테고리 스킬 전체를 스타순으로 한눈에 봅니다.",
+    desc:"10개 카테고리 스킬 전체를 스타순으로 한눈에 봅니다.",
     count:SKILLS.length, top:topAll, topLabel:"대표"},
     {id:TOP10_CAT.id,label:TOP10_CAT.label,color:TOP10_CAT.color,icon:TOP10_CAT.icon,
     desc:TOP10_CAT.desc, count:catCount("top10"), top:catTop("top10"), topLabel:"1위", special:true},
@@ -1625,7 +1660,9 @@ var EXAMPLES = {
   uiux:{result:"버튼·카드·전환 같은 화면 요소가 다듬어진 UI 결과물이 나와요. 같은 기능이라도 더 깔끔하고 쓰기 편한 화면으로 정리됩니다.",
        scene:"만들어 둔 웹앱 화면을 다듬거나, 디자인 품질을 한 단계 올리고 싶을 때"},
   material:{result:"학습 카드, 슬라이드, 인터랙티브 자료처럼 학생에게 바로 나눠줄 수 있는 교육자료가 나와요.",
-       scene:"수업 자료를 빠르게 제작해 인쇄·공유해야 할 때"}
+       scene:"수업 자료를 빠르게 제작해 인쇄·공유해야 할 때"},
+  video:{result:"영상 분석 근거(프레임·타임스탬프), 자막·효과음, 트렌드 수집 결과나 새 영상 기획·제작물처럼 영상 작업 결과물이 나와요.",
+       scene:"릴스·강의 영상을 분석하거나, 참고 영상을 바탕으로 수업·연수 영상을 만들 때"}
 };
 
 /* ---------- example pages (재현 예시, 실제 결과물 아님) ---------- */
@@ -1668,6 +1705,10 @@ function examplePageHtml(s){
       + '<label class="switch"><input type="checkbox" id="tog"><span></span></label><b id="togmsg">꺼짐</b></div>'
       + '<label>강도 <input type="range" id="rng" min="0" max="100" value="40"></label> <b id="val">40</b>'
       + '<div class="cards"><article class="mini">카드 A</article><article class="mini">카드 B</article></div></main>';
+  } else if(type==="video"){
+    body = '<main class="panel"><p class="tag">'+name+' · 영상 예시</p><h1>'+desc+'</h1><p>'+summary+'</p>'
+      + '<p><b id="scene">▶ 0:00 장면 — 훅</b></p>'
+      + '<p><button id="nextScene">다음 장면</button> <span id="scenemsg" aria-live="polite"></span></p></main>';
   } else {
     body = '<main class="panel"><p class="tag">'+name+' · 교육자료 예시</p>'
       + '<article class="learn" id="card"><h1>'+desc+'</h1><p id="ans" class="blur">'+summary+'</p></article>'
@@ -1693,7 +1734,9 @@ function examplePageHtml(s){
     + "if($('tog'))$('tog').onchange=function(){$('togmsg').textContent=this.checked?'켜짐':'꺼짐'};"
     + "if($('pop'))$('pop').onclick=function(){this.classList.remove('pop');void this.offsetWidth;this.classList.add('pop')};"
     + "if($('reveal'))$('reveal').onclick=function(){$('ans').classList.remove('blur');this.textContent='정답이 보여요'};"
-    + "if($('done'))$('done').onclick=function(){$('msg').textContent='학습 완료로 표시했어요 ✓'};";
+    + "if($('done'))$('done').onclick=function(){$('msg').textContent='학습 완료로 표시했어요 ✓'};"
+    + "var scenes=['▶ 0:00 장면 — 훅','▶ 0:07 장면 — 핵심','▶ 0:15 장면 — 마무리'],sci=0;"
+    + "if($('nextScene'))$('nextScene').onclick=function(){sci=(sci+1)%3;$('scene').textContent=scenes[sci];$('scenemsg').textContent='장면을 넘겼어요 ✓'};";
   var style = "*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;"
     + "background:linear-gradient(135deg,hsl("+h+" 70% 94%),hsl("+((h+42)%360)+" 75% 88%));color:hsl("+h+" 45% 20%);padding:20px;min-height:100vh}"
     + "body.alt{background:linear-gradient(135deg,hsl("+((h+160)%360)+" 60% 90%),hsl("+((h+220)%360)+" 65% 84%))}"
@@ -1749,7 +1792,7 @@ function openDetail(repo){
     + (isNewSkill(s) ? '<span class="cat-tag new-tag">✦ NEW · '+esc(s.added)+' 추가</span>' : "")
     + '</div>'
     + '<div class="d-meta">'
-    +   '<div class="cell"><div class="k">스타 (2026-12-21 확인)</div><div class="v">★ '+fmt(s.stars)+'</div></div>'
+    +   '<div class="cell"><div class="k">스타 (항목별 확인 시점)</div><div class="v">★ '+fmt(s.stars)+'</div></div>'
     +   '<div class="cell"><div class="k">추천 등급</div><div class="v">'+badge+'</div></div>'
     + '</div>'
     + '<div class="d-sec">설명서 요약</div>'
@@ -1887,7 +1930,7 @@ function syncStackUi(){
   $("stackHeadCnt").textContent = stack.length ? "("+stack.length+"개)" : "";
 }
 function stackMarkdown(){
-  var lines = ["# 내 GitHub 스킬 스택 ("+stack.length+"개)","","스타 수는 2026-12-21 확인 시점 값입니다.",""];
+  var lines = ["# 내 GitHub 스킬 스택 ("+stack.length+"개)","","스타 수는 항목별 GitHub 확인 시점 값입니다.",""];
   CATS.forEach(function(c){
     var items = stack.map(function(r){return BY_REPO[r];}).filter(function(s){return s.cats.indexOf(c.id)>-1;});
     if(!items.length) return;
