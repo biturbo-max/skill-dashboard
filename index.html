@@ -659,7 +659,7 @@
   </div>
 
   <div class="result-line" id="resultLine">
-    <span><strong id="resCount">61개</strong> <span id="resDesc">전체 스킬 · 스타 내림차순</span></span>
+    <span><strong id="resCount">62개</strong> <span id="resDesc">전체 스킬 · 스타 내림차순</span></span>
     <span class="asof">스타 수는 항목별 GitHub 확인 시점 값 (최근 2026-12-24)</span>
   </div>
 
@@ -1086,7 +1086,12 @@ var SKILLS = [
    desc:"낮/밤 토글과 움직이는 배경 컴포넌트 모음",
    summary:"해가 달로 바뀌며 새틴 물결 배경 전체가 밝은 낮에서 검은 밤으로 넘어가는 낮/밤 토글 패턴을 구현할 때 쓰는 React·Tailwind 애니메이션 컴포넌트 라이브러리입니다. Animated Theme Toggler는 해·달 아이콘을 누르면 원·별·다각형 모양으로 화면 전체 테마가 번지듯 전환되고, Flickering Grid·파티클·그리드 패턴 같은 배경 컴포넌트를 함께 얹어 홈페이지 첫 화면 분위기를 만들 수 있습니다. 에이전트 스킬 자체는 아니지만 skills/magic-ui 에이전트 스킬과 MCP가 함께 제공되며, 설치는 컴포넌트 복사·shadcn 방식이라 React 환경이 필요합니다. MIT 라이선스이고 유료 Pro 템플릿은 별도입니다. 릴스의 새틴 물결 질감 그대로는 아니어서 그 배경은 CSS·셰이더로 따로 맞춰야 합니다(2026-12-24 확인).",
    tags:"낮밤 토글 day night toggle 다크모드 라이트모드 테마 전환 해 달 sun moon 배경 background 새틴 물결 flickering grid particles 파티클 그리드 magic ui 매직유아이 홈페이지 랜딩",
-   reason:"토글 하나로 배경까지 낮에서 밤으로 바뀌는 그 느낌을 실제 컴포넌트로 구현할 수 있고, 배경 효과까지 한곳에 있어 홈페이지 첫 화면과 UI 손맛을 함께 잡기 좋습니다."}
+   reason:"토글 하나로 배경까지 낮에서 밤으로 바뀌는 그 느낌을 실제 컴포넌트로 구현할 수 있고, 배경 효과까지 한곳에 있어 홈페이지 첫 화면과 UI 손맛을 함께 잡기 좋습니다."},
+  {repo:"sirxemic/jquery.ripples", added:"2026-12-24", stars:1133, cats:["web","uiux","motion"], badge:"interest",
+   desc:"잔잔한 물결이 퍼지는 WebGL 배경 효과",
+   summary:"한 방울이 떨어지면 물결이 퍼지듯, 데이터 이상이 전체로 번지는 과정을 잔잔한 물 은유로 보여주는 미니멀 홈페이지 패턴을 구현할 때 쓰는 WebGL 물결 배경 플러그인입니다. 배경 이미지가 있는 요소에 물 층을 얹어 커서 움직임과 클릭에 따라 잔물결이 일고, drop 메서드로 원하는 위치에 방울을 떨어뜨릴 수도 있어 히어로 첫 화면에 고요한 물결 모션을 만들 수 있습니다. 에이전트 스킬이 아니라 jQuery 플러그인이라 설치 방식이 다르며 jQuery와 WebGL 확장이 필요하고, 배경 이미지는 같은 출처(CORS) 조건을 확인해야 합니다. MIT 라이선스입니다. 릴스의 Lentic 홈페이지는 DIXI Agency의 유료 Figma UI 키트 사례로 보이며, 이 저장소가 그 원본 코드는 아닙니다(2026-12-24 확인).",
+   tags:"물결 ripple ripples 잔잔한 물 still water 배경 background webgl jquery 히어로 랜딩 홈페이지 미니멀 모노크롬 b2b saas lentic",
+   reason:"복잡한 대시보드 대신 물결 하나로 제품 가치를 설명하는 차분한 첫 화면을 만들 때, 커서에 반응하는 실제 물결 배경을 바로 얹을 수 있어 관심 항목으로 넣었습니다."}
 ];
 SKILLS.forEach(function(s){
   s.url = "https://github.com/" + s.repo;
