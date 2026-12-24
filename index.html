@@ -659,7 +659,7 @@
   </div>
 
   <div class="result-line" id="resultLine">
-    <span><strong id="resCount">63개</strong> <span id="resDesc">전체 스킬 · 스타 내림차순</span></span>
+    <span><strong id="resCount">64개</strong> <span id="resDesc">전체 스킬 · 스타 내림차순</span></span>
     <span class="asof">스타 수는 항목별 GitHub 확인 시점 값 (최근 2026-12-24)</span>
   </div>
 
@@ -1096,7 +1096,12 @@ var SKILLS = [
    desc:"CSS 블러가 아닌 실제 굴절 리퀴드 글래스 웹 컴포넌트",
    summary:"스크립트 한 줄로 실제 HTML 내비게이션 바·버튼·토글·카드를 빛이 휘는 유리로 바꾸는 웹 컴포넌트입니다. CSS 블러처럼 뭉개는 게 아니라 WebGL로 유리 덩어리를 광선 추적해 가장자리에서 배경이 실제로 굴절되고, 약 16KB gzip·의존성 0개를 표방합니다. 섹션을 liquid-glass 태그로 감싸고 배경(오로라·이미지·영상)을 지정한 뒤 유리로 만들 요소에 glass 속성을 붙이는 방식이라 React·Vue·순수 HTML 모두에서 쓸 수 있습니다. 에이전트 스킬이 아니라 웹 컴포넌트 라이브러리라 설치 방식이 다르며, 유리는 페이지 전체가 아니라 그 섹션의 배경만 굴절하므로 히어로·헤더처럼 배경이 강한 구간에 어울립니다. MIT 라이선스입니다. 스타가 적어 실사용 품질과 중급 안드로이드 GPU 성능은 확인이 필요합니다(2026-12-24 확인).",
    tags:"리퀴드 글래스 liquid glass 유리 굴절 refraction webgl 웹 컴포넌트 web component 블러 blur 내비게이션 버튼 토글 카드 히어로 홈페이지 배경 aurora",
-   reason:"민트 리퀴드 글래스 데모에서 좋아했던 그 유리 질감을 실제 굴절로 구현하는 드롭인 컴포넌트라, 홈페이지 첫 화면과 유리 UI를 만들 때 바로 얹어보기 좋습니다. 다만 스타가 적어 품질 확인이 필요해 관심 항목으로 넣었습니다."}
+   reason:"민트 리퀴드 글래스 데모에서 좋아했던 그 유리 질감을 실제 굴절로 구현하는 드롭인 컴포넌트라, 홈페이지 첫 화면과 유리 UI를 만들 때 바로 얹어보기 좋습니다. 다만 스타가 적어 품질 확인이 필요해 관심 항목으로 넣었습니다."}  ,
+  {repo:"satnaing/shadcn-admin", added:"2026-12-24", stars:17441, cats:["web","uiux"], badge:"rec",
+   desc:"홈페이지 전체를 구성하는 대시보드 템플릿 — 사이드바·표·차트·라이트/다크",
+   summary:"디자인 스튜디오 업무 대시보드처럼 스튜디오·클라이언트·청구·프로세스·저널 탭으로 홈페이지 전체를 한 화면 흐름으로 구성하는 패턴을 구현할 때 쓰는 대시보드 UI 템플릿입니다. Shadcn UI와 Vite 기반에 사이드바, 전역 검색, 10개 이상 페이지, 표·차트·폼, 라이트/다크 모드, 반응형과 접근성을 갖춰 업무용 홈페이지 전체 골격을 빠르게 잡을 수 있습니다. 에이전트 스킬이 아니라 React 템플릿이라 설치 방식이 다르며 pnpm으로 의존성을 설치해 개발 서버를 띄우는 방식입니다. MIT 라이선스입니다. 릴스의 Tessel은 Code & Chill의 유료 React 템플릿(2026-12-24 확인 기준 $79.30, 정가 $130)으로 공개 GitHub 저장소가 없어, 이 저장소가 그 원본 코드는 아닙니다.",
+   tags:"대시보드 dashboard 템플릿 template 홈페이지 전체 admin 어드민 사이드바 sidebar 표 table 차트 chart 청구 billing 클라이언트 clients 프로세스 process 저널 journal 스튜디오 studio 업무 workload tessel shadcn 라이트 다크",
+   reason:"탭 하나로 업무 전체가 보이는 대시보드형 홈페이지를 만들 때, 유료 템플릿을 사기 전에 무료로 전체 골격과 화면 흐름을 잡아볼 수 있어 추천합니다."}
 ];
 SKILLS.forEach(function(s){
   s.url = "https://github.com/" + s.repo;
