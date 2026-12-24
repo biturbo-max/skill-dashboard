@@ -659,7 +659,7 @@
   </div>
 
   <div class="result-line" id="resultLine">
-    <span><strong id="resCount">62개</strong> <span id="resDesc">전체 스킬 · 스타 내림차순</span></span>
+    <span><strong id="resCount">63개</strong> <span id="resDesc">전체 스킬 · 스타 내림차순</span></span>
     <span class="asof">스타 수는 항목별 GitHub 확인 시점 값 (최근 2026-12-24)</span>
   </div>
 
@@ -1091,7 +1091,12 @@ var SKILLS = [
    desc:"잔잔한 물결이 퍼지는 WebGL 배경 효과",
    summary:"한 방울이 떨어지면 물결이 퍼지듯, 데이터 이상이 전체로 번지는 과정을 잔잔한 물 은유로 보여주는 미니멀 홈페이지 패턴을 구현할 때 쓰는 WebGL 물결 배경 플러그인입니다. 배경 이미지가 있는 요소에 물 층을 얹어 커서 움직임과 클릭에 따라 잔물결이 일고, drop 메서드로 원하는 위치에 방울을 떨어뜨릴 수도 있어 히어로 첫 화면에 고요한 물결 모션을 만들 수 있습니다. 에이전트 스킬이 아니라 jQuery 플러그인이라 설치 방식이 다르며 jQuery와 WebGL 확장이 필요하고, 배경 이미지는 같은 출처(CORS) 조건을 확인해야 합니다. MIT 라이선스입니다. 릴스의 Lentic 홈페이지는 DIXI Agency의 유료 Figma UI 키트 사례로 보이며, 이 저장소가 그 원본 코드는 아닙니다(2026-12-24 확인).",
    tags:"물결 ripple ripples 잔잔한 물 still water 배경 background webgl jquery 히어로 랜딩 홈페이지 미니멀 모노크롬 b2b saas lentic",
-   reason:"복잡한 대시보드 대신 물결 하나로 제품 가치를 설명하는 차분한 첫 화면을 만들 때, 커서에 반응하는 실제 물결 배경을 바로 얹을 수 있어 관심 항목으로 넣었습니다."}
+   reason:"복잡한 대시보드 대신 물결 하나로 제품 가치를 설명하는 차분한 첫 화면을 만들 때, 커서에 반응하는 실제 물결 배경을 바로 얹을 수 있어 관심 항목으로 넣었습니다."},
+  {repo:"MuhammadaliMS/liquid-glass", added:"2026-12-24", stars:46, cats:["uiux","web","html"], badge:"interest",
+   desc:"CSS 블러가 아닌 실제 굴절 리퀴드 글래스 웹 컴포넌트",
+   summary:"스크립트 한 줄로 실제 HTML 내비게이션 바·버튼·토글·카드를 빛이 휘는 유리로 바꾸는 웹 컴포넌트입니다. CSS 블러처럼 뭉개는 게 아니라 WebGL로 유리 덩어리를 광선 추적해 가장자리에서 배경이 실제로 굴절되고, 약 16KB gzip·의존성 0개를 표방합니다. 섹션을 liquid-glass 태그로 감싸고 배경(오로라·이미지·영상)을 지정한 뒤 유리로 만들 요소에 glass 속성을 붙이는 방식이라 React·Vue·순수 HTML 모두에서 쓸 수 있습니다. 에이전트 스킬이 아니라 웹 컴포넌트 라이브러리라 설치 방식이 다르며, 유리는 페이지 전체가 아니라 그 섹션의 배경만 굴절하므로 히어로·헤더처럼 배경이 강한 구간에 어울립니다. MIT 라이선스입니다. 스타가 적어 실사용 품질과 중급 안드로이드 GPU 성능은 확인이 필요합니다(2026-12-24 확인).",
+   tags:"리퀴드 글래스 liquid glass 유리 굴절 refraction webgl 웹 컴포넌트 web component 블러 blur 내비게이션 버튼 토글 카드 히어로 홈페이지 배경 aurora",
+   reason:"민트 리퀴드 글래스 데모에서 좋아했던 그 유리 질감을 실제 굴절로 구현하는 드롭인 컴포넌트라, 홈페이지 첫 화면과 유리 UI를 만들 때 바로 얹어보기 좋습니다. 다만 스타가 적어 품질 확인이 필요해 관심 항목으로 넣었습니다."}
 ];
 SKILLS.forEach(function(s){
   s.url = "https://github.com/" + s.repo;
