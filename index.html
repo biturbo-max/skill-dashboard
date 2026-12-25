@@ -659,8 +659,8 @@
   </div>
 
   <div class="result-line" id="resultLine">
-    <span><strong id="resCount">64개</strong> <span id="resDesc">전체 스킬 · 스타 내림차순</span></span>
-    <span class="asof">스타 수는 항목별 GitHub 확인 시점 값 (최근 2026-12-24)</span>
+    <span><strong id="resCount">67개</strong> <span id="resDesc">전체 스킬 · 스타 내림차순</span></span>
+    <span class="asof">스타 수는 항목별 GitHub 확인 시점 값 (최근 2026-12-25)</span>
   </div>
 
   <main id="main"></main>
@@ -720,7 +720,7 @@
 (function(){
 "use strict";
 
-/* ---------- data (스타 수 항목별 GitHub 확인, 최근 2026-12-24) ---------- */
+/* ---------- data (스타 수 항목별 GitHub 확인, 최근 2026-12-25) ---------- */
 var CATS = [
   {id:"web",      label:"홈페이지 디자인",   color:"#0ea5a4", icon:"globe",
    desc:"학교·수업 웹페이지의 첫인상과 레이아웃을 잡는 디자인 스킬"},
@@ -1101,7 +1101,22 @@ var SKILLS = [
    desc:"홈페이지 전체를 구성하는 대시보드 템플릿 — 사이드바·표·차트·라이트/다크",
    summary:"디자인 스튜디오 업무 대시보드처럼 스튜디오·클라이언트·청구·프로세스·저널 탭으로 홈페이지 전체를 한 화면 흐름으로 구성하는 패턴을 구현할 때 쓰는 대시보드 UI 템플릿입니다. Shadcn UI와 Vite 기반에 사이드바, 전역 검색, 10개 이상 페이지, 표·차트·폼, 라이트/다크 모드, 반응형과 접근성을 갖춰 업무용 홈페이지 전체 골격을 빠르게 잡을 수 있습니다. 에이전트 스킬이 아니라 React 템플릿이라 설치 방식이 다르며 pnpm으로 의존성을 설치해 개발 서버를 띄우는 방식입니다. MIT 라이선스입니다. 릴스의 Tessel은 Code & Chill의 유료 React 템플릿(2026-12-24 확인 기준 $79.30, 정가 $130)으로 공개 GitHub 저장소가 없어, 이 저장소가 그 원본 코드는 아닙니다.",
    tags:"대시보드 dashboard 템플릿 template 홈페이지 전체 admin 어드민 사이드바 sidebar 표 table 차트 chart 청구 billing 클라이언트 clients 프로세스 process 저널 journal 스튜디오 studio 업무 workload tessel shadcn 라이트 다크",
-   reason:"탭 하나로 업무 전체가 보이는 대시보드형 홈페이지를 만들 때, 유료 템플릿을 사기 전에 무료로 전체 골격과 화면 흐름을 잡아볼 수 있어 추천합니다."}
+   reason:"탭 하나로 업무 전체가 보이는 대시보드형 홈페이지를 만들 때, 유료 템플릿을 사기 전에 무료로 전체 골격과 화면 흐름을 잡아볼 수 있어 추천합니다."}  ,
+  {repo:"themesberg/neumorphism-ui-bootstrap", added:"2026-12-25", stars:900, cats:["uiux","web","html"], badge:"interest",
+   desc:"흰 바탕에 부드러운 그림자로 솟은 뉴모피즘 UI 키트",
+   summary:"Focus Room처럼 흰 바탕에 부드러운 그림자만으로 카드·버튼·토글이 솟아오르고, 포모도로 타이머와 호흡 오브 같은 차분한 집중 화면을 만드는 리퀴드 뉴모피즘 패턴을 구현할 때 쓰는 UI 키트입니다. Bootstrap 기반에 뉴모피즘 컴포넌트 200개 이상과 예시 페이지, 안쪽 그림자(inset) 스타일을 갖춰 소프트 UI 화면 골격을 빠르게 잡을 수 있습니다. 에이전트 스킬이 아니라 Bootstrap UI 키트라 설치 방식이 다르며 Node·Gulp·Sass 빌드 흐름을 씁니다. MIT 라이선스입니다. 릴스의 물방울 세 개가 합쳐지고 갈라지는 액체 모션은 이 키트에 없어 SVG goo 필터 등으로 따로 만들어야 하며, 흰 바탕 위 흰 요소는 대비가 약해 접근성 확인이 필요합니다(2026-12-25 확인).",
+   tags:"뉴모피즘 neumorphism 리퀴드 liquid 소프트 ui soft ui 그림자 shadow inset 포모도로 pomodoro 타이머 timer 집중 focus 호흡 breathe 오브 orb 물방울 droplet goo 부트스트랩 bootstrap ui 키트",
+   reason:"라이트 소프트 UI 취향과 맞는 흰 바탕·부드러운 그림자 화면을 컴포넌트로 바로 조립할 수 있어 관심 항목으로 넣었습니다. 다만 오래된 키트라 최신 브라우저·접근성 품질은 직접 확인이 필요합니다."},
+  {repo:"anthropics/rattle", added:"2026-12-25", stars:32983, cats:["agent"], badge:"interest",
+   desc:"AI가 코드와 증명을 함께 쓰는 에이전트용 프로그래밍 언어 (연구 프리뷰)",
+   summary:"Anthropic이 AI 에이전트가 모든 코드를 작성한다는 전제로 공개한 프로그래밍 언어입니다. 함수마다 requires·ensures 계약을 적고 에이전트가 코드와 수학 증명을 함께 쓰면 컴파일러가 증명을 검사해 통과하지 못하면 빌드를 거부합니다. 에이전트 스킬이 아니라 프로그래밍 언어이며, 유지보수·보안 감사 없는 연구 프리뷰라 실무 투입 금지 경고가 붙어 있고 현재 x86-64 Linux 전용이라 맥미니에서도 바로 돌지 않습니다. Apache 2.0 라이선스입니다. '버그 없음'은 적어 둔 계약을 지킨다는 증명일 뿐이고, 속도 수치는 실행 속도가 아니라 빌드 속도 목표입니다(2026-12-25 확인).",
+   tags:"rattle 래틀 anthropic 앤트로픽 ai 에이전트 프로그래밍 언어 language 증명 proof 계약 contract 검증 verification 연구 프리뷰 research preview linux",
+   reason:"'사람이 쓰는 도구에서 AI가 쓰는 도구로' 전환과 '사람은 규칙만 감사한다'는 구조를 연수에서 보여주는 실물 사례로 강해 관심 항목으로 넣었습니다. 다만 연구 프리뷰라 실무·학생 실습용은 아닙니다."},
+  {repo:"Bndrwe/bob", added:"2026-12-25", stars:3869, cats:["3d","agent"], badge:"interest",
+   desc:"에이전트가 스크립트로 만들고 스스로 고치는 단일 파일 3D 엔진",
+   summary:"Rattle로 작성된 AI 에이전트용 3D 모델링·조명·렌더링 엔진입니다. 사람이 화면을 조작하는 대신 에이전트가 짧은 스크립트를 쓰고 엔진이 돌려주는 텍스트 검사 결과를 읽어 스스로 고치며, GLB·STL·OBJ 모델과 PNG·GIF를 뽑습니다. 의존성 없는 단일 파일(약 1.25MB)이고 MCP 서버로도 동작합니다. 에이전트 스킬 자체는 아니며 64비트 Linux 프로그램이라 macOS·Windows에서는 Docker나 WSL이 필요합니다. MIT 라이선스입니다. 'Blender보다 189배'는 작은 부품 제작 벤치마크 평균이라 렌더링 성능으로 일반화하면 안 됩니다(2026-12-25 확인).",
+   tags:"bob 밥 3d 엔진 engine 모델링 modeling 렌더링 rendering 패스 트레이싱 path tracing glb stl obj mcp 에이전트 agent rattle 블렌더 blender",
+   reason:"기존 Blender MCP가 사람용 도구를 에이전트가 조종하는 방식이라면 Bob은 에이전트 전용 도구라, 3D 제작 방식의 전환을 비교해 설명하기 좋아 관심 항목으로 넣었습니다. 한국어 프롬프트 정확도와 맥미니 실측은 미확인입니다."}
 ];
 SKILLS.forEach(function(s){
   s.url = "https://github.com/" + s.repo;
