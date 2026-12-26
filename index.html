@@ -659,8 +659,8 @@
   </div>
 
   <div class="result-line" id="resultLine">
-    <span><strong id="resCount">67개</strong> <span id="resDesc">전체 스킬 · 스타 내림차순</span></span>
-    <span class="asof">스타 수는 항목별 GitHub 확인 시점 값 (최근 2026-12-25)</span>
+    <span><strong id="resCount">69개</strong> <span id="resDesc">전체 스킬 · 스타 내림차순</span></span>
+    <span class="asof">스타 수는 항목별 GitHub 확인 시점 값 (최근 2026-12-26)</span>
   </div>
 
   <main id="main"></main>
@@ -720,7 +720,7 @@
 (function(){
 "use strict";
 
-/* ---------- data (스타 수 항목별 GitHub 확인, 최근 2026-12-25) ---------- */
+/* ---------- data (스타 수 항목별 GitHub 확인, 최근 2026-12-26) ---------- */
 var CATS = [
   {id:"web",      label:"홈페이지 디자인",   color:"#0ea5a4", icon:"globe",
    desc:"학교·수업 웹페이지의 첫인상과 레이아웃을 잡는 디자인 스킬"},
@@ -1116,7 +1116,17 @@ var SKILLS = [
    desc:"에이전트가 스크립트로 만들고 스스로 고치는 단일 파일 3D 엔진",
    summary:"Rattle로 작성된 AI 에이전트용 3D 모델링·조명·렌더링 엔진입니다. 사람이 화면을 조작하는 대신 에이전트가 짧은 스크립트를 쓰고 엔진이 돌려주는 텍스트 검사 결과를 읽어 스스로 고치며, GLB·STL·OBJ 모델과 PNG·GIF를 뽑습니다. 의존성 없는 단일 파일(약 1.25MB)이고 MCP 서버로도 동작합니다. 에이전트 스킬 자체는 아니며 64비트 Linux 프로그램이라 macOS·Windows에서는 Docker나 WSL이 필요합니다. MIT 라이선스입니다. 'Blender보다 189배'는 작은 부품 제작 벤치마크 평균이라 렌더링 성능으로 일반화하면 안 됩니다(2026-12-25 확인).",
    tags:"bob 밥 3d 엔진 engine 모델링 modeling 렌더링 rendering 패스 트레이싱 path tracing glb stl obj mcp 에이전트 agent rattle 블렌더 blender",
-   reason:"기존 Blender MCP가 사람용 도구를 에이전트가 조종하는 방식이라면 Bob은 에이전트 전용 도구라, 3D 제작 방식의 전환을 비교해 설명하기 좋아 관심 항목으로 넣었습니다. 한국어 프롬프트 정확도와 맥미니 실측은 미확인입니다."}
+   reason:"기존 Blender MCP가 사람용 도구를 에이전트가 조종하는 방식이라면 Bob은 에이전트 전용 도구라, 3D 제작 방식의 전환을 비교해 설명하기 좋아 관심 항목으로 넣었습니다. 한국어 프롬프트 정확도와 맥미니 실측은 미확인입니다."},
+  {repo:"pqina/filepond", added:"2026-12-26", stars:16405, cats:["uiux","html","web"], badge:"rec",
+   desc:"흰 배경 소프트 업로드 카드 — 드래그 앤 드롭 파일 업로드 라이브러리",
+   summary:"흰 배경에 부드러운 그림자의 뉴모피즘 업로드 카드에서 파일을 끌어오면 드롭 존이 놓기 전부터 반응하고, 진행 막대가 차오르며 완료 체크까지 이어지는 파일 업로드 패턴을 구현할 때 쓰는 자바스크립트 라이브러리입니다. 드래그 앤 드롭, 부드러운 전환, 접근성, 이미지 최적화를 갖추고 플러그인으로 미리보기·검증 등을 확장할 수 있습니다. 에이전트 스킬이 아니라 웹앱에 붙이는 부품이라 설치 방식이 다르며 npm으로 설치해 input 요소를 감싸는 방식입니다. MIT 라이선스입니다. 릴스의 파일 기울어짐과 흰 배경 뉴모피즘 질감 자체는 기본 제공이 아니라 CSS와 모션을 따로 얹어야 하며, 이미지 편집기 Pintura는 별도 제품입니다(2026-12-26 확인).",
+   tags:"파일 업로드 file upload 드래그 앤 드롭 drag drop 드롭 존 drop zone 흰 배경 white background 뉴모피즘 neumorphism 소프트 ui soft ui 진행률 progress 미리보기 preview 폼 form filepond",
+   reason:"자료 제출·상담 신청처럼 파일을 받는 화면에서 흰 배경 소프트 UI와 손맛 나는 드롭 반응을 한 번에 갖추기 좋아 추천합니다. 라이트 모드 취향과도 맞습니다."},
+  {repo:"tremorlabs/tremor", added:"2026-12-26", stars:3802, cats:["uiux","web","motion"], badge:"interest",
+   desc:"회의 앱 리디자인 같은 대시보드 차트·카드 컴포넌트 모음",
+   summary:"같은 회의 화면을 뉴모피즘·리퀴드 모션 스킨으로 바꾸고 막대가 실제 수치만큼 차오르며 색 방울 하나로 선택한 회의를 표시하는 Before→After 리디자인 패턴을 구현할 때 쓰는 React 대시보드 컴포넌트 모음입니다. Tailwind CSS와 Radix UI 위에 차트·카드 등 35개 이상 컴포넌트를 복사해 붙이는 방식이라 막대 차트와 지표 카드를 빠르게 조립하고 라이트·다크 테마를 얹을 수 있습니다. 에이전트 스킬이 아니라 React 컴포넌트 라이브러리라 설치 방식이 다르며 React·Tailwind 환경이 필요합니다. Apache 2.0 라이선스입니다. 릴스의 색 방울 선택 표시와 뉴모피즘 질감 자체는 기본 제공이 아니라 CSS와 모션을 따로 만들어야 합니다(2026-12-26 확인).",
+   tags:"회의 meeting 대시보드 dashboard 차트 chart 막대 bar 리디자인 redesign before after 뉴모피즘 neumorphism 리퀴드 모션 liquid motion 색 방울 droplet 다크 모드 dark mode tremor react tailwind",
+   reason:"기존 화면 내용은 그대로 두고 스킨과 막대 표현만 바꿔 완성도를 올리는 리디자인 작업에, 차트·카드 골격을 복사해 바로 시작할 수 있어 관심 항목으로 넣었습니다."}
 ];
 SKILLS.forEach(function(s){
   s.url = "https://github.com/" + s.repo;
