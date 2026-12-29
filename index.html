@@ -659,7 +659,7 @@
   </div>
 
   <div class="result-line" id="resultLine">
-    <span><strong id="resCount">80개</strong> <span id="resDesc">전체 스킬 · 스타 내림차순</span></span>
+    <span><strong id="resCount">81개</strong> <span id="resDesc">전체 스킬 · 스타 내림차순</span></span>
     <span class="asof">스타 수는 항목별 GitHub 확인 시점 값 (최근 2026-12-28)</span>
   </div>
 
@@ -1182,12 +1182,17 @@ var SKILLS = [
    desc:"재귀 에이전트 하네싱 연구 프레임워크 (스킬 아님)",
    summary:"에이전트 스킬이 아닌 구글 리서치의 Harness² 연구 프레임워크로, 모델 가중치를 고정한 채 실행 하네스를 재귀적으로 개선하는 방식을 다룹니다(Apache-2.0, 논문 동반, 2026-12-28 확인). 실무 도구라기보다 하네스 개념 공부에 참고할 연구용입니다.",
    tags:"에이전트 하네스 하네싱 연구 프레임워크 harness2 google research",
-   reason:"에이전트 하네스 설계 개념을 배우는 연구 축이라 관심 항목으로 넣었습니다. 바로 설치해 쓰는 스킬은 아닙니다."}
+   reason:"에이전트 하네스 설계 개념을 배우는 연구 축이라 관심 항목으로 넣었습니다. 바로 설치해 쓰는 스킬은 아닙니다."},
+  {repo:"자체 패턴/apple soft", custom:true, added:"2026-12-29", stars:0, cats:["uiux","html","web"], badge:"interest",
+   desc:"따뜻한 오프화이트 뉴모피즘 카드 UI 패턴 (자체 패턴, 저장소 아님)",
+   summary:"외부 GitHub 저장소가 아니라 박박이 이름 붙인 자체 UI 패턴입니다. 배경과 카드를 같은 따뜻한 오프화이트 #f2f1ed로 두고, 밝은 그림자 #ffffff와 어두운 그림자 #c7c6c2의 이중 그림자(box-shadow: 11px 11px 22px #c7c6c2, -11px -11px 22px #ffffff)로 카드가 튀어나온 입체감을 만들며, 입력칸은 inset 그림자로 파인 느낌을 줍니다. 글자는 #141311, 보조 글자는 #625f5b, 선택·진행·체크 같은 포인트는 빨강·주황 #d05c46(글자용 진한 변형 #a63e2a) 한 색만 씁니다. 카드 반경 22px의 아이폰 느낌 둥근 코너, 완료율 링, 슬라이더, 토글, 눌림 scale(.97) 스프링이 핵심 요소입니다. 그림자 대비가 약하므로 상태 구분은 체크·글자·색을 함께 써야 합니다. 스타 수는 해당 없음이라 0으로 표기했고, 설치할 저장소가 없어 아래 적용 방법의 CSS 값을 복사해 쓰는 패턴입니다(2026-12-29 하루 플래너 데모에서 확정).",
+   tags:"apple soft 애플 소프트 자체 패턴 뉴모피즘 소프트 UI 오프화이트 입체 카드 아이폰 카드 완료율 링 슬라이더 토글 하루 플래너",
+   reason:"하루 플래너 데모에서 직접 다듬어 확정한 색상과 입체감이라, 같은 느낌을 다른 화면에 옮길 때 팔레트와 그림자 값을 그대로 가져다 쓰기 좋습니다. 외부 스킬이 아닌 자체 패턴임을 분명히 해 설치 대신 CSS 값 참고용으로 넣었습니다."}
 
 ];
 SKILLS.forEach(function(s){
-  s.url = "https://github.com/" + s.repo;
-  s.zip = s.url + "/archive/HEAD.zip";
+  s.url = s.custom ? "" : "https://github.com/" + s.repo;
+  s.zip = s.custom ? "" : s.url + "/archive/HEAD.zip";
   s.name = s.repo.split("/")[1];
   s.owner = s.repo.split("/")[0];
 });
@@ -1569,8 +1574,8 @@ function cardHtml(s, rank, i){
     + '<p class="tagline">'+esc(s.desc)+'</p>'
     + '<p class="desc">'+esc(s.summary)+'</p>'
     + '<div class="cats">'+catTagsHtml(s)+'</div>'
-    + '<div class="foot"><span class="stars">'+starSvg(16,true)+fmt(s.stars)+' <small>스타</small></span>'
-    + '<button type="button" class="install-btn" data-install="'+esc(s.repo)+'">'+downloadSvg()+' 설치</button></div>'
+    + '<div class="foot"><span class="stars">'+(s.custom ? '자체 패턴 <small>스타 해당 없음</small>' : starSvg(16,true)+fmt(s.stars)+' <small>스타</small>')+'</span>'
+    + '<button type="button" class="install-btn" data-install="'+esc(s.repo)+'">'+downloadSvg()+(s.custom?' 적용법':' 설치')+'</button></div>'
     + '<div class="sub-actions">'
     + '<button type="button" class="mini-btn'+(added?" added":"")+'" data-add="'+esc(s.repo)+'" aria-pressed="'+added+'">'+(added?"✓ 담김":"+ 내 스택")+'</button>'
     + '<button type="button" class="mini-btn'+(cmp?" comparing":"")+'" data-compare="'+esc(s.repo)+'" aria-pressed="'+cmp+'">'+(cmp?"✓ 비교 중":"⇄ 비교")+'</button>'
@@ -1768,7 +1773,7 @@ var EXAMPLES = {
 };
 
 /* ---------- example pages (재현 예시, 실제 결과물 아님) ---------- */
-var SOFT_SKILLS = {"soft-ui-design-system":1,"lieflat-diagrams":1,"claude-code-design-skills":1};
+var SOFT_SKILLS = {"soft-ui-design-system":1,"lieflat-diagrams":1,"claude-code-design-skills":1,"apple soft":1};
 function examplePageHtml(s){
   var h = hueOf(s), type = s.cats[0], soft = !!SOFT_SKILLS[s.name];
   var name = esc(s.name), desc = esc(s.desc);
@@ -1894,7 +1899,7 @@ function openDetail(repo){
     + (isNewSkill(s) ? '<span class="cat-tag new-tag">✦ NEW · '+esc(s.added)+' 추가</span>' : "")
     + '</div>'
     + '<div class="d-meta">'
-    +   '<div class="cell"><div class="k">스타 (항목별 확인 시점)</div><div class="v">★ '+fmt(s.stars)+'</div></div>'
+    +   '<div class="cell"><div class="k">'+(s.custom?'종류':'스타 (항목별 확인 시점)')+'</div><div class="v">'+(s.custom?'자체 UI 패턴 · 스타 해당 없음':'★ '+fmt(s.stars))+'</div></div>'
     +   '<div class="cell"><div class="k">추천 등급</div><div class="v">'+badge+'</div></div>'
     + '</div>'
     + '<div class="d-sec">설명서 요약</div>'
@@ -1906,8 +1911,8 @@ function openDetail(repo){
     + '<div class="d-sec">추천 이유</div>'
     + '<div class="d-reason">'+esc(s.reason)+'</div>'
     + '<div class="d-actions">'
-    +   '<button type="button" class="btn-primary" data-install="'+esc(s.repo)+'">'+downloadSvg()+' 설치하기</button>'
-    +   '<a class="btn-dark" href="'+esc(s.url)+'" target="_blank" rel="noopener">GitHub에서 열기 ↗</a>'
+    +   '<button type="button" class="btn-primary" data-install="'+esc(s.repo)+'">'+downloadSvg()+(s.custom?' 적용 방법 보기':' 설치하기')+'</button>'
+    +   (s.custom ? '' : '<a class="btn-dark" href="'+esc(s.url)+'" target="_blank" rel="noopener">GitHub에서 열기 ↗</a>')
     +   '<button type="button" class="btn-ghost'+(added?" added":"")+'" id="detailAdd" aria-pressed="'+added+'">'
     +     (added?"✓ 내 스택에 담김 — 눌러서 빼기":"+ 내 스택에 담기")+'</button>'
     +   '<button type="button" class="btn-ghost" id="detailFav" aria-pressed="'+fav+'">'
@@ -1932,11 +1937,34 @@ function openDetail(repo){
 
 /* ---------- install ---------- */
 function aiPrompt(s){
+  if(s.custom) return "다음 자체 UI 패턴을 내 웹페이지에 적용해줘. 패턴 이름: "+s.name+". "+s.summary+" 배경과 카드 색을 같게 유지하고, 상태 구분은 그림자만으로 하지 말고 체크·글자·색을 함께 써줘. 적용한 CSS 값을 단계별로 설명해줘.";
   return "다음 GitHub 스킬 저장소를 설치하고 사용법을 알려줘: "+s.url
     + " 설치 전에 README와 라이선스를 먼저 확인하고, 설치 명령과 기본 사용 예시를 단계별로 설명해줘.";
 }
 function openInstall(repo){
   var s = BY_REPO[repo]; if(!s) return;
+  if(s.custom){
+    var cssText = ":root{--bg:#f2f1ed;--card:#f2f1ed;--dark-shadow:#c7c6c2;--light-shadow:#ffffff;--ink:#141311;--muted:#625f5b;--accent:#d05c46;--accent-dark:#a63e2a;--radius:22px}\n"
+      + ".card{background:var(--card);border-radius:var(--radius);border:1px solid rgba(255,255,255,.55);box-shadow:11px 11px 22px var(--dark-shadow),-11px -11px 22px var(--light-shadow)}\n"
+      + ".inset{background:var(--card);border-radius:16px;box-shadow:inset 6px 6px 12px var(--dark-shadow),inset -6px -6px 12px var(--light-shadow)}\n"
+      + "button:active{transform:scale(.97)}";
+    $("installBody").innerHTML =
+        '<p class="d-repo"><span class="owner">'+esc(s.owner)+' /</span> '+esc(s.name)+'</p>'
+      + '<p class="d-tagline">'+esc(s.desc)+' · 스타 해당 없음</p>'
+      + '<div class="install-opt"><h3>🎨 설치 대신 CSS 값 복사</h3>'
+      + '<p>자체 패턴이라 내려받을 저장소가 없습니다. 아래 색상·그림자 값을 복사해 카드와 입력칸에 적용하세요. 배경과 카드 색이 같아야 뉴모피즘 입체감이 살아납니다.</p>'
+      + '<div class="clone-box"><code>'+esc(cssText)+'</code>'
+      + '<button type="button" id="copyCss">복사</button></div></div>'
+      + '<div class="install-opt"><h3>🤖 AI에게 적용 맡기기</h3>'
+      + '<p>아래 문장을 복사해 AI에게 붙여넣으면 이 패턴을 화면에 적용하는 방법을 안내받을 수 있어요.</p>'
+      + '<div class="prompt-box">'+esc(aiPrompt(s))+'</div>'
+      + '<button type="button" class="btn-ghost" id="copyPrompt">프롬프트 복사</button></div>'
+      + '<div class="caution"><span aria-hidden="true">⚠</span><span>그림자 대비가 약한 패턴이라 선택·완료 상태는 그림자만으로 구분하지 말고 체크·글자·포인트 색을 함께 쓰세요.</span></div>';
+    openDrawer($("installDrawer"));
+    $("copyCss").addEventListener("click",function(){ copyText(cssText,"apple soft CSS 값을 복사했어요"); });
+    $("copyPrompt").addEventListener("click",function(){ copyText(aiPrompt(s),"AI 적용 프롬프트를 복사했어요"); });
+    return;
+  }
   var cloneCmd = "git clone "+s.url+".git";
   $("installBody").innerHTML =
       '<p class="d-repo"><span class="owner">'+esc(s.owner)+' /</span> '+esc(s.name)+'</p>'
@@ -2002,7 +2030,7 @@ $("compareGo").addEventListener("click",function(){
           + previewHtml(s,false)
           + '<div class="cmp-name"><span class="owner">'+esc(s.owner)+' /</span> '+esc(s.name)+'</div>'
           + '<div>'+(s.badge?badgeHtml(s):'<span style="color:var(--muted);font-weight:700;font-size:13px">일반</span>')+'</div>'
-          + '<div class="cmp-row"><div class="k">스타</div><div class="v big">★ '+fmt(s.stars)+(s.stars===maxStars?' <span style="font-size:12px;color:var(--amber)">가장 많음</span>':"")+'</div></div>'
+          + '<div class="cmp-row"><div class="k">스타</div><div class="v big">'+(s.custom?'해당 없음 (자체 패턴)':'★ '+fmt(s.stars)+(s.stars===maxStars?' <span style="font-size:12px;color:var(--amber)">가장 많음</span>':""))+'</div></div>'
           + '<div class="cmp-row"><div class="k">카테고리</div><div class="v">'+s.cats.map(function(c){return CAT[c].label;}).join(", ")+'</div></div>'
           + '<div class="cmp-row"><div class="k">한 줄 설명</div><div class="v">'+esc(s.desc)+'</div></div>'
           + '<div class="cmp-row"><div class="k">설명서 요약</div><div class="v">'+esc(s.summary)+'</div></div>'
@@ -2038,9 +2066,15 @@ function stackMarkdown(){
     if(!items.length) return;
     lines.push("## "+c.label,"");
     items.forEach(function(s){
-      lines.push("- ["+s.repo+"]("+s.url+") ★"+fmt(s.stars)+(s.badge?" ["+BADGE[s.badge].label.replace(/^[★●◆]\s*/,"")+"]":"")+" — "+s.desc);
-      lines.push("  - 요약: "+s.summary);
-      lines.push("  - 설치 ZIP: "+s.zip);
+      if(s.custom){
+        lines.push("- "+s.repo+" (자체 UI 패턴, 스타 해당 없음)"+(s.badge?" ["+BADGE[s.badge].label.replace(/^[★●◆]\s*/,"")+"]":"")+" — "+s.desc);
+        lines.push("  - 요약: "+s.summary);
+        lines.push("  - 적용: 설치할 저장소가 없어 요약의 CSS 값을 복사해 사용");
+      } else {
+        lines.push("- ["+s.repo+"]("+s.url+") ★"+fmt(s.stars)+(s.badge?" ["+BADGE[s.badge].label.replace(/^[★●◆]\s*/,"")+"]":"")+" — "+s.desc);
+        lines.push("  - 요약: "+s.summary);
+        lines.push("  - 설치 ZIP: "+s.zip);
+      }
     });
     lines.push("");
   });
@@ -2057,10 +2091,11 @@ function renderStack(){
     var s = BY_REPO[repo];
     html += '<div class="stack-item"><div class="info">'
       + '<div class="nm">'+esc(s.repo)+'</div>'
-      + '<div class="sub">★ '+fmt(s.stars)+' · '+s.cats.map(function(c){return CAT[c].label;}).join(", ")
+      + '<div class="sub">'+(s.custom?'자체 패턴 · 스타 해당 없음':'★ '+fmt(s.stars))+' · '+s.cats.map(function(c){return CAT[c].label;}).join(", ")
       + (s.badge?' · '+BADGE[s.badge].label:"")
-      + '<br><a href="'+esc(s.url)+'" target="_blank" rel="noopener">GitHub ↗</a>'
-      + ' · <a href="'+esc(s.zip)+'" target="_blank" rel="noopener">ZIP 다운로드</a></div>'
+      + (s.custom ? '<br>설치 대신 CSS 값 복사 (상세의 적용 방법 참고)'
+        : '<br><a href="'+esc(s.url)+'" target="_blank" rel="noopener">GitHub ↗</a>'
+          + ' · <a href="'+esc(s.zip)+'" target="_blank" rel="noopener">ZIP 다운로드</a>')+'</div>'
       + '</div><button type="button" class="rm-btn" data-rm="'+esc(s.repo)+'" aria-label="'+esc(s.repo)+' 빼기">✕</button></div>';
   });
   html += '<div class="d-actions">'
