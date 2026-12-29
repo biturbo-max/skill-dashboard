@@ -147,6 +147,24 @@
   .chart-panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);margin-bottom:22px}
   .chart-panel h3{margin:0 0 4px;font-size:15px;font-weight:800}
   .chart-panel .cp-sub{color:var(--muted);font-size:12.5px;margin:0 0 12px}
+  /* 최근 설치 섹션: apple soft 톤, 카탈로그 통계와 분리된 파생 섹션 */
+  .installed-panel{background:#f2f1ed;border:0;border-radius:22px;padding:18px;box-shadow:11px 11px 22px #c7c6c2,-11px -11px 22px #ffffff;margin-bottom:22px;color:#141311}
+  .installed-panel h3{margin:0 0 4px;font-size:15px;font-weight:800}
+  .installed-panel .cp-sub{color:#625f5b;font-size:12.5px;margin:0 0 14px}
+  .installed-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+  .installed-card{background:#f2f1ed;border-radius:22px;padding:14px 16px;box-shadow:8px 8px 16px #c7c6c2,-8px -8px 16px #ffffff;transition:transform .25s cubic-bezier(.32,.72,0,1)}
+  .installed-card:hover{transform:translateY(-3px)}
+  .installed-card:active{transform:scale(.97)}
+  .installed-card .ic-top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .installed-card .ic-name{font-weight:800;font-size:14px}
+  .installed-card .ic-badge{background:#d05c46;color:#fff;font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px}
+  .installed-card .ic-date{margin-left:auto;color:#625f5b;font-size:11.5px;font-weight:700}
+  .installed-card p{margin:0;color:#3d3a36;font-size:12.5px;line-height:1.55}
+  :root[data-theme="dark"] .installed-panel{background:#23211e;color:#f2f1ed;box-shadow:11px 11px 22px #141311,-11px -11px 22px #35322d}
+  :root[data-theme="dark"] .installed-card{background:#23211e;box-shadow:8px 8px 16px #141311,-8px -8px 16px #35322d}
+  :root[data-theme="dark"] .installed-card p{color:#d8d5cf}
+  :root[data-theme="dark"] .installed-panel .cp-sub,:root[data-theme="dark"] .installed-card .ic-date{color:#a8a49c}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .installed-panel{background:#23211e;color:#f2f1ed;box-shadow:11px 11px 22px #141311,-11px -11px 22px #35322d} :root:not([data-theme="light"]) .installed-card{background:#23211e;box-shadow:8px 8px 16px #141311,-8px -8px 16px #35322d} :root:not([data-theme="light"]) .installed-card p{color:#d8d5cf} :root:not([data-theme="light"]) .installed-panel .cp-sub,:root:not([data-theme="light"]) .installed-card .ic-date{color:#a8a49c} }
   .chart-rows{display:grid;grid-template-columns:1fr 1fr;gap:9px 34px}
   .chart-row{display:grid;grid-template-columns:118px 1fr auto;gap:10px;align-items:center;font-size:13px}
   .chart-row .cl{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -596,6 +614,41 @@
     <div class="stat"><div class="num" id="statCats">0</div><div class="lab">카테고리</div></div>
     <div class="stat stackstat"><div class="num" id="statStack">0</div><div class="lab">내 스택에 담은 스킬</div></div>
   </div>
+
+  <section class="installed-panel" aria-label="최근에 아토에게 설치된 스킬">
+    <h3>🧩 최근에 아토에게 설치된 스킬</h3>
+    <p class="cp-sub">카탈로그 소개와 별개로, 실제로 아토에게 설치돼 바로 쓸 수 있는 스킬입니다. 전체 스킬 수와 카테고리 통계에는 중복 계산하지 않습니다. 기준일 2026-12-29, 설치된 커스텀 스킬 총 7개.</p>
+    <div class="installed-grid">
+      <article class="installed-card">
+        <div class="ic-top"><span class="ic-name">find-skills</span><span class="ic-badge">NEW</span><span class="ic-date">2026-12-29</span></div>
+        <p>skills.sh에서 스킬을 검색하고 설치 수·출처·스타·보안 감사로 검증한 뒤, 확인받고 설치하는 메타 스킬입니다. 출처는 vercel-labs/skills입니다.</p>
+      </article>
+      <article class="installed-card">
+        <div class="ic-top"><span class="ic-name">karpathy-guidelines</span><span class="ic-badge">NEW</span><span class="ic-date">2026-12-29</span></div>
+        <p>코딩할 때 가정 확인·최소 수정·검증 기준을 지키게 하는 행동 지침입니다. 스크립트와 외부 전송이 없는 지침 파일이라 설치했습니다.</p>
+      </article>
+      <article class="installed-card">
+        <div class="ic-top"><span class="ic-name">video_senses</span><span class="ic-date">2026-12-22</span></div>
+        <p>영상 도구 5종을 목적별로 골라 쓰는 통합 스킬입니다. 기본값은 Watch이며, 제목만으로 영상을 짐작하지 않는 규칙을 포함합니다.</p>
+      </article>
+      <article class="installed-card">
+        <div class="ic-top"><span class="ic-name">toggle_styles</span><span class="ic-date">2026-12-20</span></div>
+        <p>토글 스위치 스타일 11종 중 옵션을 골라 적용합니다. 기본값은 닷 매트릭스입니다.</p>
+      </article>
+      <article class="installed-card">
+        <div class="ic-top"><span class="ic-name">reel_tool_analysis</span><span class="ic-date">2026-12-19 무렵</span></div>
+        <p>릴스·링크 속 도구와 주장을 GitHub·웹으로 대조 검증해 정리하고, 필요하면 재현 데모를 만듭니다.</p>
+      </article>
+      <article class="installed-card">
+        <div class="ic-top"><span class="ic-name">padlet_training_materials</span><span class="ic-date">2026-12-17 무렵</span></div>
+        <p>릴스·주제를 한국어 정리와 PPTX 연수 자료로 만들어 패들렛 보드에 첨부 게시합니다.</p>
+      </article>
+      <article class="installed-card">
+        <div class="ic-top"><span class="ic-name">github_skill_dashboard</span><span class="ic-date">2026-12-16 무렵</span></div>
+        <p>이 대시보드를 카테고리별로 만들고 스타 수 기준으로 갱신·누적 추가·배포하는 규칙 모음입니다.</p>
+      </article>
+    </div>
+  </section>
 
   <section class="chart-panel" aria-label="마이크로 인터랙션 미리보기 소개 메뉴">
     <h3>✨ 마이크로 인터랙션 10종 미리보기</h3>
