@@ -659,7 +659,7 @@
   </div>
 
   <div class="result-line" id="resultLine">
-    <span><strong id="resCount">84개</strong> <span id="resDesc">전체 스킬 · 스타 내림차순</span></span>
+    <span><strong id="resCount">81개</strong> <span id="resDesc">전체 스킬 · 스타 내림차순</span></span>
     <span class="asof">스타 수는 항목별 GitHub 확인 시점 값 (최근 2026-12-28)</span>
   </div>
 
@@ -1186,22 +1186,8 @@ var SKILLS = [
    desc:"따뜻한 오프화이트 뉴모피즘 카드 UI 패턴 (자체 패턴, 저장소 아님)",
    summary:"외부 GitHub 저장소가 아니라 박박이 이름 붙인 자체 UI 패턴입니다. 배경과 카드를 같은 따뜻한 오프화이트 #f2f1ed로 두고, 밝은 그림자 #ffffff와 어두운 그림자 #c7c6c2의 이중 그림자(box-shadow: 11px 11px 22px #c7c6c2, -11px -11px 22px #ffffff)로 카드가 튀어나온 입체감을 만들며, 입력칸은 inset 그림자로 파인 느낌을 줍니다. 글자는 #141311, 보조 글자는 #625f5b, 선택·진행·체크 같은 포인트는 빨강·주황 #d05c46(글자용 진한 변형 #a63e2a) 한 색만 씁니다. 카드 반경 22px의 아이폰 느낌 둥근 코너, 완료율 링, 슬라이더, 토글, 눌림 scale(.97) 스프링이 핵심 요소입니다. 그림자 대비가 약하므로 상태 구분은 체크·글자·색을 함께 써야 합니다. 스타 수는 해당 없음이라 0으로 표기했고, 설치할 저장소가 없어 아래 적용 방법의 CSS 값을 복사해 쓰는 패턴입니다(2026-12-29 하루 플래너 데모에서 확정).",
    tags:"apple soft 애플 소프트 자체 패턴 뉴모피즘 소프트 UI 오프화이트 입체 카드 아이폰 카드 완료율 링 슬라이더 토글 하루 플래너",
-   reason:"하루 플래너 데모에서 직접 다듬어 확정한 색상과 입체감이라, 같은 느낌을 다른 화면에 옮길 때 팔레트와 그림자 값을 그대로 가져다 쓰기 좋습니다. 외부 스킬이 아닌 자체 패턴임을 분명히 해 설치 대신 CSS 값 참고용으로 넣었습니다."},
-  {repo:"paper-design/shaders", added:"2026-12-29", stars:4320, cats:["html","web","motion"], badge:"rec",
-   desc:"액체 금속·그라데이션 캔버스 셰이더 라이브러리 (스킬 아님)",
-   summary:"에이전트 스킬이 아니라 웹페이지 배경에 붙이는 셰이더 라이브러리입니다. 의존성 없는 캔버스 셰이더로 액체 금속, 빛줄기, 움직이는 그라데이션 같은 배경을 만들 수 있고, npm 패키지(@paper-design/shaders, React용 @paper-design/shaders-react)로 설치합니다(Apache-2.0, 2026-12-29 확인). 버전이 0.0.x라 업데이트에서 깨지는 변경이 있을 수 있어 설치 버전을 고정하는 편이 좋고, 배경이 화려할수록 글자 대비와 모바일 성능을 따로 챙겨야 합니다.",
-   tags:"셰이더 배경 그라데이션 액체 금속 webgl canvas paper shaders 비주얼",
-   reason:"밋밋한 표지·첫 화면 배경을 살아 움직이게 만드는 부품이라 인터랙티브 HTML과 홈페이지 표지에 바로 얹기 좋습니다. 단일 HTML에는 npm 설치 대신 번들·CDN 방식이 따로 필요합니다."},
-  {repo:"DavidHDev/react-bits", added:"2026-12-29", stars:55314, cats:["html","uiux","motion","web"], badge:"rec",
-   desc:"움직이는 배경·텍스트 효과 React 컴포넌트 모음 (스킬 아님)",
-   summary:"에이전트 스킬이 아니라 애니메이션 React·Next.js 컴포넌트 라이브러리입니다. 움직이는 배경, 텍스트 효과, 인터랙티브 UI 컴포넌트를 골라 복사해 쓰는 방식이라 React 프로젝트가 전제이고, 단일 HTML 파일에는 그대로 붙지 않습니다(MIT + Commons Clause, 2026-12-29 확인). 자기 사이트·앱에 쓰는 것은 무료지만 컴포넌트 자체를 팔거나 재배포하면 안 되는 조건이 있어, 수업 자료로 묶어 나눠줄 때는 이 선을 지켜야 합니다.",
-   tags:"리액트 react bits 배경 텍스트 효과 애니메이션 컴포넌트 인터랙티브 비주얼",
-   reason:"배경·텍스트·카드 효과를 한곳에서 골라 쓸 수 있어 인터랙티브 HTML 화면의 완성도를 빠르게 올리기 좋습니다. React가 전제라 하루 다이어리 같은 단일 HTML에는 효과만 골라 옮기는 방식이 맞습니다."},
-  {repo:"danielpetho/fancy", added:"2026-12-29", stars:3393, cats:["html","uiux","motion"], badge:"rec",
-   desc:"글자 쌓기·흐르는 글자 마이크로 인터랙션 컴포넌트 (스킬 아님)",
-   summary:"Fancy Components의 저장소로, 에이전트 스킬이 아니라 React·TypeScript·Tailwind·Motion 기반 마이크로 인터랙션 컴포넌트 모음입니다. 우수수 쌓이는 글자, 길 따라 흐르는 글자 같은 텍스트·물리 효과를 shadcn 레지스트리나 코드 복사로 가져다 씁니다(MIT, 무료·오픈소스, 2026-12-29 확인). React 환경이 전제라 단일 HTML에는 효과의 원리만 골라 옮겨야 하고, 일부 SVG 필터 효과는 Safari에서 깨질 수 있어 확인이 필요합니다.",
-   tags:"팬시 fancy components 글자 효과 마이크로 인터랙션 텍스트 애니메이션 물리 비주얼",
-   reason:"수업 표지나 인터랙티브 HTML 제목에 글자 움직임 하나로 인상을 바꾸기 좋은 효과 모음이라 넣었습니다. React 전제와 Safari 주의는 감안해야 합니다."}
+   reason:"하루 플래너 데모에서 직접 다듬어 확정한 색상과 입체감이라, 같은 느낌을 다른 화면에 옮길 때 팔레트와 그림자 값을 그대로 가져다 쓰기 좋습니다. 외부 스킬이 아닌 자체 패턴임을 분명히 해 설치 대신 CSS 값 참고용으로 넣었습니다."}
+
 ];
 SKILLS.forEach(function(s){
   s.url = s.custom ? "" : "https://github.com/" + s.repo;
